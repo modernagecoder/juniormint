@@ -19,7 +19,9 @@
       "**/.*/**",
       ".git/**",
       ".claude/**",
-      "README*"
+      "README*",
+      "api/**",
+      "vercel.json"
     ],
     "rewrites": [
       {
