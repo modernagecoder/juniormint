@@ -21,7 +21,8 @@
       ".claude/**",
       "README*",
       "api/**",
-      "vercel.json"
+      "vercel.json",
+      "docs/**"
     ],
     "rewrites": [
       {

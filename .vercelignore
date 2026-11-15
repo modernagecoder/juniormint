@@ -6,3 +6,4 @@ firebase.json
 firestore.rules
 firestore.indexes.json
 functions
+docs

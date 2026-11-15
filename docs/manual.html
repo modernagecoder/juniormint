@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JuniorMint User Manual</title>
+<!--
+  HOW TO UPDATE THIS MANUAL
+  1. Edit this file (docs/manual.html). Keep the language simple.
+  2. Bump MANUAL VERSION on the cover and add a row to "What changed" + the Change log at the end.
+  3. Run:  node docs/build-manual.mjs      (new screenshots + PDF)
+       or:  node docs/build-manual.mjs --pdf (PDF only)
+-->
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:10.2pt/1.5 Helvetica,Arial,sans-serif;color:#17201b}
+h1,h2,h3,h4{line-height:1.2;color:#0b2a1a;margin:0}
+h1{font-size:24pt;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:15pt;margin:20px 0 8px;padding-bottom:5px;border-bottom:2px solid #d8eee0}
+h3{font-size:12pt;margin:16px 0 6px}
+h4{font-size:10.8pt;margin:12px 0 4px}
+h2,h3,h4{break-after:avoid}
+.shot.s70{max-height:70mm}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:20px}li{margin:2px 0}
+b,strong{color:#0b2a1a}
+.chapter{break-before:page}
+.kicker{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#0e9f55;font-weight:700;margin-bottom:4px}
+.lead{font-size:11.6pt;color:#3d4a43}
+.shot{display:block;max-width:100%;max-height:86mm;width:auto;height:auto;border:1px solid #dfe6e1;border-radius:8px;margin:8px auto 4px;break-inside:avoid}
+.shot.half{max-height:70mm}
+.shot.phone{max-height:150mm;display:inline-block;margin:6px 2%}
+.cap{font-size:8.6pt;color:#6b776f;text-align:center;margin:0 0 12px}
+.box{border-radius:9px;padding:9px 12px;margin:10px 0;break-inside:avoid;font-size:10.2pt}
+.box .t{font-weight:700;font-size:9pt;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.simple{background:#eef8f2;border-left:4px solid #0e9f55}.simple .t{color:#0a7a41}
+.try{background:#eef3fb;border-left:4px solid #3b6fd8}.try .t{color:#2c56ad}
+.parent{background:#fdf6e6;border-left:4px solid #c88a0e}.parent .t{color:#9a6a06}
+.friend{background:#f4effb;border-left:4px solid #7b4cc4}.friend .t{color:#6036a6}
+.warn{background:#fdeeee;border-left:4px solid #d94848}.warn .t{color:#b23232}
+table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:9.8pt;break-inside:auto}
+th,td{text-align:left;vertical-align:top;padding:6px 7px;border-bottom:1px solid #e3e9e5}
+th{background:#f2f6f3;color:#3b4a42;font-size:8.8pt;text-transform:uppercase;letter-spacing:.05em}
+tr{break-inside:avoid}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;background:#e6f5ec;color:#0a7a41;font-size:8.6pt;font-weight:700}
+.toc{columns:2;column-gap:28px;font-size:10.4pt}.toc div{break-inside:avoid;padding:3px 0;border-bottom:1px dotted #cfd8d2}
+.toc b{color:#0e9f55;margin-right:6px}
+.cover{height:297mm;padding:26mm 22mm;background:linear-gradient(160deg,#0b3a23,#05130c);color:#e6f4ec;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{color:#fff;font-size:40pt;line-height:1.05;margin:16px 0 12px}
+.cover .logo{display:flex;align-items:center;gap:12px;font-size:20pt;font-weight:800;color:#fff}
+.cover .mk{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#16b866,#0a6b37);display:grid;place-items:center}
+.cover .sub{font-size:14pt;color:#bfe0cd;max-width:560px}
+.cover .meta{font-size:10pt;color:#8fb9a2;line-height:1.8}
+.cover .who{display:flex;gap:10px;margin-top:22px}.cover .who span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 12px;font-size:10pt;color:#d6efe0}
+.cover img{width:100%;max-height:none;border-radius:10px;border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.new{display:inline-block;background:#0e9f55;color:#fff;font-size:7.6pt;font-weight:700;padding:1px 6px;border-radius:4px;vertical-align:2px;margin-left:4px;letter-spacing:.04em}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:30px;margin:6px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#0e9f55;color:#fff;font-size:9pt;font-weight:700;display:grid;place-items:center}
+.gl dt{font-weight:700;color:#0b2a1a;margin-top:6px}.gl dd{margin:0 0 4px 0;color:#38453e}
+.gl{columns:2;column-gap:24px}.gl div{break-inside:avoid}
+.card{border:1px solid #dfe6e1;border-radius:9px;padding:10px 12px;break-inside:avoid;margin-bottom:10px}
+.small{font-size:9pt;color:#6b776f}
+</style>
+</head>
+<body>
+
+<!-- ====================== COVER ====================== -->
+<section class="cover">
+  <div>
+    <div class="logo"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/></svg></span>JuniorMint</div>
+    <h1>The Complete<br>User Manual</h1>
+    <p class="sub">Every screen, every button and every money word, explained in simple language. For students, parents and teachers.</p>
+    <div class="who"><span>Students 10–18</span><span>Parents</span><span>Teachers</span></div>
+  </div>
+  <img src="img/home.png" alt="JuniorMint home screen">
+  <div class="meta">
+    <b style="color:#fff">Manual version 2.0</b> · Updated 15 November 2026<br>
+    Websites: juniormint-sharktank.web.app · juniormint.vercel.app<br>
+    JuniorMint uses play money only. Nothing in this manual is investment advice.
+  </div>
+</section>
+
+<!-- ====================== CONTENTS ====================== -->
+<section class="chapter">
+<div class="kicker">Inside this manual</div>
+<h1>Contents</h1>
+<div class="toc">
+  <div><b>1</b>What changed in this version</div>
+  <div><b>2</b>What is JuniorMint?</div>
+  <div><b>3</b>Getting started: accounts and logging in</div>
+  <div><b>4</b>Finding your way around the screen</div>
+  <div><b>5</b>Home</div>
+  <div><b>6</b>Coins, levels and the coin wallet</div>
+  <div><b>7</b>Market: buying and selling shares</div>
+  <div><b>8</b>Reading the news</div>
+  <div><b>9</b>Short selling (Seniors only)</div>
+  <div><b>10</b>Lessons</div>
+  <div><b>11</b>Quiz Lab</div>
+  <div><b>12</b>Ask Richie, the AI money buddy</div>
+  <div><b>13</b>Expert Class (1:1 with a finance expert)</div>
+  <div><b>14</b>Battle: compete with friends</div>
+  <div><b>15</b>Leaderboard and Top portfolios</div>
+  <div><b>16</b>My Learning: proof you are learning</div>
+  <div><b>17</b>Plans and paying with UPI</div>
+  <div><b>18</b>Parents page</div>
+  <div><b>19</b>Profile and account settings</div>
+  <div><b>20</b>What’s Next and Help</div>
+  <div><b>21</b>Using JuniorMint on a phone</div>
+  <div><b>22</b>Guide for parents</div>
+  <div><b>23</b>Explain JuniorMint to a friend</div>
+  <div><b>24</b>Problems and quick fixes</div>
+  <div><b>25</b>Money dictionary (A to Z)</div>
+  <div><b>26</b>For the JuniorMint team</div>
+  <div><b>27</b>Change log</div>
+</div>
+
+<div class="box simple" style="margin-top:22px"><div class="t">How to read this manual</div>
+Each chapter shows a picture of the screen, then explains it step by step. Look out for these coloured boxes:</div>
+<table>
+<tr><td style="width:28%"><span class="pill" style="background:#e6f5ec">In simple words</span></td><td>The idea explained the easy way, like a friend would.</td></tr>
+<tr><td><span class="pill" style="background:#e3ebfb;color:#2c56ad">Try this</span></td><td>A small task to do on the website right now.</td></tr>
+<tr><td><span class="pill" style="background:#fbefd3;color:#9a6a06">For parents</span></td><td>What parents should know or check.</td></tr>
+<tr><td><span class="pill" style="background:#ece3f8;color:#6036a6">Explain it to a friend</span></td><td>A short line a student can use to teach someone else.</td></tr>
+<tr><td><span class="pill" style="background:#fbe1e1;color:#b23232">Careful</span></td><td>Something important to avoid.</td></tr>
+</table>
+</section>
+
+<!-- ====================== 1. WHAT CHANGED ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 1</div>
+<h1>What changed in this version</h1>
+<p class="lead">Version 2.0 (15 November 2026) adds eight big features and many small fixes. Each item below has its own chapter later.</p>
+<table>
+<tr><th style="width:30%">Change</th><th>What it means for you</th><th style="width:12%">Chapter</th></tr>
+<tr><td><b>No more % signs</b> on prices</td><td>Price changes now show in rupees, like <b>+₹11.85 today</b>, instead of percentages. Rupees are easier to understand: you can see exactly how much money went up or down.</td><td>5, 7</td></tr>
+<tr><td><b>Real news from Google News</b></td><td>The made-up practice headlines are gone. Every company and the Home page now have links that open real news on Google News.</td><td>8</td></tr>
+<tr><td><b>Coins become rupees</b></td><td>The coins you earn can be turned into play money for the Market. 1 coin = ₹100.</td><td>6</td></tr>
+<tr><td><b>Expert Class</b></td><td>Ask for a 1:1 video class with a real finance expert. A parent approves it.</td><td>13</td></tr>
+<tr><td><b>Richie uses AI</b></td><td>Richie can now answer almost any money question in his own words, using Google’s Gemini AI with kid-safe rules.</td><td>12</td></tr>
+<tr><td><b>Top portfolios</b></td><td>The Leaderboard has a new tab that ranks who made the most money from trading.</td><td>15</td></tr>
+<tr><td><b>Pay with UPI</b></td><td>Parents can pay for Plus or an Expert Class with UPI (demo: no real money moves yet).</td><td>17</td></tr>
+<tr><td><b>Battle</b></td><td>2 or 3 friends compete with ₹10,000 each, on one device or online with a code.</td><td>14</td></tr>
+<tr><td><b>New badges</b></td><td><b>Battle champ</b> (win a battle) and <b>Coin investor</b> (turn coins into rupees).</td><td>16</td></tr>
+<tr><td><b>Fixes</b></td><td>The Home page no longer resets while you type. Payments can’t get stuck if you leave the page. Logging out clears battles and chats.</td><td>–</td></tr>
+<tr><td><b>New website address</b></td><td>JuniorMint now also runs at <b>juniormint.vercel.app</b>, in addition to juniormint-sharktank.web.app.</td><td>3</td></tr>
+</table>
+<p class="small">Older changes are listed in the Change log (Chapter 27).</p>
+</section>
+
+<!-- ====================== 2. WHAT IS JUNIORMINT ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 2</div>
+<h1>What is JuniorMint?</h1>
+<p class="lead">JuniorMint is a safe practice stock market for kids aged 10 to 18. You get <b>₹1,00,000 of play money</b> and can buy and sell shares of the 30 biggest companies in India, learn about money with lessons and games, and see proof that you are getting smarter with money.</p>
+
+<div class="box simple"><div class="t">In simple words</div>It is like a video game version of the real share market. The companies are real (Reliance, TCS, ITC, Maruti…), but the money is pretend, so you can learn without losing anything.</div>
+
+<h3>What you can do</h3>
+<table>
+<tr><th style="width:26%">Part</th><th>What it does</th></tr>
+<tr><td>Market</td><td>Buy and sell shares of all 30 Sensex companies with play money.</td></tr>
+<tr><td>Lessons</td><td>Short lessons with pictures, calculators and a mini test at the end.</td></tr>
+<tr><td>Quiz Lab</td><td>Quick quiz rounds that earn coins.</td></tr>
+<tr><td>Ask Richie</td><td>A friendly AI chatbot that answers money questions.</td></tr>
+<tr><td>Expert Class</td><td>Book a 1:1 video class with a real finance expert (parent approved).</td></tr>
+<tr><td>Battle</td><td>A 1 to 5 minute trading game against 1 or 2 friends.</td></tr>
+<tr><td>Leaderboard</td><td>See how you rank against other JuniorMint students.</td></tr>
+<tr><td>My Learning</td><td>Your Money IQ score, skills, decision journal and badges.</td></tr>
+</table>
+
+<h3>Two tracks: Junior and Senior</h3>
+<p>Your age decides which track you are on. The track changes the lessons, the quiz questions and how the Market looks.</p>
+<table>
+<tr><th style="width:22%">Track</th><th style="width:16%">Ages</th><th>What is different</th></tr>
+<tr><td><b>Junior Track</b></td><td>10 to 13</td><td>Simple words. Companies are grouped by things you know (“Food &amp; shopping”, “Cars”). Each company has a kid-friendly report card. Short selling is taught as a story only.</td></tr>
+<tr><td><b>Senior Track</b></td><td>14 to 18</td><td>Real investor tools: a screener with P/E, dividends and beta, a research checklist, and short selling after passing a test.</td></tr>
+</table>
+
+<div class="box friend"><div class="t">Explain it to a friend</div>“JuniorMint gives you 1 lakh pretend rupees to invest in real Indian companies. You learn how the share market works without risking real money.”</div>
+
+<div class="box warn"><div class="t">Careful</div>The prices in JuniorMint are <b>simulated</b>. They start close to real prices and move like a real market, but they are not the live prices from the stock exchange. Never use JuniorMint prices to make real money decisions.</div>
+</section>
+
+<!-- ====================== 3. GETTING STARTED ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 3</div>
+<h1>Getting started: accounts and logging in</h1>
+<img class="shot" src="img/login.png" alt="Login screen">
+<p class="cap">The login screen. Left: what JuniorMint is. Right: log in, create an account, or reset your password.</p>
+
+<h3>Where to open JuniorMint</h3>
+<p>Open either address in any web browser (Chrome, Safari, Edge) on a computer, tablet or phone:</p>
+<ul><li><b>juniormint-sharktank.web.app</b> (main website)</li><li><b>juniormint.vercel.app</b> (second copy, same accounts)</li></ul>
+<p>Both websites share the same accounts, so you can log in on either one.</p>
+
+<h3>Create an account</h3>
+<ol class="steps">
+<li>Tap <b>Create account</b>.</li>
+<li>Type your <b>first name</b> and <b>age</b> (10 to 18). Your age picks your track.</li>
+<li>Choose a <b>username</b>: 3 to 15 letters, numbers or _ . Other students see this on the Leaderboard, so don’t use your full name.</li>
+<li>Type an <b>email</b>: yours or a parent’s. Brothers and sisters sharing one Gmail can use <b>parent+name@gmail.com</b>; it still reaches the same inbox.</li>
+<li>Make a <b>password</b>. Juniors need at least 6 characters. Seniors need at least 8 characters with a letter and a number.</li>
+<li>A parent sets a 4-digit <b>Parent PIN</b> (see below).</li>
+<li>A parent ticks the <b>consent box</b>. India’s data law (DPDP Act 2023) says children need a parent’s permission.</li>
+<li>Tap <b>Create account</b>. You go straight to Home.</li>
+</ol>
+<p>You can also tap <b>Sign up with Google</b>. You then fill in a short “Finish your profile” page with your age, username, Parent PIN and consent.</p>
+
+<h3>The Parent PIN</h3>
+<div class="box simple"><div class="t">In simple words</div>The Parent PIN is a 4-digit secret that only the parent knows. It is like a parent’s signature inside the app. The child’s password is for logging in; the Parent PIN is for grown-up decisions.</div>
+<p>The Parent PIN is needed to:</p>
+<ul><li>Upgrade to JuniorMint Plus or pay for anything</li><li>Book an Expert Class</li><li>Change the child’s age (and so the track)</li></ul>
+
+<h3>Logging in and logging out</h3>
+<ul>
+<li>Type your email and password and tap <b>Log in</b>. Keep <b>“Keep me logged in on this device”</b> ticked on your own device; untick it on a shared or school computer.</li>
+<li>To log out, tap the door icon next to your name at the bottom of the left menu, or go to <b>Profile → Log out</b>.</li>
+<li><b>Forgot your password?</b> Tap <b>Forgot?</b>, type the account email and we send a reset link to that inbox.</li>
+</ul>
+
+<h3>Demo profiles (for trying the app)</h3>
+<p>The login screen has two demo buttons. They are shared practice accounts, so anything you do there can be seen by other people trying the demo.</p>
+<table><tr><th>Button</th><th>Who</th><th>Track</th></tr>
+<tr><td>Aanya · 11 · Junior</td><td>An 11-year-old</td><td>Junior</td></tr>
+<tr><td>Rohan · 15 · Senior</td><td>A 15-year-old</td><td>Senior</td></tr></table>
+<p class="small">Demo password and Parent PIN are written under the buttons on the login screen.</p>
+</section>
+
+<!-- ====================== 4. FINDING YOUR WAY ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 4</div>
+<h1>Finding your way around the screen</h1>
+<p>Every page has the same frame around it. Once you know the frame, you can find anything.</p>
+
+<h3>The left menu</h3>
+<table>
+<tr><th style="width:22%">Group</th><th>Pages</th></tr>
+<tr><td><b>Learn</b></td><td>Home, Market, Lessons, Quiz Lab, Ask Richie, Expert Class</td></tr>
+<tr><td><b>Play</b></td><td>Battle, Leaderboard, My Learning</td></tr>
+<tr><td><b>More</b></td><td>What’s Next, Plans, Parents, Profile, Help</td></tr>
+</table>
+<p>At the bottom of the menu are your first letter, your name, your level and the log-out button.</p>
+
+<h3>The top bar (from left to right)</h3>
+<table>
+<tr><th style="width:26%">You see</th><th>What it means</th></tr>
+<tr><td>Page name</td><td>Which page you are on.</td></tr>
+<tr><td><span class="pill">Synced</span></td><td>Your progress is saved in the cloud. It shows “Saving…” for a second after a change. If you see <b>Local demo mode</b>, your progress is saved only on this device.</td></tr>
+<tr><td>Junior 10–13 / Senior 14–18</td><td>Your track.</td></tr>
+<tr><td>Free / Plus</td><td>Your plan. Tap it to open Plans.</td></tr>
+<tr><td>Coin icon + number</td><td>Coins you can spend or turn into rupees. Tap it to go Home to the coin wallet.</td></tr>
+<tr><td>Flame + number</td><td>Your learning streak: how many days in a row you used JuniorMint.</td></tr>
+<tr><td>Moon / Sun button</td><td>Switches dark mode on or off.</td></tr>
+</table>
+
+<h3>The ticker</h3>
+<p>Under the top bar, a strip slowly scrolls through all 30 companies: the short name, the price, and how many rupees it moved today. <span style="color:#0e9f55;font-weight:700">Green ▲</span> means up today; <span style="color:#d94848;font-weight:700">red ▼</span> means down. Point at the strip to pause it.</p>
+
+<div class="box simple"><div class="t">In simple words</div>Green means “went up”, red means “went down”. This colour rule is used everywhere in JuniorMint.</div>
+</section>
+
+<!-- ====================== 5. HOME ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 5</div>
+<h1>Home</h1>
+<p class="lead">Home is your dashboard: a quick look at your money, the market, and what to do next.</p>
+<img class="shot" src="img/home.png" alt="Home page">
+<p class="cap">Home for Rohan (Senior). Numbers update every 2 seconds as prices move.</p>
+
+<h3>The four boxes at the top</h3>
+<table>
+<tr><th style="width:24%">Box</th><th>What it means</th></tr>
+<tr><td><b>Portfolio value</b></td><td>Everything you own right now: your cash plus the value of all your shares. The line below shows how much you have gained or lost in rupees since you started. Rupees you got from coins don’t count as a gain.</td></tr>
+<tr><td><b>Cash available</b></td><td>Play money not yet invested. You use this to buy shares.</td></tr>
+<tr><td><b>Money IQ</b></td><td>Your score out of 100 from the Money IQ check, and how many points you have grown since your first try (Chapter 16).</td></tr>
+<tr><td><b>Level</b></td><td>Your level name and a bar showing how close you are to the next level (Chapter 6).</td></tr>
+</table>
+
+<h3>The Sensex card</h3>
+<p>The big number is the <b>Sensex</b>: one number that shows how India’s 30 biggest companies are doing together. In JuniorMint it is calculated live from the 30 simulated prices. The line below says how many <b>points</b> it moved today. The chart shows the recent movement.</p>
+<div class="box simple"><div class="t">In simple words</div>If most big companies go up, the Sensex goes up. It is like the average mood of the market.</div>
+
+<h3>Your next step</h3>
+<p>The card to the right of the Sensex tells you the single best thing to do next. It changes as you learn: first the Money IQ check, then your first trade, then the lesson for your <b>weakest skill</b>, then the next unfinished lesson, and finally a Money IQ retake.</p>
+
+<h3>Holdings and your portfolio chart</h3>
+<p><b>Holdings</b> lists the shares you own: how many (Qty), what they are worth now (Value) and your profit or loss in rupees (P&amp;L). Short sells are marked SHORT. <b>Your portfolio today</b> draws your total value over the last few minutes.</p>
+
+<h3>Real market news</h3>
+<p>Links that open real headlines on Google News in a new tab: one for the whole market, one for each of your top holdings, and one for the economy. See Chapter 8.</p>
+
+<h3>Coin wallet and Recent activity</h3>
+<p>The coin wallet turns coins into play rupees (Chapter 6). Recent activity is a timeline of what you did: trades, lessons, badges.</p>
+
+<div class="box try"><div class="t">Try this</div>Watch the Sensex number for 10 seconds. It changes every 2 seconds. Is it green or red right now?</div>
+</section>
+
+<!-- ====================== 6. COINS ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 6</div>
+<h1>Coins, levels and the coin wallet <span class="new">NEW</span></h1>
+<p class="lead">Coins are points you earn for learning. They raise your level, and now you can also turn them into play money to invest.</p>
+
+<h3>How to earn coins</h3>
+<table>
+<tr><th>Do this</th><th style="width:22%">Coins</th></tr>
+<tr><td>Pass a lesson</td><td>5 to 25 (shown on each lesson card)</td></tr>
+<tr><td>Answer a lesson question right the first time</td><td>+3 each</td></tr>
+<tr><td>Answer a Quiz Lab question right (first time for that question)</td><td>+10 each</td></tr>
+<tr><td>Take your first Money IQ check</td><td>+20</td></tr>
+<tr><td>Make your first trade</td><td>+10</td></tr>
+<tr><td>Make your first short sell (Seniors)</td><td>+20</td></tr>
+<tr><td>Win a Battle / play a Battle</td><td>+25 / +10</td></tr>
+<tr><td>Finish an interactive activity (Needs vs. wants, Scam spotter, planners)</td><td>5 to 10</td></tr>
+</table>
+<p>Each reward is given once. You can’t earn the same coins twice by repeating the same question.</p>
+
+<h3>Levels</h3>
+<table>
+<tr><th>Level</th><th>Coins needed (total ever earned)</th></tr>
+<tr><td>Seedling</td><td>0</td></tr><tr><td>Saver</td><td>100</td></tr><tr><td>Investor</td><td>250</td></tr><tr><td>Analyst</td><td>450</td></tr><tr><td>Mint Master</td><td>700</td></tr>
+</table>
+
+<h3>The coin wallet: turn coins into rupees</h3>
+<img class="shot half" src="img/home-coin.png" alt="Coin wallet">
+<p class="cap">The coin wallet on Home.</p>
+<ol class="steps">
+<li>Go to <b>Home</b> and find the <b>Coin wallet</b> card.</li>
+<li>Type how many coins to convert.</li>
+<li>Tap <b>Convert to ₹</b>. Each coin adds <b>₹100</b> to your cash.</li>
+</ol>
+<p>Shortcut: in the Market, if you don’t have enough cash for a buy, a button appears: <b>Convert N coins to ₹</b>. It converts exactly what you need.</p>
+<div class="box simple"><div class="t">Good to know</div>
+<ul style="margin:0"><li>Converting does <b>not</b> lower your level or your Leaderboard points. Levels count every coin you have ever earned.</li>
+<li>The coin number in the top bar shows coins you still have to spend.</li>
+<li>Rupees from coins are not counted as trading profit, so the Top portfolios ranking stays fair.</li>
+<li>Converting can’t be undone.</li></ul></div>
+<div class="box friend"><div class="t">Explain it to a friend</div>“The more you learn, the more coins you get, and coins become extra money to invest. Learning literally pays.”</div>
+</section>
+
+<!-- ====================== 7. MARKET ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 7</div>
+<h1>Market: buying and selling shares</h1>
+<p class="lead">The Market is where you invest your play money. On the left is the list of companies; on the right is the company you picked.</p>
+<img class="shot" src="img/market-senior.png" alt="Market for Seniors">
+<p class="cap">Senior Market: filters and sorting at the top left, company details on the right.</p>
+
+<div class="box simple"><div class="t">In simple words: what is a share?</div>A company is split into many tiny pieces called <b>shares</b>. When you buy a share, you own a tiny piece of that company. If the company does well, more people want its shares and the price usually goes up. If it does badly, the price usually goes down.</div>
+
+<h3>The company list</h3>
+<ul>
+<li>Each row shows the short name (symbol, for example <b>INFY</b>), the full name, the price, and the change today in rupees.</li>
+<li><span class="pill">Owned</span> means you own some. <span class="pill" style="background:#fcebea;color:#d94848">Short</span> means you have a short sell on it.</li>
+<li><span class="pill" style="background:#fdf4e1;color:#b7800f">Plus</span> with a lock means you need JuniorMint Plus to trade it. The Free plan trades the 10 biggest companies.</li>
+<li>Use the search box to find a company by name or symbol.</li>
+</ul>
+
+<h3>Juniors: “What do you like?”</h3>
+<img class="shot" src="img/market-junior.png" alt="Junior market">
+<p class="cap">Junior Market: pick a group you like, then a company you know.</p>
+<p>Juniors pick a group: <b>Phones &amp; apps, Food &amp; shopping, Cars, Banks &amp; money, Computers, Medicine, Building &amp; power</b>. Start with companies you know from real life. For example ITC makes Bingo chips and Classmate notebooks.</p>
+<p>The <b>Stock report card</b> tells you:</p>
+<table>
+<tr><td style="width:30%"><b>What they do</b></td><td>The business, in one simple line.</td></tr>
+<tr><td><b>Group</b></td><td>Which kind of company it is.</td></tr>
+<tr><td><b>Risk</b></td><td><b>Steady</b> = moves calmly. <b>Normal bounce</b> = moves like the market. <b>Wild ride</b> = jumps up and down a lot.</td></tr>
+<tr><td><b>Pays pocket money?</b></td><td>Whether the company shares its profit (a dividend), and roughly how much per ₹100.</td></tr>
+</table>
+
+<h3>Seniors: the screener and research snapshot</h3>
+<p>Seniors can filter by <b>sector</b> and sort by <b>Sensex weight</b> (biggest first), <b>Today’s gain</b>, <b>Lowest P/E</b>, <b>Highest dividend</b> or <b>Lowest beta</b>. The <b>Research snapshot</b> shows:</p>
+<table>
+<tr><td style="width:30%"><b>Business</b></td><td>How the company makes money.</td></tr>
+<tr><td><b>Sector · Size rank</b></td><td>Its industry, and its size rank among the 30 (#1 is the biggest).</td></tr>
+<tr><td><b>P/E ratio</b></td><td>Price ÷ yearly profit per share: how many rupees investors pay for ₹1 of profit. The label compares it with the sector: <b>Cheaper</b>, <b>In line</b> or <b>Pricier</b>.</td></tr>
+<tr><td><b>Dividend</b></td><td>About how many rupees a year the company pays for every ₹100 invested.</td></tr>
+<tr><td><b>Beta</b></td><td>How much it swings compared with the Sensex. 1 = same as the market; above 1.15 = bigger swings; below 0.8 = calmer (defensive).</td></tr>
+<tr><td><b>Session range</b></td><td>The lowest and highest price recently.</td></tr>
+<tr><td><b>Your cash buys</b></td><td>How many shares your cash can buy right now.</td></tr>
+</table>
+
+<h3>How to buy</h3>
+<ol class="steps">
+<li>Pick a company from the list.</li>
+<li>Under <b>“Why are you buying?”</b>, tap a reason. This is required, and it goes into your decision journal (Chapter 16).</li>
+<li>Type how many <b>Shares</b>. The <b>Total</b> cost appears next to it.</li>
+<li>Tap <b>Buy</b>. A green message confirms the price and total.</li>
+</ol>
+<p>The reasons you can pick:</p>
+<div class="two"><div class="card"><b>Junior reasons</b><br>I know &amp; use this company ✓<br>I read good news about it ✓<br>To spread my money around ✓<br>A friend or online tip ✗<br>Just guessing ✗</div>
+<div class="card"><b>Senior reasons</b><br>Strong business I understand ✓<br>News / catalyst ✓<br>Valuation vs sector ✓<br>Improves diversification ✓<br>Expect a fall (for shorts) ✓<br>Social media tip ✗ · Gut feeling ✗</div></div>
+<p>✓ = a researched reason. ✗ = not a plan. If you pick a ✗ reason, Richie gives you a gentle tip. If you pick a news reason without reading any news in the last hour, Richie reminds you to read the news first.</p>
+
+<h3>How to sell</h3>
+<p>Pick a company you own, type how many shares, and tap <b>Sell</b>. The message tells you your <b>profit</b> or <b>loss</b>: the difference between what you sold for and what you paid on average.</p>
+
+<h3>The pre-trade checklist</h3>
+<p>At the bottom of each company is a checklist (“My 4-step check before buying” for Juniors, “Pre-trade checklist” for Seniors). Ticking it isn’t required, but it builds the habit good investors use.</p>
+
+<div class="box try"><div class="t">Try this</div>Juniors: tap <b>Food &amp; shopping</b>, choose a company whose products you have used, pick “I know &amp; use this company” and buy 5 shares. Seniors: sort by <b>Lowest P/E</b> and compare two banks.</div>
+<div class="box warn"><div class="t">Careful</div>Don’t put all your money in one company. If that one company has a bad day, your whole portfolio falls. Spreading your money is called <b>diversification</b>.</div>
+</section>
+
+<!-- ====================== 8. NEWS ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 8</div>
+<h1>Reading the news <span class="new">NEW</span></h1>
+<p class="lead">News changes what people expect a company to earn, and that moves prices. JuniorMint now links to <b>real</b> news on Google News.</p>
+<h3>Where the news links are</h3>
+<ul>
+<li><b>Home → Real market news</b>: the Sensex and Nifty today, your top holdings, and the Indian economy.</li>
+<li><b>Market → any company → News</b>: “Latest … news” for that company.</li>
+</ul>
+<p>Each link opens Google News in a <b>new tab</b>, so JuniorMint stays open. After you read a company’s news, JuniorMint shows “You read … news just now.”</p>
+<div class="box simple"><div class="t">In simple words</div>Good news (record profits, a big new order) usually pushes a price up. Bad news (a fine, a factory fire) usually pulls it down. Smart investors read the news before they buy.</div>
+<h3>Why the practice headlines were removed</h3>
+<p>Earlier versions had made-up headlines that moved the practice prices. They were removed so that students only see real news. Prices in JuniorMint still move like a real market, but they are not linked to the news.</p>
+<div class="box parent"><div class="t">For parents</div>News links go to Google News search results for Indian business news. They are normal news websites, not JuniorMint pages. You may want to read the news together with younger children.</div>
+<div class="box friend"><div class="t">Explain it to a friend</div>“Before you buy a share, read its news. If the company just won a huge order, people may want its shares more.”</div>
+</section>
+
+<!-- ====================== 9. SHORT SELLING ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 9</div>
+<h1>Short selling (Seniors only)</h1>
+<div class="box simple"><div class="t">In simple words: the cricket bat story</div>Your friend has a cricket bat worth ₹1,000. You think bat prices will fall. You <b>borrow</b> the bat and sell it for ₹1,000. Later, bats cost ₹800, so you buy one and give it back. You keep ₹200. That is short selling: <b>sell first, buy back later</b>. But if bat prices rise to ₹1,500, you lose ₹500, and prices can keep rising.</div>
+<h3>Who can use it</h3>
+<ul><li><b>Juniors</b> learn the cricket bat story lesson only.</li>
+<li><b>Seniors</b> unlock it by passing the <b>Short Selling Lab</b> lesson (all 3 questions right).</li></ul>
+<h3>How it works in JuniorMint</h3>
+<ol class="steps">
+<li>Pick a company you think will fall, choose the reason “Expect a fall (for shorts)”, type shares, and tap <b>Short sell</b>.</li>
+<li>JuniorMint blocks money equal to the full value as <b>margin</b>, a safety deposit.</li>
+<li>When you want to close it, tap <b>Cover</b>. If the price fell, you profit. If it rose, you lose.</li>
+<li>If your loss reaches half of the margin, JuniorMint closes the short for you automatically. This is called a <b>margin call</b>.</li>
+</ol>
+<div class="box warn"><div class="t">Careful</div>When you buy a share, the most you can lose is what you paid. When you short, the price can keep rising, so the loss has no limit in theory. In real life, short selling is only for adults (18+) with a trading account, and in India retail short sales in the cash market must be bought back the same day.</div>
+</section>
+
+<!-- ====================== 10. LESSONS ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 10</div>
+<h1>Lessons</h1>
+<p class="lead">Short, picture-like lessons made for your age. Each one has a few slides, then a mini test.</p>
+<img class="shot" src="img/lessons.png" alt="Senior lessons">
+<p class="cap">Senior lessons, grouped into four sections. Each card shows its coins, skill and number of steps.</p>
+<h3>How a lesson works</h3>
+<ol class="steps">
+<li>Tap a lesson card. Read each slide and tap <b>Next</b>.</li>
+<li>Some slides have calculators with sliders (compounding, financial freedom). Move the sliders and watch the numbers change.</li>
+<li>Answer the questions. After each answer you see if you were right and why.</li>
+<li>Pass (usually 2 out of 3) to get the lesson coins. If you don’t pass, tap <b>Try again</b>.</li>
+</ol>
+<img class="shot" style="max-height:55mm" src="img/lesson-open.png" alt="A lesson">
+<p class="cap">Inside a lesson: the progress bar at the top shows how far you are.</p>
+<h3>Junior lessons (14)</h3>
+<table>
+<tr><th style="width:24%">Section</th><th>Lessons</th></tr>
+<tr><td>Money basics</td><td>What is money? · Needs vs. wants (drag-and-drop game) · The 50-30-20 budget · Pocket money planner · Banks &amp; interest · The price monster (inflation)</td></tr>
+<tr><td>Share market</td><td>What is a share? · How the stock exchange works · Bulls, bears &amp; market moods · How to pick a stock · The cricket bat story (short selling)</td></tr>
+<tr><td>Grow your money</td><td>The magic snowball (compounding, with a calculator) · Goals &amp; emergency fund</td></tr>
+<tr><td>Stay safe</td><td>Scam spotter (decide if messages are scams)</td></tr>
+</table>
+<h3>Senior lessons (16)</h3>
+<table>
+<tr><th style="width:24%">Section</th><th>Lessons</th></tr>
+<tr><td>Money &amp; freedom</td><td>Balance Sheet Builder · Compounding &amp; Rule of 72 · Financial freedom (FIRE calculator) · Loans, cards &amp; credit score · Taxes on investing</td></tr>
+<tr><td>Investing</td><td>Mutual funds, index funds &amp; SIPs · Risk, return &amp; asset classes · Rupee cost averaging · Sector weights</td></tr>
+<tr><td>Markets &amp; analysis</td><td>Stock research checklist · Reading company results · News detective · IPOs: going public</td></tr>
+<tr><td>Mind &amp; safety</td><td>Investor psychology traps · Scam spotter · Short Selling Lab</td></tr>
+</table>
+<div class="box try"><div class="t">Try this</div>Open “The magic snowball” (Junior) or “Compounding &amp; Rule of 72” (Senior). Move the “how long” slider from 10 to 30 years and see how the money grows.</div>
+</section>
+
+<!-- ====================== 11. QUIZ LAB ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 11</div>
+<h1>Quiz Lab</h1>
+<img class="shot" src="img/quiz-answer.png" alt="Quiz Lab">
+<p class="cap">A Quiz Lab question after answering. The skill it tests is shown at the top right.</p>
+<ul>
+<li>Each round has <b>8 questions</b> picked from a bank of <b>20 questions</b> for your track.</li>
+<li>Questions you haven’t answered right yet come first, so you always learn something new.</li>
+<li>Each question earns <b>+10 coins</b> the first time you get it right.</li>
+<li>Your best score is saved. A perfect 8 out of 8 unlocks the <b>Quiz ace</b> badge.</li>
+<li>Tap <b>New round</b> at the end to play again.</li>
+</ul>
+<div class="box simple"><div class="t">Good to know</div>Every answer, right or wrong, updates your skill scores in My Learning. Wrong answers are fine: they show you what to practise.</div>
+</section>
+
+<!-- ====================== 12. RICHIE ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 12</div>
+<h1>Ask Richie, the AI money buddy <span class="new">NEW AI</span></h1>
+<img class="shot s70" src="img/richie.png" alt="Ask Richie">
+<p class="cap">Chatting with Richie. Tap a suggestion or type your own question.</p>
+<h3>How to use Richie</h3>
+<ol class="steps">
+<li>Open <b>Ask Richie</b>.</li>
+<li>Tap one of the suggested questions, or type your own and press <b>Send</b> (or Enter).</li>
+<li>Richie shows “Richie is thinking…” and then answers.</li>
+</ol>
+<h3>The label at the top right</h3>
+<table>
+<tr><td style="width:30%"><span class="pill">AI tutor</span></td><td>Richie is using AI (Google Gemini) and can answer almost any money question in his own words, for your age.</td></tr>
+<tr><td><span class="pill" style="background:#f1f3f0;color:#5d6964">Built-in answers</span></td><td>Richie couldn’t reach his AI brain (for example, no internet), so he uses about 35 ready-made answers on common topics.</td></tr>
+</table>
+<h3>Richie’s safety rules</h3>
+<ul>
+<li>Richie explains <b>how</b> to think about money. He never tells you to buy or sell a real stock and never promises profits.</li>
+<li>He never asks for personal details. If you type a phone number, address, password, PIN or bank detail, he tells you not to share it.</li>
+<li>If a question isn’t about money or learning, he kindly steers back and suggests asking a parent or trusted adult.</li>
+<li>Each student can ask about 30 questions every 10 minutes.</li>
+</ul>
+<div class="box try"><div class="t">Good questions to ask Richie</div>“Why do share prices go up and down?” · “What is a SIP in simple words?” · “How can I save ₹2,000 for a cricket bat?” · “What does P/E mean for TCS?” · “How do battles work?”</div>
+<div class="box parent"><div class="t">For parents</div>Richie is a learning helper, not a financial adviser. The AI runs on the JuniorMint server, so the AI key is never visible in the browser. Only logged-in JuniorMint users can use it.</div>
+</section>
+
+<!-- ====================== 13. EXPERT CLASS ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 13</div>
+<h1>Expert Class: 1:1 with a finance expert <span class="new">NEW</span></h1>
+<p class="lead">Sometimes it helps to ask a real person. Expert Class lets a student ask for a 30-minute, one-to-one video class with a certified finance expert.</p>
+<img class="shot" style="max-height:60mm" src="img/expert.png" alt="Expert Class">
+<p class="cap">Choose an expert, pick a topic and time, then a parent approves.</p>
+<div class="box parent"><div class="t">For parents</div>Classes are approved with your Parent PIN, the link goes to your email, you can join the call, and classes are recorded for safety. Your child’s contact details are never shared with the expert.</div>
+<h3>The four kinds of experts</h3>
+<table>
+<tr><th style="width:36%">Expert</th><th>Good for</th></tr>
+<tr><td>Chartered Accountant (CA)</td><td>Budgets, saving, taxes and good money habits</td></tr>
+<tr><td>CFA charterholder</td><td>Researching companies and reading results</td></tr>
+<tr><td>Certified Financial Planner</td><td>Goals, SIPs, mutual funds and college planning</td></tr>
+<tr><td>SEBI-registered investment adviser</td><td>How markets work, risk and avoiding scams</td></tr>
+</table>
+<h3>How to request a class</h3>
+<ol class="steps">
+<li><b>Choose an expert</b> by tapping a card.</li>
+<li><b>Pick a topic</b>, a <b>date</b> (tomorrow or later) and a <b>time</b>. Weekday evening and weekend morning slots are available.</li>
+<li>Optional: type what you want to ask (up to 300 characters).</li>
+<li>A parent checks the <b>parent’s email</b> (the video link is sent there) and types the <b>Parent PIN</b>.</li>
+<li>Tap <b>Request class</b>. If payment is needed, the UPI screen opens (Chapter 17).</li>
+<li>The request appears under <b>My class requests</b> as “Requested”. The parent gets a confirmation email with the video link within 24 hours.</li>
+</ol>
+<h3>Price</h3>
+<p><b>₹199</b> for 30 minutes, paid by a parent. <b>Plus members get their first class free.</b> To cancel, tap <b>Cancel request</b> twice. Paid classes are refunded in 3 to 5 days.</p>
+</section>
+
+<!-- ====================== 14. BATTLE ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 14</div>
+<h1>Battle: compete with friends <span class="new">NEW</span></h1>
+<p class="lead">A fast trading game for 2 or 3 players. Everyone gets <b>₹10,000</b> and the <b>same 6 stocks</b> at the same prices. When the timer ends, whoever has the most money wins.</p>
+<img class="shot s70" src="img/battle-setup.png" alt="Battle setup">
+<p class="cap">Setting up a battle.</p>
+<h3>Two ways to play</h3>
+<table>
+<tr><th style="width:26%">Mode</th><th>How</th></tr>
+<tr><td><b>On this device</b></td><td>2 or 3 players share one laptop or tablet. Type each player’s name (Player 1 is the logged-in student) and tap <b>Start battle</b>. Everyone taps their own column.</td></tr>
+<tr><td><b>Online with friends</b></td><td>Each friend uses their own phone or laptop and their own JuniorMint account. One player taps <b>Create battle code</b> and gets a 5-letter code like <b>K7Q2M</b>. Friends open Battle → Online with friends, type the code and tap <b>Join</b>. When at least 2 players are in the lobby, the host taps <b>Start battle</b>. Up to 3 players.</td></tr>
+</table>
+<p>Choose the battle length: <b>1, 2, 3 or 5 minutes</b>.</p>
+<h3>During the battle</h3>
+<img class="shot" src="img/battle-live.png" alt="Battle in progress">
+<p class="cap">A 3-player battle on one device. Top: timer and shares per tap. Middle: the 6 stocks. Bottom: each player’s money.</p>
+<ul>
+<li>A short countdown lets everyone look at the stocks first.</li>
+<li>Prices change every <b>2 seconds</b>. Each stock card shows its price, how many rupees it moved since the start, and a mini chart.</li>
+<li>Tap <b>Buy</b> or <b>Sell</b> next to a stock in your own panel. <b>Shares per tap</b> (1, 5 or 10) sets how many shares each tap buys or sells.</li>
+<li>Sometimes a stock makes a <b>big move</b> and a message pops up, for example “Big move! NTPC jumped up”.</li>
+<li>Your panel shows your cash, your total value and your gain or loss.</li>
+<li>Online, a <b>Live scores</b> box shows everyone’s money as the game goes on.</li>
+</ul>
+<h3>Results</h3>
+<img class="shot" src="img/battle-results.png" alt="Battle results">
+<p class="cap">Results: the winner, everyone’s final money, and what the battle teaches.</p>
+<p>At the end, shares are valued at the final price and added to cash. The results show the winner (ties are possible), each player’s final money, how many stocks they held, and a lesson: the best and worst stock and who diversified most. The logged-in player earns <b>25 coins for a win</b> or <b>10 coins for playing</b>. Your record (played and won) is saved, and your first win unlocks the <b>Battle champ</b> badge.</p>
+<div class="box simple"><div class="t">What battles teach</div>Short battles are mostly luck, and that is the lesson. Over years, good businesses, patience and spreading your money matter much more than fast trading.</div>
+<div class="box friend"><div class="t">Explain it to a friend</div>“We each get ₹10,000 and the same 6 shares. Buy low, sell high, and whoever has the most money after 2 minutes wins.”</div>
+</section>
+
+<!-- ====================== 15. LEADERBOARD ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 15</div>
+<h1>Leaderboard and Top portfolios <span class="new">NEW TAB</span></h1>
+<p>The Leaderboard has two tabs at the top.</p>
+<h3>Tab 1: Overall score</h3>
+<img class="shot half" src="img/board-score.png" alt="Overall score">
+<p><b>Score = coins + portfolio gains</b>. You get 1 point for every ₹100 you gained from trading. Your row is highlighted. Your <b>league</b> is shown at the top right:</p>
+<table><tr><th>League</th><th>Score</th></tr><tr><td>Bronze</td><td>0 to 149</td></tr><tr><td>Silver</td><td>150 to 299</td></tr><tr><td>Gold</td><td>300 and above</td></tr></table>
+<h3>Tab 2: Top portfolios</h3>
+<img class="shot" src="img/board-portfolios.png" alt="Top portfolios">
+<p class="cap">Top portfolios: the top 3 on a podium, then everyone in a table.</p>
+<p>This ranks students only by how much money they made from <b>trading</b>:</p>
+<ul>
+<li><b>Portfolio</b>: total value (cash + shares).</li>
+<li><b>Gain</b>: portfolio value − ₹1,00,000 starting money − rupees converted from coins.</li>
+<li><b>Top holdings</b>: the student’s 3 biggest investments, so you can see what winners own.</li>
+</ul>
+<p>Names marked <span class="pill" style="background:#f1f3f0;color:#5d6964">sample</span> are examples shown when there are only a few real players.</p>
+<div class="box try"><div class="t">Try this</div>Look at the Top holdings of the #1 portfolio. How many different sectors do they own?</div>
+</section>
+
+<!-- ====================== 16. MY LEARNING ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 16</div>
+<h1>My Learning: proof you are learning</h1>
+<img class="shot" src="img/learning.png" alt="My Learning">
+<p class="cap">My Learning: Money IQ growth, skills, decision journal, activity and badges.</p>
+<h3>Money IQ check</h3>
+<p>An 8-question test with no hints that measures what you know <b>right now</b>. Your first try is your <b>baseline</b>. After a few lessons and trades, tap <b>Retake check</b>. The <b>Growth since you joined</b> card shows baseline vs. now, skill by skill: grey bars are your first try, green bars your latest. The answers are shown at the end.</p>
+<h3>The 7 skills</h3>
+<table>
+<tr><td style="width:30%">Saving &amp; budgeting</td><td>Planning money before spending it</td></tr>
+<tr><td>Scam safety</td><td>Spotting fake messages and tips</td></tr>
+<tr><td>Stock basics</td><td>What shares and markets are</td></tr>
+<tr><td>Diversification</td><td>Spreading money across companies and sectors</td></tr>
+<tr><td>Reading the news</td><td>How news moves prices</td></tr>
+<tr><td>Valuation (Seniors)</td><td>Is a share cheap or expensive? P/E, dividends</td></tr>
+<tr><td>Risk &amp; short selling</td><td>Bigger rewards come with bigger risks</td></tr>
+</table>
+<p>Each skill gets a mastery level: <b>Not started → Beginner → Learning → Confident → Mastered</b>. Every answer in lessons, quizzes and Money IQ counts, and recent answers count more. Tap a skill to practise it.</p>
+<h3>Other boxes</h3>
+<ul>
+<li><b>Decision quality</b>: the share of your trades that had a researched reason (✓ reasons).</li>
+<li><b>Decision journal</b>: how often you picked each reason. Aim for mostly green ✓ reasons.</li>
+<li><b>Streak</b>: days in a row you used JuniorMint.</li>
+<li><b>Badges</b>: 12 achievements to unlock.</li>
+</ul>
+<table>
+<tr><th>Badge</th><th>How to get it</th><th>Badge</th><th>How to get it</th></tr>
+<tr><td>First trade</td><td>Make your first trade</td><td>Growth mindset</td><td>Money IQ up 20+ points</td></tr>
+<tr><td>Diversifier</td><td>Own 3+ sectors at once</td><td>Bear tamer</td><td>Place a short sell</td></tr>
+<tr><td>News reader</td><td>Trade because of the news</td><td>On a roll</td><td>3-day streak</td></tr>
+<tr><td>Scam buster</td><td>Finish Scam spotter</td><td>Bookworm</td><td>Finish every lesson in your track</td></tr>
+<tr><td>Quiz ace</td><td>Perfect Quiz Lab round</td><td>Battle champ <span class="new">NEW</span></td><td>Win a Battle</td></tr>
+<tr><td>Self-aware</td><td>Take the Money IQ check</td><td>Coin investor <span class="new">NEW</span></td><td>Convert coins into ₹</td></tr>
+</table>
+</section>
+
+<!-- ====================== 17. PLANS & UPI ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 17</div>
+<h1>Plans and paying with UPI <span class="new">NEW UPI</span></h1>
+<h3>The three plans</h3>
+<table>
+<tr><th style="width:18%">Plan</th><th style="width:22%">Price</th><th>What you get</th></tr>
+<tr><td><b>Free</b></td><td>₹0 forever</td><td>The 10 biggest Sensex companies, all lessons for your age, Money IQ and My Learning, Quiz Lab, Richie, Leaderboard, Battle.</td></tr>
+<tr><td><b>Plus</b></td><td>₹99/month or ₹799/year (save ₹389)</td><td>All 30 Sensex companies, the parent weekly report card, family leagues and badges, completion certificates, priority support, and the first Expert Class free.</td></tr>
+<tr><td><b>Schools</b></td><td>₹299 per student per year</td><td>Teacher dashboard and class leagues, lesson plans for Classes 6–12, inter-school Sensex challenge, teacher workshops. Use Contact us on the Parents page.</td></tr>
+</table>
+<img class="shot half" src="img/plans-checkout.png" alt="Plus checkout">
+<p class="cap">The parent checkout for Plus.</p>
+<h3>How a parent pays with UPI</h3>
+<div class="two"><img class="shot" src="img/upi-1.png" alt="UPI step 1"><img class="shot" src="img/upi-2.png" alt="UPI step 2"></div>
+<ol class="steps">
+<li>On <b>Plans</b>, tap <b>Upgrade with parent approval</b>. Choose <b>Monthly</b> or <b>Yearly</b>.</li>
+<li>Choose <b>UPI</b> as the payment method (Card and Net banking are also there).</li>
+<li>The parent types the <b>Parent PIN</b> and taps <b>Continue to UPI</b>.</li>
+<li>Type the parent’s <b>UPI ID</b>, which looks like <b>name@bank</b> (for example priya@okicici), and tap <b>Send payment request</b>.</li>
+<li>Open your UPI app (Google Pay, PhonePe, Paytm, BHIM or your bank’s app) and approve the request with <b>your UPI PIN in that app</b>.</li>
+<li>JuniorMint shows <b>Payment successful</b> with a UPI reference number. Tap <b>Continue</b>.</li>
+</ol>
+<img class="shot half" src="img/upi-3.png" alt="Payment successful">
+<p>Every payment is listed under <b>Payment history</b> on the Plans page.</p>
+<div class="box warn"><div class="t">Important: demo mode</div>Right now UPI runs in <b>demo mode</b>: no real money moves, and the “I approved it (demo)” button stands in for your UPI app. Real payments will go through an RBI-authorised payment company (like Razorpay) in a later version.</div>
+<div class="box warn"><div class="t">Careful</div>JuniorMint will <b>never</b> ask for your UPI PIN, OTP or bank password. You only type your UPI PIN inside your own UPI app. If anyone asks for it, it is a scam.</div>
+</section>
+
+<!-- ====================== 18. PARENTS PAGE ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 18</div>
+<h1>Parents page</h1>
+<img class="shot" src="img/parents.png" alt="Parents page">
+<p class="cap">The page for parents and teachers.</p>
+<h3>Weekly report card (Plus)</h3>
+<p>A one-page summary of the child’s learning:</p>
+<table>
+<tr><td style="width:32%">Money IQ</td><td>Latest score and growth since the baseline</td></tr>
+<tr><td>Lessons completed</td><td>How many of the lessons for their track</td></tr>
+<tr><td>Strongest skill / Needs practice</td><td>Best and weakest of the 7 skills</td></tr>
+<tr><td>Best quiz score</td><td>Out of 8</td></tr>
+<tr><td>Decision quality</td><td>How many trades had a researched reason</td></tr>
+<tr><td>Diversification</td><td>How many sectors they own (aim for 3+)</td></tr>
+<tr><td>Active days</td><td>Total days used and current streak</td></tr>
+</table>
+<p>It ends with a conversation starter, for example “Which company did you pick, and why?”</p>
+<h3>Safety by design</h3>
+<p>A list of how JuniorMint keeps children safe (see also Chapter 22).</p>
+<h3>Contact us</h3>
+<p>Parents, teachers and schools can send a message with their name, role, email and message. We reply by email.</p>
+</section>
+
+<!-- ====================== 19. PROFILE ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 19</div>
+<h1>Profile and account settings</h1>
+<img class="shot" src="img/profile.png" alt="Profile">
+<table>
+<tr><th style="width:30%">Section</th><th>What you can do</th></tr>
+<tr><td>Account details</td><td>See your name, username, email, age and track, plan, member-since date, how you sign in, and where your data is stored.</td></tr>
+<tr><td>Birthday? Update your age</td><td>A parent types the new age and the Parent PIN. Turning 14 moves you to the Senior Track.</td></tr>
+<tr><td>Change password</td><td>Type your current password and a new one. (Google sign-in users change their password in their Google account.)</td></tr>
+<tr><td>Log out</td><td>Signs you out of this device.</td></tr>
+<tr><td>Reset portfolio</td><td>Sells everything and sets cash back to ₹1,00,000. Tap twice to confirm. Coins, lessons and badges stay; rupees converted from coins are not given back.</td></tr>
+<tr><td>Delete account</td><td>Deletes the account and all its data forever. Confirm with your password (or Google). This can’t be undone.</td></tr>
+</table>
+</section>
+
+<!-- ====================== 20. WHAT'S NEXT & HELP ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 20</div>
+<h1>What’s Next and Help</h1>
+<img class="shot half" src="img/whats-next.png" alt="What's Next">
+<h3>What’s Next (the roadmap)</h3>
+<p>Shows what is already live and the features we plan to build: live BSE/NSE prices, real UPI AutoPay, voice Richie in Indian languages, a teacher dashboard, Hindi and 8 more languages, Android and iOS apps, a SIP simulator, family accounts, real investing at 18, and certificates. Tap <b>▲ Vote</b> on the ideas you want first; tap again to remove your vote.</p>
+<h3>Help</h3>
+<p>A 6-step quick guide: create an account, take the Money IQ check, watch the market, research then trade, learn and earn, and track your growth.</p>
+</section>
+
+<!-- ====================== 21. PHONE ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 21</div>
+<h1>Using JuniorMint on a phone</h1>
+<div style="text-align:center"><img class="shot phone" src="img/mobile-home.png" alt="Phone home"><img class="shot phone" src="img/mobile-menu.png" alt="Phone menu"></div>
+<p class="cap">Left: Home on a phone. Right: the full menu opened with ☰.</p>
+<ul>
+<li>A bar at the bottom of the screen has <b>Home, Market, Lessons, Progress</b> and <b>More</b>.</li>
+<li><b>More</b> or the <b>☰</b> button at the top left opens the full menu with every page.</li>
+<li>Tap outside the menu to close it.</li>
+<li>Battles on one phone work best with 2 players. For 3 players, use a laptop or tablet, or play online.</li>
+<li>Tip: in your phone browser, choose “Add to Home Screen” to open JuniorMint like an app.</li>
+</ul>
+</section>
+
+<!-- ====================== 22. PARENT GUIDE ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 22</div>
+<h1>Guide for parents</h1>
+<h3>Is it safe?</h3>
+<ul>
+<li><b>Play money only.</b> Children never trade with real money and never enter bank or card details.</li>
+<li><b>Parent PIN</b> approves every payment, every Expert Class and every age change.</li>
+<li><b>Parental consent</b> is collected at sign-up, as required by India’s DPDP Act 2023.</li>
+<li><b>Secure accounts.</b> Passwords and data are protected by Google Firebase. Each child can only see their own data.</li>
+<li><b>No ads to children</b>, and children’s data is never sold.</li>
+<li><b>Richie AI</b> follows kid-safe rules: no stock tips, no personal data, off-topic questions are steered back.</li>
+<li><b>Short selling</b> only for Seniors (14+), and only after a lesson and a test.</li>
+</ul>
+<h3>A 10-minute weekly routine</h3>
+<ol class="steps">
+<li>Ask your child to show you their <b>Home</b> page and explain one holding.</li>
+<li>Open <b>My Learning</b> together: has the Money IQ grown? Which skill is weakest?</li>
+<li>Look at the <b>Decision journal</b>: are most trades backed by real reasons?</li>
+<li>Play a 2-minute <b>Battle</b> together on one device.</li>
+<li>Pick one lesson for the coming week.</li>
+</ol>
+<h3>Conversation starters</h3>
+<ul>
+<li>“Which company did you pick, and why?”</li>
+<li>“What would make that company’s price go down?”</li>
+<li>“If you had ₹500 pocket money, how would the 50-30-20 rule split it?”</li>
+<li>“How would you spot a scam message?”</li>
+</ul>
+<div class="box parent"><div class="t">What JuniorMint is not</div>It is not a real trading account and not investment advice. Prices are simulated. Real investing in India needs an adult (18+) or a guardian-operated demat account.</div>
+</section>
+
+<!-- ====================== 23. EXPLAIN TO A FRIEND ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 23</div>
+<h1>Explain JuniorMint to a friend</h1>
+<p class="lead">Students learn best when they teach. Use these ready-made explanations.</p>
+<h3>The 30-second explanation</h3>
+<div class="box friend"><div class="t">Say this</div>“JuniorMint is a share market game with pretend money. You get ₹1 lakh to invest in India’s 30 biggest companies, like Reliance and TCS. You do lessons and quizzes to earn coins, chat with an AI called Richie, and battle your friends. It even shows how much smarter you got with a Money IQ score.”</div>
+<h3>Explain the big ideas in one line each</h3>
+<table>
+<tr><th style="width:24%">Idea</th><th>One-line explanation</th></tr>
+<tr><td>Share</td><td>A tiny piece of a company you can own.</td></tr>
+<tr><td>Sensex</td><td>One number showing how India’s 30 biggest companies are doing together.</td></tr>
+<tr><td>Diversification</td><td>Don’t put all your eggs in one basket. Buy different kinds of companies.</td></tr>
+<tr><td>Dividend</td><td>Pocket money a company pays its owners from its profits.</td></tr>
+<tr><td>Compounding</td><td>A snowball: money earns money, and that money earns more money.</td></tr>
+<tr><td>Inflation</td><td>Prices slowly go up, so the same ₹100 buys a little less each year.</td></tr>
+<tr><td>Risk</td><td>Bigger possible rewards usually come with bigger possible losses.</td></tr>
+<tr><td>P/E ratio</td><td>How many rupees people pay for ₹1 of a company’s yearly profit.</td></tr>
+<tr><td>Short selling</td><td>Sell first, buy back later, hoping the price falls (the cricket bat story).</td></tr>
+<tr><td>Scam</td><td>Anyone who rushes you, promises easy money or asks for a PIN or OTP.</td></tr>
+</table>
+<h3>Show a friend in 5 minutes</h3>
+<ol class="steps">
+<li>Log in and show <b>Home</b>: your money, the Sensex and your next step.</li>
+<li>Open <b>Market</b>, pick a company you both know and read its report card.</li>
+<li>Ask <b>Richie</b> a question together.</li>
+<li>Play a <b>1-minute Battle</b> on one device.</li>
+<li>Show <b>My Learning</b> and your badges.</li>
+</ol>
+</section>
+
+<!-- ====================== 24. TROUBLESHOOTING ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 24</div>
+<h1>Problems and quick fixes</h1>
+<table>
+<tr><th style="width:38%">Problem</th><th>What to do</th></tr>
+<tr><td>I forgot my password</td><td>On the login screen tap <b>Forgot?</b>, type your email and open the reset link in your inbox (check spam too).</td></tr>
+<tr><td>“Email or password is incorrect”</td><td>Check the email spelling and Caps Lock. Too many tries locks the account for a short time; wait a minute.</td></tr>
+<tr><td>“That username is taken”</td><td>Someone else has it. Add numbers or an underscore.</td></tr>
+<tr><td>“Parent PIN is not correct”</td><td>Ask the parent who set it. The Parent PIN is not the same as the password.</td></tr>
+<tr><td>A company shows a lock and “Plus”</td><td>The Free plan trades the 10 biggest companies. A parent can upgrade on Plans.</td></tr>
+<tr><td>“Not enough cash”</td><td>Buy fewer shares, sell something, or tap <b>Convert N coins to ₹</b> if it appears.</td></tr>
+<tr><td>“Pick a reason first”</td><td>Tap one of the “Why are you buying?” reasons before Buy.</td></tr>
+<tr><td>Short sell is locked</td><td>Juniors can’t short. Seniors must pass the Short Selling Lab lesson first.</td></tr>
+<tr><td>Richie says “Built-in answers”</td><td>Richie couldn’t reach the AI. Check your internet and try again in a minute. He still answers common questions.</td></tr>
+<tr><td>Battle code doesn’t work</td><td>Codes have 5 letters or numbers. Check that the battle hasn’t already started and isn’t full (3 players max).</td></tr>
+<tr><td>Online battles say they need the live site</td><td>You are in Local demo mode. Use the main website with internet.</td></tr>
+<tr><td>“Local demo mode” in the top bar</td><td>Your progress is saved only on this device. Use juniormint-sharktank.web.app or juniormint.vercel.app with internet for cloud saving.</td></tr>
+<tr><td>“Sync error” in the top bar</td><td>Your last change didn’t save to the cloud. Check the internet; it saves again on your next action.</td></tr>
+<tr><td>“Continue with Google” fails on the Vercel site</td><td>Use email and password, or the main website, until Google sign-in is switched on for that address.</td></tr>
+<tr><td>News link didn’t open</td><td>It opens in a new tab. Allow pop-ups for JuniorMint.</td></tr>
+<tr><td>Nothing updates / looks old</td><td>Refresh the page. The site always loads the newest version.</td></tr>
+</table>
+<p>Still stuck? Use <b>Parents → Contact us</b>.</p>
+</section>
+
+<!-- ====================== 25. GLOSSARY ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 25</div>
+<h1>Money dictionary (A to Z)</h1>
+<dl class="gl">
+<div><dt>Asset</dt><dd>Something you own that has value: cash, gold, shares, a house.</dd></div>
+<div><dt>Barter</dt><dd>Swapping things directly without money, like rice for shoes.</dd></div>
+<div><dt>Bear market</dt><dd>When prices fall a lot (20% or more) and people feel scared.</dd></div>
+<div><dt>Beta</dt><dd>How much a share swings compared with the whole market. Above 1 = swings more.</dd></div>
+<div><dt>BSE / NSE</dt><dd>India’s two big stock exchanges, where shares are bought and sold. BSE started in 1875.</dd></div>
+<div><dt>Budget</dt><dd>A plan for your money before you spend it.</dd></div>
+<div><dt>Bull market</dt><dd>When prices keep rising for a long time and people feel confident.</dd></div>
+<div><dt>Capital gain</dt><dd>Profit from selling something for more than you paid.</dd></div>
+<div><dt>CIBIL score</dt><dd>A score from 300 to 900 that shows how reliably an adult repays loans. 750+ is good.</dd></div>
+<div><dt>Compounding</dt><dd>Earning money on your earnings too, like a snowball getting bigger.</dd></div>
+<div><dt>Cover</dt><dd>Buying back shares to close a short sell.</dd></div>
+<div><dt>Demat account</dt><dd>A digital locker where real shares are kept.</dd></div>
+<div><dt>Diversification</dt><dd>Spreading money across different companies and sectors to lower risk.</dd></div>
+<div><dt>Dividend</dt><dd>Part of a company’s profit paid to its shareholders.</dd></div>
+<div><dt>Emergency fund</dt><dd>Money kept aside only for surprises, like a broken phone.</dd></div>
+<div><dt>EPS</dt><dd>Earnings per share: a company’s profit divided by its number of shares.</dd></div>
+<div><dt>FD (fixed deposit)</dt><dd>Money locked in a bank for a fixed time at a fixed interest rate.</dd></div>
+<div><dt>FIRE</dt><dd>Financial Independence, Retire Early: having enough invested to pay for your life.</dd></div>
+<div><dt>FOMO</dt><dd>Fear of missing out: buying just because everyone else is.</dd></div>
+<div><dt>Index fund</dt><dd>A low-cost fund that copies an index like the Nifty 50.</dd></div>
+<div><dt>Inflation</dt><dd>Prices slowly rising, so money buys a little less each year.</dd></div>
+<div><dt>Interest</dt><dd>Extra money paid for using someone else’s money: banks pay savers and charge borrowers.</dd></div>
+<div><dt>IPO</dt><dd>Initial Public Offering: when a company sells shares to the public for the first time.</dd></div>
+<div><dt>Liability</dt><dd>Money you owe, like a loan.</dd></div>
+<div><dt>Margin</dt><dd>Money kept aside as a safety deposit when you short sell.</dd></div>
+<div><dt>Margin call</dt><dd>When losses get too big and the short is closed for you.</dd></div>
+<div><dt>Market capitalisation</dt><dd>Share price × number of shares: the total value of a company.</dd></div>
+<div><dt>Mutual fund</dt><dd>Many people’s money pooled together and invested by a professional.</dd></div>
+<div><dt>Net worth</dt><dd>What you own minus what you owe.</dd></div>
+<div><dt>Nifty 50</dt><dd>An index of 50 big companies on the NSE.</dd></div>
+<div><dt>P&amp;L</dt><dd>Profit and loss: how much you made or lost.</dd></div>
+<div><dt>P/E ratio</dt><dd>Price ÷ earnings per share. How many rupees you pay for ₹1 of yearly profit.</dd></div>
+<div><dt>Phishing</dt><dd>Fake messages that try to steal passwords, PINs or OTPs.</dd></div>
+<div><dt>Portfolio</dt><dd>All your investments together, plus cash.</dd></div>
+<div><dt>RBI</dt><dd>Reserve Bank of India: India’s central bank, which issues rupee notes.</dd></div>
+<div><dt>Risk</dt><dd>The chance an investment loses value.</dd></div>
+<div><dt>Rule of 72</dt><dd>72 ÷ yearly return = years for money to double.</dd></div>
+<div><dt>SEBI</dt><dd>The referee of India’s share market, which keeps it fair.</dd></div>
+<div><dt>Sector</dt><dd>A group of similar companies: banks, IT, cars, pharma.</dd></div>
+<div><dt>Sensex</dt><dd>An index of 30 big companies on the BSE.</dd></div>
+<div><dt>Share</dt><dd>A small piece of ownership in a company.</dd></div>
+<div><dt>Short selling</dt><dd>Selling borrowed shares first and buying them back later, hoping the price falls.</dd></div>
+<div><dt>SIP</dt><dd>Systematic Investment Plan: investing a fixed amount every month.</dd></div>
+<div><dt>Stock exchange</dt><dd>A marketplace for buying and selling shares.</dd></div>
+<div><dt>Symbol</dt><dd>A company’s short name on the exchange, like INFY for Infosys.</dd></div>
+<div><dt>UPI</dt><dd>Unified Payments Interface: India’s system for paying instantly from a phone.</dd></div>
+<div><dt>UPI ID</dt><dd>Your payment address, like name@bank.</dd></div>
+</dl>
+</section>
+
+<!-- ====================== 26. TEAM ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 26</div>
+<h1>For the JuniorMint team</h1>
+<p class="small">This chapter is for the people who run the website. Students and parents can skip it.</p>
+<h3>Where things live</h3>
+<table>
+<tr><th style="width:34%">Thing</th><th>Where</th></tr>
+<tr><td>The whole app</td><td><b>JuniorMint.html</b> (one file)</td></tr>
+<tr><td>Main website</td><td>Firebase Hosting: juniormint-sharktank.web.app</td></tr>
+<tr><td>Second website + Richie AI</td><td>Vercel: juniormint.vercel.app (Richie’s server code is <b>api/richie.js</b>)</td></tr>
+<tr><td>Gemini AI key</td><td>Vercel environment variable <b>GEMINI_API_KEY</b> (secret). Never put it in the HTML.</td></tr>
+<tr><td>Accounts and data</td><td>Firebase Authentication + Cloud Firestore (Mumbai). Rules in <b>firestore.rules</b>.</td></tr>
+<tr><td>Code backup</td><td>GitHub (private): modernagecoder/juniormint</td></tr>
+<tr><td>This manual</td><td><b>docs/manual.html</b> → <b>docs/JuniorMint-Manual.pdf</b></td></tr>
+</table>
+<h3>Publishing changes</h3>
+<table>
+<tr><th style="width:34%">To update</th><th>Run in the project folder</th></tr>
+<tr><td>Main website + rules</td><td><code>firebase deploy --only firestore:rules,hosting</code></td></tr>
+<tr><td>Vercel website + Richie</td><td><code>vercel deploy --prod</code></td></tr>
+<tr><td>Change the Gemini key</td><td><code>vercel env rm GEMINI_API_KEY production</code> then <code>vercel env add GEMINI_API_KEY production</code>, then redeploy</td></tr>
+<tr><td>Rebuild this manual</td><td><code>node docs/build-manual.mjs</code></td></tr>
+<tr><td>Test without touching live data</td><td>Open JuniorMint.html with <code>?local=1</code> at the end of the address</td></tr>
+</table>
+<h3>Keeping this manual up to date</h3>
+<ol class="steps">
+<li>After any change to the website, edit <b>docs/manual.html</b> in simple language.</li>
+<li>Raise the version number on the cover, update Chapter 1 and add a Change log row.</li>
+<li>Run <code>node docs/build-manual.mjs</code>. It opens the app in local demo mode, retakes every screenshot and makes a new PDF.</li>
+</ol>
+</section>
+
+<!-- ====================== 27. CHANGE LOG ====================== -->
+<section class="chapter">
+<div class="kicker">Chapter 27</div>
+<h1>Change log</h1>
+<p>Newest first. Every update to JuniorMint is recorded here.</p>
+<table>
+<tr><th style="width:17%">Date</th><th style="width:11%">Version</th><th>Changes</th></tr>
+<tr><td>15 Nov 2026</td><td>2.0</td><td>
+<ul style="margin:0">
+<li>Price and portfolio changes shown in rupees instead of % signs.</li>
+<li>Made-up practice news removed; real news links to Google News added on Home and every company.</li>
+<li>Coin wallet: convert coins into play rupees (1 coin = ₹100); “Convert coins” shortcut in the Market.</li>
+<li>Expert Class: request 1:1 video classes with CA, CFA, CFP or SEBI RIA experts; Parent PIN; ₹199 or free first class on Plus.</li>
+<li>Richie answers with Google Gemini AI through a secure server, with built-in answers as backup.</li>
+<li>Leaderboard: new Top portfolios tab with podium, value, gain and top holdings.</li>
+<li>UPI checkout (demo) for Plus and Expert Class, plus Payment history.</li>
+<li>Battle: 2–3 players, on one device or online with a 5-letter code; 1–5 minute games; coins for playing and winning.</li>
+<li>New badges: Battle champ, Coin investor.</li>
+<li>Fixes: Home no longer resets while typing; payments can’t get stuck; logging out clears battles and chats.</li>
+<li>Website also available at juniormint.vercel.app; code backed up on GitHub.</li>
+<li>This manual created.</li>
+</ul></td></tr>
+<tr><td>4 Nov 2026</td><td>1.0</td><td>
+<ul style="margin:0">
+<li>Live on Firebase with secure accounts, Google sign-in, Parent PIN and parental consent.</li>
+<li>All 30 Sensex companies with simulated prices; Junior and Senior tracks.</li>
+<li>30 lessons, Quiz Lab, Money IQ before/after, skill mastery, decision journal and badges.</li>
+<li>Short Selling Lab for Seniors; Plans (Free, Plus, Schools); Parents report card; roadmap voting.</li>
+</ul></td></tr>
+</table>
+<p class="small" style="margin-top:20px">JuniorMint is an educational simulator. All money is play money and all prices are simulated. Nothing in this app or manual is investment advice.</p>
+</section>
+
+</body>
+</html>
