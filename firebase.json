@@ -15,7 +15,11 @@
       "**/*.md",
       "**/.*",
       "**/node_modules/**",
-      "functions/**"
+      "functions/**",
+      "**/.*/**",
+      ".git/**",
+      ".claude/**",
+      "README*"
     ],
     "rewrites": [
       {
