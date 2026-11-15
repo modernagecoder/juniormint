@@ -104,8 +104,10 @@ async function pdf() {
     headerTemplate: "<div></div>",
     footerTemplate: `<div style="width:100%;font:8px Helvetica,Arial;color:#8a958f;padding:0 14mm;display:flex;justify-content:space-between"><span>JuniorMint User Manual</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
   });
-  writeFileSync(join(ROOT, "docs/JuniorMint-Manual.pdf"), Buffer.from(r.data, "base64"));
-  console.log("PDF written: docs/JuniorMint-Manual.pdf");
+  const buf = Buffer.from(r.data, "base64");
+  writeFileSync(join(ROOT, "docs/JuniorMint-Manual.pdf"), buf);
+  writeFileSync(join(ROOT, "JuniorMint-Manual.pdf"), buf); // the copy the website's Download button serves
+  console.log("PDF written: docs/JuniorMint-Manual.pdf (+ JuniorMint-Manual.pdf for the website)");
 }
 
 try {
