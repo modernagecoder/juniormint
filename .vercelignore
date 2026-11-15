@@ -1,0 +1,8 @@
+*.md
+.claude
+.firebase
+.firebaserc
+firebase.json
+firestore.rules
+firestore.indexes.json
+functions

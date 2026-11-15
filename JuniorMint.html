@@ -159,9 +159,10 @@ const FIREBASE_CONFIG={
   messagingSenderId:"199309931455",
   appId:"1:199309931455:web:f93f11b50559073212670a"
 };
-/* Richie AI: URL of the Cloud Function in functions/index.js (needs `firebase deploy --only functions`).
+/* Richie AI: the Gemini function in api/richie.js, hosted on Vercel (key in Vercel's GEMINI_API_KEY).
+   On Vercel it is same-origin; from Firebase Hosting or localhost we call the Vercel copy.
    If it can't be reached, Richie falls back to his built-in answers. */
-const RICHIE_AI_URL="https://asia-south1-juniormint-sharktank.cloudfunctions.net/richie";
+const RICHIE_AI_URL=/\.vercel\.app$/.test(location.hostname)?"/api/richie":"https://juniormint.vercel.app/api/richie";
 /* 1 coin = this many play-money rupees when converted */
 const COIN_R=100;
 
