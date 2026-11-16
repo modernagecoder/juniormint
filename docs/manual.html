@@ -77,7 +77,7 @@ tr{break-inside:avoid}
   </div>
   <img src="img/home.png" alt="JuniorMint home screen">
   <div class="meta">
-    <b style="color:#fff">Manual version 2.3</b> · Updated 16 November 2026<br>
+    <b style="color:#fff">Manual version 2.4</b> · Updated 16 November 2026<br>
     Websites: juniormint-sharktank.web.app · juniormint.vercel.app<br>
     JuniorMint uses play money only. Nothing in this manual is investment advice.
   </div>
@@ -132,9 +132,10 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <section class="chapter">
 <div class="kicker">Chapter 1</div>
 <h1>What changed in this version</h1>
-<p class="lead">Versions 2.0 to 2.3 (15–16 November 2026) add eight big features, this manual, a fairer market and many small fixes. Each item below has its own chapter later; older changes are in the Change log (Chapter 27).</p>
+<p class="lead">Versions 2.0 to 2.4 (15–16 November 2026) add eight big features, this manual, a fairer market and many small fixes. Each item below has its own chapter later; older changes are in the Change log (Chapter 27).</p>
 <table>
 <tr><th style="width:30%">Change</th><th>What it means for you</th><th style="width:12%">Chapter</th></tr>
+<tr><td><b>Real NSE prices</b> <span class="new">2.4</span></td><td>The Market, ticker, Home and Sensex now show <b>real prices from the National Stock Exchange</b>, about a minute delayed. Prices only move while the market is open (9:15 am to 3:30 pm, Monday to Friday). You still trade with play money.</td><td>2, 5, 7</td></tr>
 <tr><td><b>Fair, shared market</b> <span class="new">2.2</span></td><td>Prices are now the same on every phone and laptop and always stay realistic. Before this, prices could drift to impossible levels and differ between devices, causing fake profits and negative cash. To make it fair, <b>every account got a fresh start</b> on 16 November 2026: same login, username and plan, but everything else starts again from zero.</td><td>2, 9</td></tr>
 <tr><td><b>No more % signs</b> on prices</td><td>Price changes now show in rupees, like <b>+₹11.85 today</b>, instead of percentages. Rupees are easier to understand: you can see exactly how much money went up or down.</td><td>5, 7</td></tr>
 <tr><td><b>Real news from Google News</b></td><td>The made-up practice headlines are gone. Every company and the Home page now have links that open real news on Google News.</td><td>8</td></tr>
@@ -181,7 +182,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 </table>
 
 
-<div class="box warn"><div class="t">Careful</div>The prices in JuniorMint are <b>simulated</b>. They start close to real prices and move like a real market, but they are not the live prices from the stock exchange. Everyone sees the same price at the same moment, on every device, and prices always stay within a realistic range of their real level. Never use JuniorMint prices to make real money decisions.</div>
+<div class="box warn"><div class="t">Careful</div>The prices in JuniorMint are <b>real NSE prices</b> (from Yahoo Finance, about a minute delayed), but the money is <b>play money</b>. Prices only move while the market is open: 9:15 am to 3:30 pm, Monday to Friday. If the live prices ever stop loading, JuniorMint shows <b>practice prices</b> close to real levels and says so. Never treat anything in JuniorMint as advice to buy real shares.</div>
 </section>
 
 <!-- ====================== 3. GETTING STARTED ====================== -->
@@ -268,7 +269,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <h1>Home</h1>
 <p class="lead">Home is your dashboard: a quick look at your money, the market, and what to do next.</p>
 <img class="shot" src="img/home.png" alt="Home page">
-<p class="cap">Home for Rohan (Senior). Numbers update every 2 seconds as prices move.</p>
+<p class="cap">Home for Rohan (Senior). While the market is open, prices update every minute.</p>
 
 <h3>The four boxes at the top</h3>
 <table>
@@ -280,7 +281,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 </table>
 
 <h3>The Sensex card</h3>
-<p>The big number is the <b>Sensex</b>: one number that shows how India’s 30 biggest companies are doing together. In JuniorMint it is calculated live from the 30 simulated prices. The line below says how many <b>points</b> it moved today. The chart shows the recent movement.</p>
+<p>The big number is the <b>Sensex</b>: one number that shows how India’s 30 biggest companies are doing together. In JuniorMint this is the <b>real Sensex</b>, about a minute delayed. The line below says how many <b>points</b> it moved since yesterday’s close. The label on the right says <b>Live</b> while the market is open, <b>Closed</b> after 3:30 pm and at weekends, or <b>Practice</b> if live prices aren’t available. The chart shows the recent movement.</p>
 <div class="box simple"><div class="t">In simple words</div>If most big companies go up, the Sensex goes up. It is like the average mood of the market.</div>
 
 <h3>Your next step</h3>
@@ -351,6 +352,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 
 <div class="box simple"><div class="t">In simple words: what is a share?</div>A company is split into many tiny pieces called <b>shares</b>. When you buy a share, you own a tiny piece of that company. If the company does well, more people want its shares and the price usually goes up. If it does badly, the price usually goes down.</div>
 
+<div class="box simple"><div class="t">Real prices</div>Every price in the Market is the real NSE price, about a minute delayed. The top of the Market tells you which you are seeing: <b>Live NSE prices</b>, <b>Market closed · last NSE prices</b>, or <b>Practice prices</b>. Note: Tata Motors split into two companies in 2025; JuniorMint shows its car company, <b>Tata Motors PV (TMPV)</b>.</div>
 <h3>The company list</h3>
 <ul>
 <li>Each row shows the short name (symbol, for example <b>INFY</b>), the full name, the price, and the change today in rupees.</li>
@@ -568,7 +570,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <p class="cap">A 3-player battle on one device. Top: timer and shares per tap. Middle: the 6 stocks. Bottom: each player’s money.</p>
 <ul>
 <li>A short countdown lets everyone look at the stocks first.</li>
-<li>Prices change every <b>2 seconds</b>. Each stock card shows its price, how many rupees it moved since the start, and a mini chart.</li>
+<li>Battles use <b>practice prices</b> (starting at today’s real levels), so you can play any time, even when the market is closed. Prices change every <b>2 seconds</b>. Each stock card shows its price, how many rupees it moved since the start, and a mini chart.</li>
 <li>Tap <b>Buy</b> or <b>Sell</b> next to a stock in your own panel. <b>Shares per tap</b> (1, 5 or 10) sets how many shares each tap buys or sells.</li>
 <li>Sometimes a stock makes a <b>big move</b> and a message pops up, for example “Big move! NTPC jumped up”.</li>
 <li>Your panel shows your cash, your total value and your gain or loss.</li>
@@ -776,7 +778,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <li>“If you had ₹500 pocket money, how would the 50-30-20 rule split it?”</li>
 <li>“How would you spot a scam message?”</li>
 </ul>
-<div class="box parent"><div class="t">What JuniorMint is not</div>It is not a real trading account and not investment advice. Prices are simulated. Real investing in India needs an adult (18+) or a guardian-operated demat account.</div>
+<div class="box parent"><div class="t">What JuniorMint is not</div>It is not a real trading account and not investment advice. Prices are real (slightly delayed), but all money is play money. Real investing in India needs an adult (18+) or a guardian-operated demat account.</div>
 </section>
 
 <!-- ====================== 23. EXPLAIN TO A FRIEND ====================== -->
@@ -833,6 +835,8 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <tr><td>News link didn’t open</td><td>It opens in a new tab. Allow pop-ups for JuniorMint.</td></tr>
 <tr><td>“Welcome to a fresh start!” and all my progress is back to zero</td><td>A one-time fresh start for every account on 16 November 2026, after the market fix. Your login, username and plan are the same; portfolio, coins, lessons, badges and Money IQ start again. Tap <b>Got it</b> to hide the message.</td></tr>
 <tr><td>Cash shows a minus sign</td><td>This was a bug before version 2.2. Log out and back in to get the repair. If it still shows, use Parents → Contact us.</td></tr>
+<tr><td>Prices aren’t moving</td><td>The market is probably closed. NSE trades 9:15 am to 3:30 pm, Monday to Friday (not on holidays). The Sensex card says <b>Closed</b>. Prices start moving again when the market opens.</td></tr>
+<tr><td>Sensex card says “Practice”</td><td>Live prices couldn’t load for a while, so JuniorMint uses practice prices. It switches back to real prices automatically.</td></tr>
 <tr><td>Nothing updates / looks old</td><td>Refresh the page. The site always loads the newest version.</td></tr>
 </table>
 <p>Still stuck? Use <b>Parents → Contact us</b>.</p>
@@ -905,6 +909,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <tr><td>Main website</td><td>Firebase Hosting: juniormint-sharktank.web.app</td></tr>
 <tr><td>Second website + Richie AI</td><td>Vercel: juniormint.vercel.app (Richie’s server code is <b>api/richie.js</b>)</td></tr>
 <tr><td>Gemini AI key</td><td>Vercel environment variable <b>GEMINI_API_KEY</b> (secret). Never put it in the HTML.</td></tr>
+<tr><td>Live prices</td><td><b>api/quotes.js</b> on Vercel fetches the 30 companies and the Sensex from Yahoo Finance (free, unofficial, no key). The CDN caches it for 1 minute while the market is open, 10 minutes when closed. Replace this file’s source with a licensed feed before a paid launch.</td></tr>
 <tr><td>Accounts and data</td><td>Firebase Authentication + Cloud Firestore (Mumbai). Rules in <b>firestore.rules</b>.</td></tr>
 <tr><td>Code backup</td><td>GitHub (private): modernagecoder/juniormint</td></tr>
 <tr><td>This manual</td><td><b>docs/manual.html</b> → <b>docs/JuniorMint-Manual.pdf</b>, copied to <b>JuniorMint-Manual.pdf</b> for the website’s Download button (redeploy both sites after rebuilding)</td></tr>
@@ -933,6 +938,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <p>Newest first. Every update to JuniorMint is recorded here.</p>
 <table>
 <tr><th style="width:17%">Date</th><th style="width:11%">Version</th><th>Changes</th></tr>
+<tr><td>16 Nov 2026</td><td>2.4</td><td><ul style="margin:0"><li>Real NSE prices (about 1 minute delayed) for all 30 companies and the real Sensex, from Yahoo Finance via the JuniorMint server.</li><li>Labels show Live, Closed or Practice; practice prices are used automatically if live prices are unavailable.</li><li>Practice and Battle prices now start at real levels. Tata Motors shown as Tata Motors PV (TMPV) after its 2025 demerger.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.3</td><td><ul style="margin:0"><li>New <b>Pay with UPI</b> card on the Plans page, always visible.</li><li>Plus members get a <b>Renew with UPI</b> button under “Your plan”.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.2</td><td><ul style="margin:0"><li>Fixed: prices could drift to impossible levels and were different on each device, which allowed fake profits and negative cash (one student had −₹5,51,255).</li><li>Prices are now calculated from the clock, so every device shows the same price, and they stay within a realistic range.</li><li>A margin call can no longer take more than the margin; cash can’t go below zero.</li><li>Fresh start for everyone: every existing account restarts from zero (₹1,00,000, no coins, lessons, badges, Money IQ, battles or payment history). Logins, usernames and plans are kept. The leaderboard was cleared.</li></ul></td></tr>
 <tr><td>15 Nov 2026</td><td>2.1</td><td><ul style="margin:0"><li>Download the manual (PDF) button added to Help, Parents and the login screen.</li></ul></td></tr>
@@ -959,7 +965,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <li>Short Selling Lab for Seniors; Plans (Free, Plus, Schools); Parents report card; roadmap voting.</li>
 </ul></td></tr>
 </table>
-<p class="small" style="margin-top:20px">JuniorMint is an educational simulator. All money is play money and all prices are simulated. Nothing in this app or manual is investment advice.</p>
+<p class="small" style="margin-top:20px">JuniorMint is an educational simulator. All money is play money. Prices are real NSE prices, delayed, from Yahoo Finance (or practice prices when those are unavailable). Nothing in this app or manual is investment advice.</p>
 </section>
 
 </body>

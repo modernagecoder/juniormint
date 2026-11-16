@@ -285,46 +285,57 @@ const syncPill=()=>BE&&BE.mode==="firebase"?`<span id="sync" class="pill ${SYNC=
 
 /* ================= market: all 30 Sensex companies ================= */
 /* [symbol, name, start price, sector, beta, index weight, P/E, dividend %, kid group, kid description] */
-const RAW=[["RELIANCE","Reliance Industries",1420,"Energy",1,10,24,.4,"phone","Runs Jio mobile & internet, petrol pumps and Reliance stores"],
-["HDFCBANK","HDFC Bank",980,"Banking",.9,13,20,1.1,"bank","India's biggest private bank: savings accounts, loans and cards"],
-["ICICIBANK","ICICI Bank",1400,"Banking",1,9,19,.8,"bank","Big bank that gives home loans and car loans and runs ATMs"],
-["INFY","Infosys",1500,"IT",.8,6,23,2.8,"comp","Builds software and apps for companies around the world"],
-["TCS","Tata Consultancy Services",3100,"IT",.7,4,23,3.8,"comp","India's largest IT company: writes software for banks and airlines"],
-["BHARTIARTL","Bharti Airtel",1950,"Telecom",.8,5,38,.5,"phone","Airtel mobile SIMs, 5G and home broadband"],
-["ITC","ITC Ltd",410,"FMCG",.6,4,25,3.4,"food","Makes Bingo chips, Sunfeast biscuits and Classmate notebooks"],
-["LT","Larsen & Toubro",3700,"Infrastructure",1.1,4,33,.9,"build","Builds metros, bridges, airports and power plants"],
-["SBIN","State Bank of India",880,"Banking",1.2,3,10,1.8,"bank","India's largest government bank with 22,000+ branches"],
-["TATAMOTORS","Tata Motors",690,"Auto",1.4,2,9,.9,"car","Makes Tata Nexon and Punch, trucks and Jaguar Land Rover"],
-["AXISBANK","Axis Bank",1150,"Banking",1.1,3,13,.1,"bank","Private bank with cards, loans and digital banking"],
-["KOTAKBANK","Kotak Mahindra Bank",2100,"Banking",.9,3,20,.1,"bank","Bank known for its 811 zero-balance digital account"],
-["HINDUNILVR","Hindustan Unilever",2450,"FMCG",.5,2.5,55,1.7,"food","Makes Dove, Surf Excel, Kissan ketchup and Lipton tea"],
-["BAJFINANCE","Bajaj Finance",1000,"Finance",1.3,2.5,33,.5,"bank","Lends money on EMI to buy phones, TVs and fridges"],
-["M&M","Mahindra & Mahindra",3500,"Auto",1.1,2.5,30,.6,"car","Makes the Thar, Scorpio and XUV, plus tractors"],
-["MARUTI","Maruti Suzuki",15500,"Auto",.8,2,28,.9,"car","India's biggest car maker: Swift, Baleno and Brezza"],
-["SUNPHARMA","Sun Pharma",1650,"Pharma",.6,2,35,.8,"med","Makes medicines sold in 100+ countries"],
-["HCLTECH","HCL Technologies",1500,"IT",.8,1.8,24,3.5,"comp","Runs computer systems and cloud services for global firms"],
-["NTPC","NTPC Ltd",340,"Power",.9,1.7,14,2.4,"build","Makes electricity that lights up millions of homes"],
-["POWERGRID","Power Grid Corp",290,"Power",.8,1.5,17,4,"build","Runs the giant power lines that carry electricity"],
-["TITAN","Titan Company",3500,"Consumer",.9,1.5,85,.3,"food","Makes Titan and Fastrack watches and Tanishq jewellery"],
-["ULTRACEMCO","UltraTech Cement",12000,"Cement",.9,1.3,50,.6,"build","India's biggest cement maker, used to build houses"],
-["ASIANPAINT","Asian Paints",2400,"Consumer",.7,1.2,55,1,"build","Paints that colour homes across India"],
-["NESTLEIND","Nestlé India",1200,"FMCG",.5,1,70,1.1,"food","Makes Maggi, KitKat, Munch and Nescafé"],
-["TECHM","Tech Mahindra",1500,"IT",1,1,35,2.7,"comp","Builds 5G and telecom software for phone companies"],
-["BAJAJFINSV","Bajaj Finserv",2000,"Finance",1.1,1,32,.1,"bank","Owns insurance and loan companies"],
-["TATASTEEL","Tata Steel",165,"Metals",1.5,1.2,50,2.1,"build","Makes steel for cars, buildings and bridges"],
-["ADANIPORTS","Adani Ports",1400,"Infrastructure",1.4,1,26,.5,"build","Runs India's biggest sea ports for ships"],
-["TRENT","Trent Ltd",4800,"Retail",1.2,1,100,.1,"food","Runs Zudio and Westside clothing stores"],
-["ETERNAL","Eternal (Zomato)",320,"Consumer Tech",1.5,1.5,300,0,"phone","Owns the Zomato food-delivery and Blinkit quick-delivery apps"]];
+const RAW=[["RELIANCE","Reliance Industries",1340,"Energy",1,10,24,.4,"phone","Runs Jio mobile & internet, petrol pumps and Reliance stores"],
+["HDFCBANK","HDFC Bank",804,"Banking",.9,13,20,1.1,"bank","India's biggest private bank: savings accounts, loans and cards"],
+["ICICIBANK","ICICI Bank",1584,"Banking",1,9,19,.8,"bank","Big bank that gives home loans and car loans and runs ATMs"],
+["INFY","Infosys",1142,"IT",.8,6,23,2.8,"comp","Builds software and apps for companies around the world"],
+["TCS","Tata Consultancy Services",2408,"IT",.7,4,23,3.8,"comp","India's largest IT company: writes software for banks and airlines"],
+["BHARTIARTL","Bharti Airtel",2106,"Telecom",.8,5,38,.5,"phone","Airtel mobile SIMs, 5G and home broadband"],
+["ITC","ITC Ltd",285,"FMCG",.6,4,25,3.4,"food","Makes Bingo chips, Sunfeast biscuits and Classmate notebooks"],
+["LT","Larsen & Toubro",4144,"Infrastructure",1.1,4,33,.9,"build","Builds metros, bridges, airports and power plants"],
+["SBIN","State Bank of India",1080,"Banking",1.2,3,10,1.8,"bank","India's largest government bank with 22,000+ branches"],
+["TATAMOTORS","Tata Motors PV (TMPV)",287,"Auto",1.4,2,9,.9,"car","Makes Tata Nexon and Punch cars, electric cars and Jaguar Land Rover"],
+["AXISBANK","Axis Bank",1331,"Banking",1.1,3,13,.1,"bank","Private bank with cards, loans and digital banking"],
+["KOTAKBANK","Kotak Mahindra Bank",489,"Banking",.9,3,20,.1,"bank","Bank known for its 811 zero-balance digital account"],
+["HINDUNILVR","Hindustan Unilever",1993,"FMCG",.5,2.5,55,1.7,"food","Makes Dove, Surf Excel, Kissan ketchup and Lipton tea"],
+["BAJFINANCE","Bajaj Finance",1117,"Finance",1.3,2.5,33,.5,"bank","Lends money on EMI to buy phones, TVs and fridges"],
+["M&M","Mahindra & Mahindra",3333,"Auto",1.1,2.5,30,.6,"car","Makes the Thar, Scorpio and XUV, plus tractors"],
+["MARUTI","Maruti Suzuki",12854,"Auto",.8,2,28,.9,"car","India's biggest car maker: Swift, Baleno and Brezza"],
+["SUNPHARMA","Sun Pharma",1880,"Pharma",.6,2,35,.8,"med","Makes medicines sold in 100+ countries"],
+["HCLTECH","HCL Technologies",1378,"IT",.8,1.8,24,3.5,"comp","Runs computer systems and cloud services for global firms"],
+["NTPC","NTPC Ltd",319,"Power",.9,1.7,14,2.4,"build","Makes electricity that lights up millions of homes"],
+["POWERGRID","Power Grid Corp",257,"Power",.8,1.5,17,4,"build","Runs the giant power lines that carry electricity"],
+["TITAN","Titan Company",4845,"Consumer",.9,1.5,85,.3,"food","Makes Titan and Fastrack watches and Tanishq jewellery"],
+["ULTRACEMCO","UltraTech Cement",12100,"Cement",.9,1.3,50,.6,"build","India's biggest cement maker, used to build houses"],
+["ASIANPAINT","Asian Paints",2550,"Consumer",.7,1.2,55,1,"build","Paints that colour homes across India"],
+["NESTLEIND","Nestlé India",1263,"FMCG",.5,1,70,1.1,"food","Makes Maggi, KitKat, Munch and Nescafé"],
+["TECHM","Tech Mahindra",1764,"IT",1,1,35,2.7,"comp","Builds 5G and telecom software for phone companies"],
+["BAJAJFINSV","Bajaj Finserv",1865,"Finance",1.1,1,32,.1,"bank","Owns insurance and loan companies"],
+["TATASTEEL","Tata Steel",187,"Metals",1.5,1.2,50,2.1,"build","Makes steel for cars, buildings and bridges"],
+["ADANIPORTS","Adani Ports",1903,"Infrastructure",1.4,1,26,.5,"build","Runs India's biggest sea ports for ships"],
+["TRENT","Trent Ltd",3165,"Retail",1.2,1,100,.1,"food","Runs Zudio and Westside clothing stores"],
+["ETERNAL","Eternal (Zomato)",364,"Consumer Tech",1.5,1.5,300,0,"phone","Owns the Zomato food-delivery and Blinkit quick-delivery apps"]];
 const FREE=10;
 const KC={phone:["Phones & apps","phone"],food:["Food & shopping","bag"],car:["Cars","car"],bank:["Banks & money","bank"],comp:["Computers","laptop"],med:["Medicine","pill"],build:["Building & power","factory"]};
 const kc=k=>icon(KC[k][1])+" "+KC[k][0];
 const ST=RAW.map((a,i)=>({i,s:a[0],n:a[1],p0:a[2],p:a[2],d:a[2],sec:a[3],b:a[4],w:a[5],pe:a[6],dy:a[7],k:a[8],kd:a[9],hs:[],lp:a[2]}));
 const SECS=[...new Set(ST.map(x=>x.sec))].sort();
 const WT=ST.reduce((t,x)=>t+x.w,0),BASE=82000;
-const sx=()=>BASE*ST.reduce((t,x)=>t+x.w/WT*x.p/x.p0,0);
-const openIx=()=>BASE*ST.reduce((t,x)=>t+x.w/WT*x.d/x.p0,0);
+const sx=()=>LIVE&&LIVE.sx?LIVE.sx.p:BASE*ST.reduce((t,x)=>t+x.w/WT*x.p/x.p0,0);
+const openIx=()=>LIVE&&LIVE.sx?LIVE.sx.pc:BASE*ST.reduce((t,x)=>t+x.w/WT*x.d/x.p0,0);
 const bySym=s=>ST.find(x=>x.s===s);const px=s=>bySym(s).p;
 let hist=[],PH=[];
+/* Live NSE prices from api/quotes.js (Vercel). When they arrive they replace the practice prices;
+   if they stop arriving for 10 minutes the app quietly falls back to practice prices. */
+const QUOTES_URL=/\.vercel\.app$/.test(location.hostname)?"/api/quotes":"https://juniormint.vercel.app/api/quotes";
+let LIVE=null;
+async function loadLive(){try{const r=await fetch(QUOTES_URL,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);applyLive(await r.json())}catch(e){console.warn("Live prices unavailable",e);if(LIVE&&Date.now()-LIVE.got>600000){LIVE=null;liveChanged()}}}
+function applyLive(d){if(!d||!d.q||Object.keys(d.q).length<20)return;const was=!!LIVE,wasOpen=LIVE&&LIVE.open;LIVE={at:d.at,open:!!d.open,got:Date.now(),sx:d.q.SENSEX||null,src:d.source||"NSE"};
+ST.forEach(x=>{const v=d.q[x.s];if(!v)return;x.lp=x.p;x.p=v.p;x.d=v.pc;x.hs=v.s&&v.s.length>1?v.s.slice():[v.pc,v.p];if(x.hs[x.hs.length-1]!==v.p)x.hs.push(v.p)});
+if(LIVE.sx){const v=LIVE.sx;hist=v.s&&v.s.length>1?v.s.slice():[v.pc,v.p];if(hist[hist.length-1]!==v.p)hist.push(v.p)}
+if(!was||wasOpen!==LIVE.open)liveChanged()}
+function liveChanged(){if(S&&(V==="dash"||V==="market")&&!typing())render()}
+const mktLabel=()=>LIVE?(LIVE.open?"Live NSE prices · about 1 min delayed":"Market closed · last NSE prices"):"Practice prices (live prices unavailable)";
 /* Shared market: every price is a fixed function of the clock, so ALL devices show the same prices,
    and prices stay within a realistic band around their real starting level (no drifting forever). */
 const TICK=2000,kNow=()=>Math.floor(Date.now()/TICK);
@@ -335,7 +346,7 @@ const priceAt=(x,k)=>+(x.p0*Math.exp(x.b*vnoise(999,k)+vnoise(100+SECS.indexOf(x
 const dayK=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.floor(d.getTime()/TICK)};
 let DK=0;
 const ixOf=f=>BASE*ST.reduce((t,x)=>t+x.w/WT*f(x)/x.p0,0);
-function tick(){const k=kNow(),dk=dayK();if(dk!==DK){DK=dk;ST.forEach(x=>x.d=priceAt(x,dk))}
+function tick(){if(LIVE){if(S){PH.push(pv());if(PH.length>90)PH.shift()}return}const k=kNow(),dk=dayK();if(dk!==DK){DK=dk;ST.forEach(x=>x.d=priceAt(x,dk))}
 ST.forEach(x=>{x.lp=x.p;x.p=priceAt(x,k);x.hs.push(x.p);if(x.hs.length>90)x.hs.shift()});
 hist.push(sx());if(hist.length>90)hist.shift();if(S){PH.push(pv());if(PH.length>90)PH.shift()}}
 (function initMarket(){try{localStorage.removeItem("jm3m")}catch(e){}const k=kNow();DK=dayK();
@@ -452,12 +463,12 @@ const hold=hk.length||sk.length?`<div class="card span2"><h3>Holdings</h3><table
 const note=MKTNOTE?`<div class="msg y" style="margin:0 0 16px;display:flex;gap:12px;align-items:flex-start"><span style="flex:none">${icon("alert")}</span><span style="flex:1"><b>Welcome to a fresh start!</b> We fixed the market: prices used to be different on each device and could drift to impossible levels, which caused fake profits and negative cash. Prices are now the same everywhere and stay realistic. To make it fair for everyone, every account starts again from zero: ₹1,00,000 play money, new coins, lessons, badges and Money IQ. Your login, username and plan are the same.</span><button class="btn sec s" onclick="MKTNOTE=false;render()">Got it</button></div>`:"";
 return `${note}${hdr(greet+", "+esc(S.name),(S.track==="j"?"Junior Track":"Senior Track")+" · "+lv.name+(lv.next?" · "+(lv.next-S.coins)+" coins to next level":""))}
 <div class="g g4"><div class="card kpi"><div class="lb">Portfolio value</div><div class="v">${R(p)}</div><span class="sm ${g>=0?"up":"dn"}">${arr(g)} ${sg(g)} ${S.cin?"gain":"since you started"}</span></div><div class="card kpi"><div class="lb">Cash available</div><div class="v">${R(S.cash)}</div><span class="sm mu">${S.trades} trade${S.trades===1?"":"s"} made</span></div><div class="card kpi"><div class="lb">Money IQ</div><div class="v">${last?last.score:"—"}<span class="sm mu" style="font-weight:500">${last?" /100":""}</span></div><span class="sm ${dlt>0?"up":"mu"}">${S.iq.length>1?(dlt>=0?"▲ +":"▼ ")+dlt+" since baseline":last?"Baseline set":"Not measured yet"}</span></div><div class="card kpi"><div class="lb">Level</div><div class="v" style="font-size:1.2rem;margin:10px 0 8px">${icon(lv.ic)} ${lv.name}</div><div class="prog"><i style="width:${lv.pct}%"></i></div></div></div>
-<div class="g g3" style="margin-top:16px"><div class="card span2 ${u?"up":"dn"}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><div class="sm mu">BSE Sensex · simulated from all 30 companies</div><div class="big" style="color:var(--tx);margin-top:6px">${PT(v)}</div><div class="b" style="margin-top:4px">${u?"▲":"▼"} ${PT(Math.abs(c))} points today</div></div><span class="pill ${u?"g":"r"}">● Live</span></div><div style="margin-top:14px">${chart(hist,150,"gsx")}</div></div>
+<div class="g g3" style="margin-top:16px"><div class="card span2 ${u?"up":"dn"}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><div class="sm mu">BSE Sensex · ${LIVE&&LIVE.sx?(LIVE.open?"live, about 1 min delayed":"market closed · last value"):"practice index from all 30 companies"}</div><div class="big" style="color:var(--tx);margin-top:6px">${PT(v)}</div><div class="b" style="margin-top:4px">${u?"▲":"▼"} ${PT(Math.abs(c))} points today</div></div><span class="pill ${LIVE?(LIVE.open?"g":""):"y"}">${LIVE?(LIVE.open?"● Live":"Closed"):"Practice"}</span></div><div style="margin-top:14px">${chart(hist,150,"gsx")}</div></div>
 <div class="card" style="display:flex;flex-direction:column"><div class="emo">${icon(ns[0])}</div><h3 style="margin:14px 0 6px">${ns[1]}</h3><p class="mu sm" style="flex:1">${ns[2]}</p><button class="btn block" onclick="${ns[3]}">${ns[4]} →</button></div>
-${hold}<div class="card"><h3>Your portfolio today</h3><div class="${(PH[PH.length-1]||0)>=(PH[0]||0)?"up":"dn"}">${chart(PH.length>1?PH:[p,p],90,"gph")}</div><p class="sm mu" style="margin-top:8px">Updates every 2 seconds as prices move.</p></div>
+${hold}<div class="card"><h3>Your portfolio today</h3><div class="${(PH[PH.length-1]||0)>=(PH[0]||0)?"up":"dn"}">${chart(PH.length>1?PH:[p,p],90,"gph")}</div><p class="sm mu" style="margin-top:8px">${LIVE?(LIVE.open?"Updates every minute with real NSE prices.":"Market is closed. NSE trades 9:15 am to 3:30 pm, Monday to Friday."):"Updates every 2 seconds as prices move."}</p></div>
 ${newsCard()}
 <div class="stack">${coinCard()}<div class="card"><h3>Recent activity</h3>${S.act.length?`<div class="tl">${S.act.slice(0,4).map(a=>`<div><div class="sm">${esc(a.x)}</div><div class="sm mu">${ago(a.t)}</div></div>`).join("")}</div>`:`<p class="mu sm">Nothing yet.</p>`}</div></div></div>
-<p class="sm mu" style="margin-top:16px">Prices are simulated for learning, start near real levels and move with the Sensex. News links open real headlines on Google News. Not investment advice.</p>`}
+<p class="sm mu" style="margin-top:16px">${LIVE?"Prices are real NSE prices from "+esc(LIVE.src)+", about a minute delayed, and only move while the market is open (9:15 am to 3:30 pm, Mon–Fri). You trade with play money only.":"Live prices are unavailable right now, so these are practice prices close to real levels."} News links open real headlines on Google News. Not investment advice.</p>`}
 
 function coinCard(){const w=wallet();return `<div class="card"><h3>${icon("coin")} Coin wallet</h3><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="big" style="font-size:1.8rem">${w}</span><span class="sm mu">coins = ${R(w*COIN_R)} to invest</span></div><p class="sm mu" style="margin:6px 0 0">Earn coins from lessons, quizzes and battles. Convert them into play money for the Market (1 coin = ${R(COIN_R)}).</p><div style="display:flex;gap:8px;margin-top:10px"><input id="cc" type="number" min="1" max="${w}" step="1" value="${w?Math.min(w,10):""}" placeholder="Coins" aria-label="Coins to convert" ${w?"":"disabled"}><button class="btn" onclick="convertCoins()" ${w?"":"disabled"}>Convert to ₹</button></div>${S.cin?`<p class="sm mu" style="margin:8px 0 0">${R(S.cin)} converted so far. Your level and leaderboard points don’t drop.</p>`:""}</div>`}
 function convertCoins(n){const w=wallet();n=n==null?Number(($("#cc")||{}).value):n;if(!Number.isInteger(n)||n<1)return toast("Enter a whole number of coins.");if(n>w)return toast("You only have "+w+" coins.");S.cspent=(S.cspent||0)+n;S.cin=(S.cin||0)+n*COIN_R;S.cash+=n*COIN_R;act("Converted "+n+" coins into "+R(n*COIN_R));save();toast(n+" coins converted: "+R(n*COIN_R)+" added to your cash");TM="";render()}
@@ -489,7 +500,7 @@ function pickR(r){RZ=r;document.querySelectorAll("#rz .chip").forEach(c=>c.class
 function market(){const j=S.track==="j";
 const f=j?`<div class="sm b" style="margin-bottom:8px">What do you like? <span class="mu" style="font-weight:400">Start with companies you know.</span></div><div>${Object.keys(KC).map(k=>`<button class="chip ${FK===k?"on":""}" onclick="FK=FK==='${k}'?'':'${k}';render()">${kc(k)}</button>`).join("")}</div>`
 :`<div class="g g2" style="gap:8px"><select id="fs" aria-label="Sector" onchange="FS=this.value;$('#ml').innerHTML=mlist()"><option value="">All sectors</option>${SECS.map(s=>`<option ${FS===s?"selected":""}>${s}</option>`).join("")}</select><select id="so" aria-label="Sort" onchange="SO=this.value;$('#ml').innerHTML=mlist()">${[["w","Sort: Sensex weight"],["ch","Sort: Today’s gain"],["pe","Sort: Lowest P/E"],["dy","Sort: Highest dividend"],["b","Sort: Lowest beta"]].map(o=>`<option value="${o[0]}" ${SO===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></div>`;
-return `${hdr("Market Terminal","All 30 Sensex companies"+(S.plan!=="plus"?" · Free plan trades the top 10":"")+" · prices update every 2s")}<div class="g mkg" style="align-items:start"><div class="card">${f}<input id="fq" style="margin-top:10px" placeholder="Search company or symbol…" value="${esc(FQ)}" oninput="FQ=this.value;$('#ml').innerHTML=mlist()" aria-label="Search companies"><div class="ml" id="ml">${mlist()}</div></div><div class="card" id="det">${detail()}</div></div><style>.mkg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}@media(max-width:900px){.mkg{grid-template-columns:1fr}}</style>`}
+return `${hdr("Market Terminal","All 30 Sensex companies"+(S.plan!=="plus"?" · Free plan trades the top 10":"")+" · "+mktLabel())}<div class="g mkg" style="align-items:start"><div class="card">${f}<input id="fq" style="margin-top:10px" placeholder="Search company or symbol…" value="${esc(FQ)}" oninput="FQ=this.value;$('#ml').innerHTML=mlist()" aria-label="Search companies"><div class="ml" id="ml">${mlist()}</div></div><div class="card" id="det">${detail()}</div></div><style>.mkg{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}@media(max-width:900px){.mkg{grid-template-columns:1fr}}</style>`}
 function qc(){const e=$("#cost");if(e)e.textContent="Total "+R2((+Q||0)*ST[SEL].p)}
 const tmsg=t=>{TM=t;TMOK=false;render()};let TMOK=false;
 function trade(k){const q=Number(Q),x=ST[SEL],p=x.p,s=x.s;
@@ -880,6 +891,7 @@ function liveMarket(){ST.forEach(x=>{const p=$("#p_"+x.i);if(p){p.textContent=R2
 const x=ST[SEL],dp=$("#dp");if(dp){dp.textContent=R2(x.p);const dc=$("#dc");dc.textContent=arr(chgR(x))+" "+sg(chgR(x))+" today";dc.className="b "+(x.p>=x.d?"up":"dn");const ch=$("#dch");ch.className=x.p>=x.d?"up":"dn";ch.innerHTML=chart(x.hs,120,"gdt");qc()}}
 function liveTicker(){ST.forEach(x=>{document.querySelectorAll(".tkp-"+x.i).forEach(e=>e.textContent=PT(x.p));document.querySelectorAll(".tkc-"+x.i).forEach(e=>{e.textContent=arr(chgR(x))+PT(Math.abs(chgR(x)));e.className="tkc-"+x.i+" "+(x.p>=x.d?"up":"dn")})})}
 let TK=0;
+loadLive();setInterval(loadLive,60000);
 const typing=()=>{const a=document.activeElement;return !!(a&&a.closest&&a.closest("#m")&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))};
 setInterval(()=>{tick();TK++;saveMkt();if(!S)return;marginCheck();liveTicker();if(V==="dash"&&!typing()){const m=$("#m");if(m&&!m.classList.contains("enter"))m.innerHTML=dash()}if(V==="market")liveMarket();if(V==="battle")btTick()},2000);
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&BE&&S)BE.flush()});
