@@ -3,7 +3,9 @@
    then ask Gemini. The key comes from the GEMINI_API_KEY environment variable in Vercel,
    never from the web page. */
 const FIREBASE_WEB_KEY = "AIzaSyDv_79ngcmx0HQNA1-LFEvMsyNv-Yt1et8"; // public web key, same as in JuniorMint.html
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+// Main model first; if Google says it's busy (503), rate-limited (429) or unknown (404), try the next one.
+const MODELS = [...new Set([process.env.GEMINI_MODEL || "gemini-3.8-flash", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest"])];
+const RETRY = new Set([404, 429, 500, 503, 504]);
 const ORIGINS = [/^https:\/\/juniormint-sharktank\.(web\.app|firebaseapp\.com)$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
 
 const SYSTEM = `You are Richie, the friendly money buddy inside JuniorMint, a play-money stock market app for Indian kids aged 10 to 18.
@@ -43,6 +45,28 @@ module.exports = async (req, res) => {
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   }
   if (req.method === "OPTIONS") return res.status(204).end();
+  // Health check: GET /api/richie?check=1 asks Gemini one tiny question. Cached by the CDN for 10 minutes,
+  // so it can't be used to burn the free quota.
+  if (req.method === "GET" && req.query && req.query.check) {
+    res.setHeader("Cache-Control", "public, s-maxage=600");
+    if (!process.env.GEMINI_API_KEY) return res.status(503).json({ ok: false, error: "GEMINI_API_KEY missing" });
+    const tried = [];
+    for (const model of MODELS) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with just the word OK." }] }], generationConfig: { maxOutputTokens: 20 } }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) return res.json({ ok: true, model, tried });
+        tried.push(`${model}: ${r.status} ${d.error && d.error.message}`);
+      } catch (e) { tried.push(`${model}: ${e.name === "AbortError" ? "timed out" : e.message}`); }
+      finally { clearTimeout(timer); }
+    }
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(503).json({ ok: false, tried });
+  }
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "AI not configured" });
 
@@ -69,26 +93,42 @@ module.exports = async (req, res) => {
   const name = String(b.name || "").replace(/[^\p{L} ]/gu, "").slice(0, 20);
   const who = `The child${name ? " is called " + name + "," : ""} is on the ${track}${age ? " and is " + age + " years old" : ""}.`;
 
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM + "\n\n" + who }] },
-        contents: messages.map(x => ({ role: x.role === "assistant" ? "model" : "user", parts: [{ text: x.content }] })),
-        generationConfig: { maxOutputTokens: 1024, temperature: 0.6 },
-      }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (r.status === 429) return res.status(429).json({ error: "Richie is busy, try again soon" });
-    if (!r.ok) { console.error("Gemini error", r.status, d.error && d.error.message); return res.status(502).json({ error: "AI unavailable" }); }
-    const c = d.candidates && d.candidates[0];
-    if ((d.promptFeedback && d.promptFeedback.blockReason) || !c || c.finishReason === "SAFETY")
-      return res.json({ reply: "Let’s keep our chat about money and learning. Ask me about saving, the share market or anything in JuniorMint!" });
-    const text = ((c.content && c.content.parts) || []).map(p => p.text || "").join("").trim();
-    return res.json({ reply: text || "Hmm, I’m not sure. Could you ask that another way?" });
-  } catch (e) {
-    console.error(e);
-    return res.status(500).json({ error: "Something went wrong" });
+  const body = JSON.stringify({
+    system_instruction: { parts: [{ text: SYSTEM + "\n\n" + who }] },
+    contents: messages.map(x => ({ role: x.role === "assistant" ? "model" : "user", parts: [{ text: x.content }] })),
+    generationConfig: { maxOutputTokens: 1024, temperature: 0.6 },
+  });
+  const started = Date.now();
+  let last = "no model tried";
+  for (const model of MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (Date.now() - started > 22000) break; // the browser gives up at 30 s
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST", signal: ctl.signal,
+          headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+          body,
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          last = `${model} ${r.status} ${d.error && d.error.message}`;
+          console.error("Gemini error", last);
+          if (r.status === 503 && attempt === 0) { await new Promise(z => setTimeout(z, 800)); continue; } // busy: one quick retry
+          if (RETRY.has(r.status)) break; // try the next model
+          return res.status(502).json({ error: "AI unavailable" });
+        }
+        const c = d.candidates && d.candidates[0];
+        if ((d.promptFeedback && d.promptFeedback.blockReason) || !c || c.finishReason === "SAFETY")
+          return res.json({ reply: "Let’s keep our chat about money and learning. Ask me about saving, the share market or anything in JuniorMint!", model });
+        const text = ((c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+        return res.json({ reply: text || "Hmm, I’m not sure. Could you ask that another way?", model });
+      } catch (e) {
+        last = `${model} ${e.name === "AbortError" ? "timed out" : e.message}`;
+        console.error("Gemini error", last);
+        break; // timed out or network error: try the next model
+      } finally { clearTimeout(timer); }
+    }
   }
+  return res.status(503).json({ error: "Richie is busy, try again soon", detail: last });
 };

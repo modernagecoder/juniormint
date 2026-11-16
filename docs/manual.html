@@ -77,7 +77,7 @@ tr{break-inside:avoid}
   </div>
   <img src="img/home.png" alt="JuniorMint home screen">
   <div class="meta">
-    <b style="color:#fff">Manual version 2.4</b> · Updated 16 November 2026<br>
+    <b style="color:#fff">Manual version 2.5</b> · Updated 16 November 2026<br>
     Websites: juniormint-sharktank.web.app · juniormint.vercel.app<br>
     JuniorMint uses play money only. Nothing in this manual is investment advice.
   </div>
@@ -132,7 +132,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <section class="chapter">
 <div class="kicker">Chapter 1</div>
 <h1>What changed in this version</h1>
-<p class="lead">Versions 2.0 to 2.4 (15–16 November 2026) add eight big features, this manual, a fairer market and many small fixes. Each item below has its own chapter later; older changes are in the Change log (Chapter 27).</p>
+<p class="lead">Versions 2.0 to 2.5 (15–16 November 2026) add eight big features, this manual, a fairer market and many small fixes. Each item below has its own chapter later; older changes are in the Change log (Chapter 27).</p>
 <table>
 <tr><th style="width:30%">Change</th><th>What it means for you</th><th style="width:12%">Chapter</th></tr>
 <tr><td><b>Real NSE prices</b> <span class="new">2.4</span></td><td>The Market, ticker, Home and Sensex now show <b>real prices from the National Stock Exchange</b>, about a minute delayed. Prices only move while the market is open (9:15 am to 3:30 pm, Monday to Friday). You still trade with play money.</td><td>2, 5, 7</td></tr>
@@ -141,7 +141,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <tr><td><b>Real news from Google News</b></td><td>The made-up practice headlines are gone. Every company and the Home page now have links that open real news on Google News.</td><td>8</td></tr>
 <tr><td><b>Coins become rupees</b></td><td>The coins you earn can be turned into play money for the Market. 1 coin = ₹100.</td><td>6</td></tr>
 <tr><td><b>Expert Class</b></td><td>Ask for a 1:1 video class with a real finance expert. A parent approves it.</td><td>13</td></tr>
-<tr><td><b>Richie uses AI</b></td><td>Richie can now answer almost any money question in his own words, using Google’s Gemini AI with kid-safe rules.</td><td>12</td></tr>
+<tr><td><b>Richie uses AI</b></td><td>Richie can now answer almost any money question in his own words, using Google’s <b>Gemini 3.8 Flash</b> AI with kid-safe rules. <span class="new">2.5</span> If Google is busy, he automatically uses a backup Gemini Flash model, so he keeps answering.</td><td>12</td></tr>
 <tr><td><b>Top portfolios</b></td><td>The Leaderboard has a new tab that ranks who made the most money from trading.</td><td>15</td></tr>
 <tr><td><b>Pay with UPI</b></td><td>Parents can pay for Plus or an Expert Class with UPI (demo: no real money moves yet). <span class="new">2.3</span> A <b>Pay with UPI</b> card on Plans and a <b>Renew with UPI</b> button for Plus members make it easy to find.</td><td>17</td></tr>
 <tr><td><b>Battle</b></td><td>2 or 3 friends compete with ₹10,000 each, on one device or online with a code.</td><td>14</td></tr>
@@ -508,7 +508,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 </ol>
 <h3>The label at the top right</h3>
 <table>
-<tr><td style="width:30%"><span class="pill">AI tutor</span></td><td>Richie is using AI (Google Gemini) and can answer almost any money question in his own words, for your age.</td></tr>
+<tr><td style="width:30%"><span class="pill">AI tutor</span></td><td>Richie is using AI (Google <b>Gemini 3.8 Flash</b>, or a backup Gemini Flash model when Google is busy) and can answer almost any money question in his own words, for your age. Answers usually take 2 to 5 seconds.</td></tr>
 <tr><td><span class="pill" style="background:#f1f3f0;color:#5d6964">Built-in answers</span></td><td>Richie couldn’t reach his AI brain (for example, no internet), so he uses about 35 ready-made answers on common topics.</td></tr>
 </table>
 <h3>Richie’s safety rules</h3>
@@ -907,6 +907,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <tr><th style="width:34%">Thing</th><th>Where</th></tr>
 <tr><td>The whole app</td><td><b>JuniorMint.html</b> (one file)</td></tr>
 <tr><td>Main website</td><td>Firebase Hosting: juniormint-sharktank.web.app</td></tr>
+<tr><td>Richie’s AI model</td><td><b>gemini-3.8-flash</b> first, then <b>gemini-flash-lite-latest</b> and <b>gemini-flash-latest</b> as backups when Google says it is busy. Change the main model with the Vercel variable <b>GEMINI_MODEL</b>. Health check: open <b>juniormint.vercel.app/api/richie?check=1</b> to see which model is answering.</td></tr>
 <tr><td>Second website + Richie AI</td><td>Vercel: juniormint.vercel.app (Richie’s server code is <b>api/richie.js</b>)</td></tr>
 <tr><td>Gemini AI key</td><td>Vercel environment variable <b>GEMINI_API_KEY</b> (secret). Never put it in the HTML.</td></tr>
 <tr><td>Live prices</td><td><b>api/quotes.js</b> on Vercel fetches the 30 companies and the Sensex from Yahoo Finance (free, unofficial, no key). The CDN caches it for 1 minute while the market is open, 10 minutes when closed. Replace this file’s source with a licensed feed before a paid launch.</td></tr>
@@ -938,6 +939,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <p>Newest first. Every update to JuniorMint is recorded here.</p>
 <table>
 <tr><th style="width:17%">Date</th><th style="width:11%">Version</th><th>Changes</th></tr>
+<tr><td>16 Nov 2026</td><td>2.5</td><td><ul style="margin:0"><li>Fixed Richie AI: the old model setting was often overloaded (“high demand”) and one request could hang. Richie now uses Gemini 3.8 Flash with automatic backup models, a quick retry and a 9-second limit per try.</li><li>Clearer message when Google sign-in isn’t available on a web address.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.4</td><td><ul style="margin:0"><li>Real NSE prices (about 1 minute delayed) for all 30 companies and the real Sensex, from Yahoo Finance via the JuniorMint server.</li><li>Labels show Live, Closed or Practice; practice prices are used automatically if live prices are unavailable.</li><li>Practice and Battle prices now start at real levels. Tata Motors shown as Tata Motors PV (TMPV) after its 2025 demerger.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.3</td><td><ul style="margin:0"><li>New <b>Pay with UPI</b> card on the Plans page, always visible.</li><li>Plus members get a <b>Renew with UPI</b> button under “Your plan”.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.2</td><td><ul style="margin:0"><li>Fixed: prices could drift to impossible levels and were different on each device, which allowed fake profits and negative cash (one student had −₹5,51,255).</li><li>Prices are now calculated from the clock, so every device shows the same price, and they stay within a realistic range.</li><li>A margin call can no longer take more than the margin; cash can’t go below zero.</li><li>Fresh start for everyone: every existing account restarts from zero (₹1,00,000, no coins, lessons, badges, Money IQ, battles or payment history). Logins, usernames and plans are kept. The leaderboard was cleared.</li></ul></td></tr>
