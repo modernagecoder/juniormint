@@ -75,6 +75,7 @@ async function screenshots() {
     bTrade(0,0,1);bTrade(0,1,1);bTrade(0,2,1);bTrade(1,3,1);bTrade(1,3,1);bTrade(2,4,1);BQ=1;render();`); await shot("battle-live");
   await js(`BT.start=Date.now()-BT.dur*1000-1000;btTick();`); await shot("battle-results");
   await js(`BT=null;`);
+  await go("#plans"); await shot("plans-upi-card", "#upicard");
   await go("#plans"); await js(`UP="m";PMETH="upi";render();`); await shot("plans-checkout");
   await js(`$("#ppin").value="1234";pay();`); await js(`$("#vpa").value="priya@okicici";`); await shot("upi-1");
   await js(`upiSend();`); await shot("upi-2");
