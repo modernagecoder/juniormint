@@ -321,7 +321,7 @@ const kc=k=>icon(KC[k][1])+" "+KC[k][0];
 const ST=RAW.map((a,i)=>({i,s:a[0],n:a[1],p0:a[2],p:a[2],d:a[2],sec:a[3],b:a[4],w:a[5],pe:a[6],dy:a[7],k:a[8],kd:a[9],hs:[],lp:a[2]}));
 const SECS=[...new Set(ST.map(x=>x.sec))].sort();
 const WT=ST.reduce((t,x)=>t+x.w,0),BASE=82000;
-const sx=()=>LIVE&&LIVE.sx?LIVE.sx.p:BASE*ST.reduce((t,x)=>t+x.w/WT*x.p/x.p0,0);
+const sx=()=>LIVE&&LIVE.sx?(LIVE.open?LIVE.sx.p:LIVE.sx.p*ST.reduce((t,x)=>t+x.w/WT*x.p/(x.c||x.p),0)):BASE*ST.reduce((t,x)=>t+x.w/WT*x.p/x.p0,0);
 const openIx=()=>LIVE&&LIVE.sx?LIVE.sx.pc:BASE*ST.reduce((t,x)=>t+x.w/WT*x.d/x.p0,0);
 const bySym=s=>ST.find(x=>x.s===s);const px=s=>bySym(s).p;
 let hist=[],PH=[];
@@ -330,23 +330,36 @@ let hist=[],PH=[];
 const QUOTES_URL=/\.vercel\.app$/.test(location.hostname)?"/api/quotes":"https://juniormint.vercel.app/api/quotes";
 let LIVE=null;
 async function loadLive(){try{const r=await fetch(QUOTES_URL,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);applyLive(await r.json())}catch(e){console.warn("Live prices unavailable",e);if(LIVE&&Date.now()-LIVE.got>600000){LIVE=null;liveChanged()}}}
-function applyLive(d){if(!d||!d.q||Object.keys(d.q).length<20)return;const was=!!LIVE,wasOpen=LIVE&&LIVE.open;LIVE={at:d.at,open:!!d.open,got:Date.now(),sx:d.q.SENSEX||null,src:d.source||"NSE"};
-ST.forEach(x=>{const v=d.q[x.s];if(!v)return;x.lp=x.p;x.p=v.p;x.d=v.pc;x.hs=v.s&&v.s.length>1?v.s.slice():[v.pc,v.p];if(x.hs[x.hs.length-1]!==v.p)x.hs.push(v.p)});
-if(LIVE.sx){const v=LIVE.sx;hist=v.s&&v.s.length>1?v.s.slice():[v.pc,v.p];if(hist[hist.length-1]!==v.p)hist.push(v.p)}
+/* After the 3:30 pm close (and on weekends/holidays) prices keep moving as a simulation that starts from
+   each company's real closing price. It is a fixed function of the clock and the close, so every device shows
+   the same after-hours prices. When NSE opens again, real prices take over. */
+function applyLive(d){if(!d||!d.q||Object.keys(d.q).length<20)return;const was=!!LIVE,wasOpen=LIVE&&LIVE.open,open=!!d.open;LIVE={at:d.at,open,got:Date.now(),sx:d.q.SENSEX||null,src:d.source||"NSE"};
+const k=kNow();
+ST.forEach(x=>{const v=d.q[x.s];if(!v)return;x.lp=x.p;x.d=v.pc;
+if(open){x.c=0;x.p=v.p;x.hs=v.s&&v.s.length>1?v.s.slice():[v.pc,v.p];if(x.hs[x.hs.length-1]!==v.p)x.hs.push(v.p);return}
+const k0=Math.floor((v.t?v.t*1000:d.at)/TICK);if(x.c===v.p&&x.k0===k0&&wasOpen===false)return;
+x.c=v.p;x.k0=k0;x.hs=[];for(let i=89;i>=0;i--)x.hs.push(simAt(x,k-i));x.p=x.hs[89];if(!was)x.lp=x.p});
+if(LIVE.sx){const v=LIVE.sx;if(open){hist=v.s&&v.s.length>1?v.s.slice():[v.pc,v.p];if(hist[hist.length-1]!==v.p)hist.push(v.p)}
+else{hist=[];for(let i=0;i<90;i++)hist.push(v.p*ST.reduce((t,x)=>t+x.w/WT*x.hs[i]/(x.c||x.hs[i]),0))}}
 if(!was||wasOpen!==LIVE.open)liveChanged()}
 function liveChanged(){if(S&&(V==="dash"||V==="market")&&!typing())render()}
-const mktLabel=()=>LIVE?(LIVE.open?"Live NSE prices · about 1 min delayed":"Market closed · last NSE prices"):"Practice prices (live prices unavailable)";
+const mktLabel=()=>LIVE?(LIVE.open?"Live NSE prices · about 1 min delayed":"Market closed · after-hours simulation from the 3:30 pm close"):"Practice prices (live prices unavailable)";
 /* Shared market: every price is a fixed function of the clock, so ALL devices show the same prices,
    and prices stay within a realistic band around their real starting level (no drifting forever). */
 const TICK=2000,kNow=()=>Math.floor(Date.now()/TICK);
 const hh=(a,b,c)=>{let h=2166136261^a;h=Math.imul(h^b,16777619);h=Math.imul(h^(c|0),2246822519);h^=h>>>13;h=Math.imul(h,3266489917);h^=h>>>16;return(h>>>0)/4294967296*2-1};
 const NSC=[[15,.003],[150,.008],[900,.016],[5400,.03],[43200,.05],[302400,.07]];
 const vnoise=(id,k)=>NSC.reduce((t,[sc,amp],j)=>{const x=k/sc,n=Math.floor(x),f=x-n,w=(1-Math.cos(f*Math.PI))/2;return t+amp*(hh(id,j,n)*(1-w)+hh(id,j,n+1)*w)},0);
-const priceAt=(x,k)=>+(x.p0*Math.exp(x.b*vnoise(999,k)+vnoise(100+SECS.indexOf(x.sec),k)*.6+vnoise(x.i,k)*.8+hh(x.i,77,k)*.0007)).toFixed(2);
+const lgAt=(x,k)=>x.b*vnoise(999,k)+vnoise(100+SECS.indexOf(x.sec),k)*.6+vnoise(x.i,k)*.8+hh(x.i,77,k)*.0007;
+const priceAt=(x,k)=>+(x.p0*Math.exp(lgAt(x,k))).toFixed(2);
+/* After-hours: start at the real close (x.c at tick x.k0) and move by a calmer copy of the practice noise. */
+const SIMF=.5,simAt=(x,k)=>k<=x.k0?x.c:+(x.c*Math.exp(SIMF*(lgAt(x,k)-lgAt(x,x.k0)))).toFixed(2);
 const dayK=()=>{const d=new Date();d.setHours(0,0,0,0);return Math.floor(d.getTime()/TICK)};
 let DK=0;
 const ixOf=f=>BASE*ST.reduce((t,x)=>t+x.w/WT*f(x)/x.p0,0);
-function tick(){if(LIVE){if(S){PH.push(pv());if(PH.length>90)PH.shift()}return}const k=kNow(),dk=dayK();if(dk!==DK){DK=dk;ST.forEach(x=>x.d=priceAt(x,dk))}
+function tick(){if(LIVE&&LIVE.open){if(S){PH.push(pv());if(PH.length>90)PH.shift()}return}
+if(LIVE){const k=kNow();ST.forEach(x=>{if(!x.c)return;x.lp=x.p;x.p=simAt(x,k);x.hs.push(x.p);if(x.hs.length>90)x.hs.shift()});
+hist.push(sx());if(hist.length>90)hist.shift();if(S){PH.push(pv());if(PH.length>90)PH.shift()}return}const k=kNow(),dk=dayK();if(dk!==DK){DK=dk;ST.forEach(x=>x.d=priceAt(x,dk))}
 ST.forEach(x=>{x.lp=x.p;x.p=priceAt(x,k);x.hs.push(x.p);if(x.hs.length>90)x.hs.shift()});
 hist.push(sx());if(hist.length>90)hist.shift();if(S){PH.push(pv());if(PH.length>90)PH.shift()}}
 (function initMarket(){try{localStorage.removeItem("jm3m")}catch(e){}const k=kNow();DK=dayK();
@@ -463,12 +476,12 @@ const hold=hk.length||sk.length?`<div class="card span2"><h3>Holdings</h3><table
 const note=MKTNOTE?`<div class="msg y" style="margin:0 0 16px;display:flex;gap:12px;align-items:flex-start"><span style="flex:none">${icon("alert")}</span><span style="flex:1"><b>Welcome to a fresh start!</b> We fixed the market: prices used to be different on each device and could drift to impossible levels, which caused fake profits and negative cash. Prices are now the same everywhere and stay realistic. To make it fair for everyone, every account starts again from zero: ₹1,00,000 play money, new coins, lessons, badges and Money IQ. Your login, username and plan are the same.</span><button class="btn sec s" onclick="MKTNOTE=false;render()">Got it</button></div>`:"";
 return `${note}${hdr(greet+", "+esc(S.name),(S.track==="j"?"Junior Track":"Senior Track")+" · "+lv.name+(lv.next?" · "+(lv.next-S.coins)+" coins to next level":""))}
 <div class="g g4"><div class="card kpi"><div class="lb">Portfolio value</div><div class="v">${R(p)}</div><span class="sm ${g>=0?"up":"dn"}">${arr(g)} ${sg(g)} ${S.cin?"gain":"since you started"}</span></div><div class="card kpi"><div class="lb">Cash available</div><div class="v">${R(S.cash)}</div><span class="sm mu">${S.trades} trade${S.trades===1?"":"s"} made</span></div><div class="card kpi"><div class="lb">Money IQ</div><div class="v">${last?last.score:"—"}<span class="sm mu" style="font-weight:500">${last?" /100":""}</span></div><span class="sm ${dlt>0?"up":"mu"}">${S.iq.length>1?(dlt>=0?"▲ +":"▼ ")+dlt+" since baseline":last?"Baseline set":"Not measured yet"}</span></div><div class="card kpi"><div class="lb">Level</div><div class="v" style="font-size:1.2rem;margin:10px 0 8px">${icon(lv.ic)} ${lv.name}</div><div class="prog"><i style="width:${lv.pct}%"></i></div></div></div>
-<div class="g g3" style="margin-top:16px"><div class="card span2 ${u?"up":"dn"}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><div class="sm mu">BSE Sensex · ${LIVE&&LIVE.sx?(LIVE.open?"live, about 1 min delayed":"market closed · last value"):"practice index from all 30 companies"}</div><div class="big" style="color:var(--tx);margin-top:6px">${PT(v)}</div><div class="b" style="margin-top:4px">${u?"▲":"▼"} ${PT(Math.abs(c))} points today</div></div><span class="pill ${LIVE?(LIVE.open?"g":""):"y"}">${LIVE?(LIVE.open?"● Live":"Closed"):"Practice"}</span></div><div style="margin-top:14px">${chart(hist,150,"gsx")}</div></div>
+<div class="g g3" style="margin-top:16px"><div class="card span2 ${u?"up":"dn"}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><div class="sm mu">BSE Sensex · ${LIVE&&LIVE.sx?(LIVE.open?"live, about 1 min delayed":"market closed · after-hours simulation"):"practice index from all 30 companies"}</div><div class="big" style="color:var(--tx);margin-top:6px">${PT(v)}</div><div class="b" style="margin-top:4px">${u?"▲":"▼"} ${PT(Math.abs(c))} points today</div></div><span class="pill ${LIVE?(LIVE.open?"g":"y"):"y"}">${LIVE?(LIVE.open?"● Live":"After hours"):"Practice"}</span></div><div style="margin-top:14px">${chart(hist,150,"gsx")}</div></div>
 <div class="card" style="display:flex;flex-direction:column"><div class="emo">${icon(ns[0])}</div><h3 style="margin:14px 0 6px">${ns[1]}</h3><p class="mu sm" style="flex:1">${ns[2]}</p><button class="btn block" onclick="${ns[3]}">${ns[4]} →</button></div>
-${hold}<div class="card"><h3>Your portfolio today</h3><div class="${(PH[PH.length-1]||0)>=(PH[0]||0)?"up":"dn"}">${chart(PH.length>1?PH:[p,p],90,"gph")}</div><p class="sm mu" style="margin-top:8px">${LIVE?(LIVE.open?"Updates every minute with real NSE prices.":"Market is closed. NSE trades 9:15 am to 3:30 pm, Monday to Friday."):"Updates every 2 seconds as prices move."}</p></div>
+${hold}<div class="card"><h3>Your portfolio today</h3><div class="${(PH[PH.length-1]||0)>=(PH[0]||0)?"up":"dn"}">${chart(PH.length>1?PH:[p,p],90,"gph")}</div><p class="sm mu" style="margin-top:8px">${LIVE?(LIVE.open?"Updates every minute with real NSE prices.":"Market is closed, so prices are simulated from the 3:30 pm close and update every 2 seconds. Real prices return when NSE opens at 9:15 am."):"Updates every 2 seconds as prices move."}</p></div>
 ${newsCard()}
 <div class="stack">${coinCard()}<div class="card"><h3>Recent activity</h3>${S.act.length?`<div class="tl">${S.act.slice(0,4).map(a=>`<div><div class="sm">${esc(a.x)}</div><div class="sm mu">${ago(a.t)}</div></div>`).join("")}</div>`:`<p class="mu sm">Nothing yet.</p>`}</div></div></div>
-<p class="sm mu" style="margin-top:16px">${LIVE?"Prices are real NSE prices from "+esc(LIVE.src)+", about a minute delayed, and only move while the market is open (9:15 am to 3:30 pm, Mon–Fri). You trade with play money only.":"Live prices are unavailable right now, so these are practice prices close to real levels."} News links open real headlines on Google News. Not investment advice.</p>`}
+<p class="sm mu" style="margin-top:16px">${LIVE?(LIVE.open?"Prices are real NSE prices from "+esc(LIVE.src)+", about a minute delayed.":"NSE is closed, so prices are a practice simulation that starts from today’s real closing prices. Real prices take over again when the market opens (9:15 am to 3:30 pm, Mon–Fri).")+" You trade with play money only.":"Live prices are unavailable right now, so these are practice prices close to real levels."} News links open real headlines on Google News. Not investment advice.</p>`}
 
 function coinCard(){const w=wallet();return `<div class="card"><h3>${icon("coin")} Coin wallet</h3><div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="big" style="font-size:1.8rem">${w}</span><span class="sm mu">coins = ${R(w*COIN_R)} to invest</span></div><p class="sm mu" style="margin:6px 0 0">Earn coins from lessons, quizzes and battles. Convert them into play money for the Market (1 coin = ${R(COIN_R)}).</p><div style="display:flex;gap:8px;margin-top:10px"><input id="cc" type="number" min="1" max="${w}" step="1" value="${w?Math.min(w,10):""}" placeholder="Coins" aria-label="Coins to convert" ${w?"":"disabled"}><button class="btn" onclick="convertCoins()" ${w?"":"disabled"}>Convert to ₹</button></div>${S.cin?`<p class="sm mu" style="margin:8px 0 0">${R(S.cin)} converted so far. Your level and leaderboard points don’t drop.</p>`:""}</div>`}
 function convertCoins(n){const w=wallet();n=n==null?Number(($("#cc")||{}).value):n;if(!Number.isInteger(n)||n<1)return toast("Enter a whole number of coins.");if(n>w)return toast("You only have "+w+" coins.");S.cspent=(S.cspent||0)+n;S.cin=(S.cin||0)+n*COIN_R;S.cash+=n*COIN_R;act("Converted "+n+" coins into "+R(n*COIN_R));save();toast(n+" coins converted: "+R(n*COIN_R)+" added to your cash");TM="";render()}

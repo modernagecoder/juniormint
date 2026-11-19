@@ -77,7 +77,7 @@ tr{break-inside:avoid}
   </div>
   <img src="img/home.png" alt="JuniorMint home screen">
   <div class="meta">
-    <b style="color:#fff">Manual version 2.6</b> · Updated 16 November 2026<br>
+    <b style="color:#fff">Manual version 2.7</b> · Updated 19 November 2026<br>
     Websites: juniormint-sharktank.web.app · juniormint.vercel.app<br>
     JuniorMint uses play money only. Nothing in this manual is investment advice.
   </div>
@@ -132,10 +132,10 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <section class="chapter">
 <div class="kicker">Chapter 1</div>
 <h1>What changed in this version</h1>
-<p class="lead">Versions 2.0 to 2.6 (15–16 November 2026) add eight big features, this manual, a fairer market and many small fixes. Each item below has its own chapter later; older changes are in the Change log (Chapter 27).</p>
+<p class="lead">Versions 2.0 to 2.7 (15–19 November 2026) add eight big features, this manual, a fairer market and many small fixes. Each item below has its own chapter later; older changes are in the Change log (Chapter 27).</p>
 <table>
 <tr><th style="width:30%">Change</th><th>What it means for you</th><th style="width:12%">Chapter</th></tr>
-<tr><td><b>Real NSE prices</b> <span class="new">2.4</span></td><td>The Market, ticker, Home and Sensex now show <b>real prices from the National Stock Exchange</b>, about a minute delayed. Prices only move while the market is open (9:15 am to 3:30 pm, Monday to Friday). You still trade with play money.</td><td>2, 5, 7</td></tr>
+<tr><td><b>Real NSE prices</b> <span class="new">2.4</span></td><td>The Market, ticker, Home and Sensex now show <b>real prices from the National Stock Exchange</b>, about a minute delayed, while the market is open (9:15 am to 3:30 pm, Monday to Friday). <b>After 3:30 pm and at weekends</b> prices keep moving as an after-hours simulation that starts from the real closing price <span class="new">2.7</span>. You still trade with play money.</td><td>2, 5, 7</td></tr>
 <tr><td><b>Fair, shared market</b> <span class="new">2.2</span></td><td>Prices are now the same on every phone and laptop and always stay realistic. Before this, prices could drift to impossible levels and differ between devices, causing fake profits and negative cash. To make it fair, <b>every account got a fresh start</b> on 16 November 2026: same login, username and plan, but everything else starts again from zero.</td><td>2, 9</td></tr>
 <tr><td><b>No more % signs</b> on prices</td><td>Price changes now show in rupees, like <b>+₹11.85 today</b>, instead of percentages. Rupees are easier to understand: you can see exactly how much money went up or down.</td><td>5, 7</td></tr>
 <tr><td><b>Real news from Google News</b></td><td>The made-up practice headlines are gone. Every company and the Home page now have links that open real news on Google News.</td><td>8</td></tr>
@@ -182,7 +182,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 </table>
 
 
-<div class="box warn"><div class="t">Careful</div>The prices in JuniorMint are <b>real NSE prices</b> (from Yahoo Finance, about a minute delayed), but the money is <b>play money</b>. Prices only move while the market is open: 9:15 am to 3:30 pm, Monday to Friday. If the live prices ever stop loading, JuniorMint shows <b>practice prices</b> close to real levels and says so. Never treat anything in JuniorMint as advice to buy real shares.</div>
+<div class="box warn"><div class="t">Careful</div>The prices in JuniorMint are <b>real NSE prices</b> (from Yahoo Finance, about a minute delayed), but the money is <b>play money</b>. Real prices come in while the market is open: 9:15 am to 3:30 pm, Monday to Friday. After 3:30 pm, at weekends and on holidays, prices are a <b>practice simulation</b> that starts from that day’s real closing prices, so kids can keep trading in the evening. When the market opens again, real prices take over, so after-hours gains or losses can change at 9:15 am. If the live prices ever stop loading, JuniorMint shows <b>practice prices</b> close to real levels and says so. Never treat anything in JuniorMint as advice to buy real shares.</div>
 </section>
 
 <!-- ====================== 3. GETTING STARTED ====================== -->
@@ -281,7 +281,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 </table>
 
 <h3>The Sensex card</h3>
-<p>The big number is the <b>Sensex</b>: one number that shows how India’s 30 biggest companies are doing together. In JuniorMint this is the <b>real Sensex</b>, about a minute delayed. The line below says how many <b>points</b> it moved since yesterday’s close. The label on the right says <b>Live</b> while the market is open, <b>Closed</b> after 3:30 pm and at weekends, or <b>Practice</b> if live prices aren’t available. The chart shows the recent movement.</p>
+<p>The big number is the <b>Sensex</b>: one number that shows how India’s 30 biggest companies are doing together. In JuniorMint this is the <b>real Sensex</b>, about a minute delayed. The line below says how many <b>points</b> it moved since yesterday’s close. The label on the right says <b>Live</b> while the market is open, <b>After hours</b> after 3:30 pm and at weekends (prices are then simulated from the real close), or <b>Practice</b> if live prices aren’t available. The chart shows the recent movement.</p>
 <div class="box simple"><div class="t">In simple words</div>If most big companies go up, the Sensex goes up. It is like the average mood of the market.</div>
 
 <h3>Your next step</h3>
@@ -835,7 +835,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <tr><td>News link didn’t open</td><td>It opens in a new tab. Allow pop-ups for JuniorMint.</td></tr>
 <tr><td>“Welcome to a fresh start!” and all my progress is back to zero</td><td>A one-time fresh start for every account on 16 November 2026, after the market fix. Your login, username and plan are the same; portfolio, coins, lessons, badges and Money IQ start again. Tap <b>Got it</b> to hide the message.</td></tr>
 <tr><td>Cash shows a minus sign</td><td>This was a bug before version 2.2. Log out and back in to get the repair. If it still shows, use Parents → Contact us.</td></tr>
-<tr><td>Prices aren’t moving</td><td>The market is probably closed. NSE trades 9:15 am to 3:30 pm, Monday to Friday (not on holidays). The Sensex card says <b>Closed</b>. Prices start moving again when the market opens.</td></tr>
+<tr><td>Prices jumped at 9:15 am</td><td>From 3:30 pm until the next opening, prices are a simulation that starts from the real close. At 9:15 am real NSE prices take over, so prices can jump to where the real market opened.</td></tr>
 <tr><td>Sensex card says “Practice”</td><td>Live prices couldn’t load for a while, so JuniorMint uses practice prices. It switches back to real prices automatically.</td></tr>
 <tr><td>Nothing updates / looks old</td><td>Refresh the page. The site always loads the newest version.</td></tr>
 </table>
@@ -939,6 +939,7 @@ Each chapter shows a picture of the screen, then explains it step by step. Look 
 <p>Newest first. Every update to JuniorMint is recorded here.</p>
 <table>
 <tr><th style="width:17%">Date</th><th style="width:11%">Version</th><th>Changes</th></tr>
+<tr><td>19 Nov 2026</td><td>2.7</td><td><ul style="margin:0"><li>After the market closes at 3:30 pm (and at weekends and holidays), prices keep moving every 2 seconds as a simulation that starts from each company’s real closing price. Every device sees the same after-hours prices. Real NSE prices take over again at 9:15 am.</li><li>The Sensex label now says <b>After hours</b> instead of Closed.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.6</td><td><ul style="margin:0"><li>Removed the “Reading the news” skill from Skill Mastery (it stayed at 0% after the practice news section was removed). Questions about how news moves prices now count towards <b>Stock basics</b>. The News reader badge and Google News links stay.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.5</td><td><ul style="margin:0"><li>Fixed Richie AI: the old model setting was often overloaded (“high demand”) and one request could hang. Richie now uses Gemini 3.8 Flash with automatic backup models, a quick retry and a 9-second limit per try.</li><li>Clearer message when Google sign-in isn’t available on a web address.</li></ul></td></tr>
 <tr><td>16 Nov 2026</td><td>2.4</td><td><ul style="margin:0"><li>Real NSE prices (about 1 minute delayed) for all 30 companies and the real Sensex, from Yahoo Finance via the JuniorMint server.</li><li>Labels show Live, Closed or Practice; practice prices are used automatically if live prices are unavailable.</li><li>Practice and Battle prices now start at real levels. Tata Motors shown as Tata Motors PV (TMPV) after its 2025 demerger.</li></ul></td></tr>
