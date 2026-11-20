@@ -1,5 +1,5 @@
 /* Live NSE prices for JuniorMint (free, no API key).
-   Fetches all 50 Nifty 50 companies (including the 30 Sensex ones) + the Sensex itself from Yahoo Finance's public chart endpoint.
+   Fetches all 50 Nifty 50 companies (including the 30 Sensex ones) + the NSE Nifty 50 index from Yahoo Finance's public chart endpoint.
    Vercel's CDN caches the answer (1 min while the market is open, 2 min when closed), so Yahoo is
    asked about once a minute no matter how many students are online. Yahoo's endpoint is unofficial:
    if it fails, the app falls back to its practice prices. Swap the source here for a licensed feed later. */
@@ -10,7 +10,7 @@ const SYMBOLS = {
   "M&M": "M&M.NS", MARUTI: "MARUTI.NS", SUNPHARMA: "SUNPHARMA.NS", HCLTECH: "HCLTECH.NS", NTPC: "NTPC.NS",
   POWERGRID: "POWERGRID.NS", TITAN: "TITAN.NS", ULTRACEMCO: "ULTRACEMCO.NS", ASIANPAINT: "ASIANPAINT.NS",
   NESTLEIND: "NESTLEIND.NS", TECHM: "TECHM.NS", BAJAJFINSV: "BAJAJFINSV.NS", TATASTEEL: "TATASTEEL.NS",
-  ADANIPORTS: "ADANIPORTS.NS", TRENT: "TRENT.NS", ETERNAL: "ETERNAL.NS", SENSEX: "^BSESN",
+  ADANIPORTS: "ADANIPORTS.NS", TRENT: "TRENT.NS", ETERNAL: "ETERNAL.NS", NIFTY: "^NSEI",
   // The other 20 Nifty 50 companies
   BEL: "BEL.NS", INDIGO: "INDIGO.NS", SHRIRAMFIN: "SHRIRAMFIN.NS", JSWSTEEL: "JSWSTEEL.NS", HINDALCO: "HINDALCO.NS",
   GRASIM: "GRASIM.NS", EICHERMOT: "EICHERMOT.NS", "BAJAJ-AUTO": "BAJAJ-AUTO.NS", ONGC: "ONGC.NS", JIOFIN: "JIOFIN.NS",
@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
     res.setHeader("Cache-Control", "no-store");
     return res.status(502).json({ error: "Live prices unavailable" });
   }
-  const now = Date.now() / 1000, tp = (q.SENSEX && q.SENSEX.tp) || (q.RELIANCE && q.RELIANCE.tp);
+  const now = Date.now() / 1000, tp = (q.NIFTY && q.NIFTY.tp) || (q.RELIANCE && q.RELIANCE.tp);
   const open = !!(tp && now >= tp.start && now < tp.end);
   Object.values(q).forEach(v => delete v.tp);
   res.setHeader("Cache-Control", open ? "public, s-maxage=60, stale-while-revalidate=120" : "public, s-maxage=120, stale-while-revalidate=600");
