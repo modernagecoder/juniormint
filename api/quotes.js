@@ -1,5 +1,5 @@
 /* Live NSE prices for JuniorMint (free, no API key).
-   Fetches all 30 Sensex companies + the Sensex itself from Yahoo Finance's public chart endpoint.
+   Fetches all 50 Nifty 50 companies (including the 30 Sensex ones) + the Sensex itself from Yahoo Finance's public chart endpoint.
    Vercel's CDN caches the answer (1 min while the market is open, 2 min when closed), so Yahoo is
    asked about once a minute no matter how many students are online. Yahoo's endpoint is unofficial:
    if it fails, the app falls back to its practice prices. Swap the source here for a licensed feed later. */
@@ -11,6 +11,11 @@ const SYMBOLS = {
   POWERGRID: "POWERGRID.NS", TITAN: "TITAN.NS", ULTRACEMCO: "ULTRACEMCO.NS", ASIANPAINT: "ASIANPAINT.NS",
   NESTLEIND: "NESTLEIND.NS", TECHM: "TECHM.NS", BAJAJFINSV: "BAJAJFINSV.NS", TATASTEEL: "TATASTEEL.NS",
   ADANIPORTS: "ADANIPORTS.NS", TRENT: "TRENT.NS", ETERNAL: "ETERNAL.NS", SENSEX: "^BSESN",
+  // The other 20 Nifty 50 companies
+  BEL: "BEL.NS", INDIGO: "INDIGO.NS", SHRIRAMFIN: "SHRIRAMFIN.NS", JSWSTEEL: "JSWSTEEL.NS", HINDALCO: "HINDALCO.NS",
+  GRASIM: "GRASIM.NS", EICHERMOT: "EICHERMOT.NS", "BAJAJ-AUTO": "BAJAJ-AUTO.NS", ONGC: "ONGC.NS", JIOFIN: "JIOFIN.NS",
+  COALINDIA: "COALINDIA.NS", CIPLA: "CIPLA.NS", SBILIFE: "SBILIFE.NS", HDFCLIFE: "HDFCLIFE.NS", BSE: "BSE.NS",
+  TATACONSUM: "TATACONSUM.NS", APOLLOHOSP: "APOLLOHOSP.NS", MAXHEALTH: "MAXHEALTH.NS", DRREDDY: "DRREDDY.NS", ADANIENT: "ADANIENT.NS",
 };
 const r2 = v => Math.round(v * 100) / 100;
 
@@ -31,7 +36,7 @@ module.exports = async (req, res) => {
 
   const q = {};
   await Promise.all(Object.entries(SYMBOLS).map(async ([k, y]) => { try { q[k] = await quote(y); } catch (e) { console.warn(k, e.message); } }));
-  if (Object.keys(q).length < 20) {
+  if (Object.keys(q).length < 30) {
     res.setHeader("Cache-Control", "no-store");
     return res.status(502).json({ error: "Live prices unavailable" });
   }
