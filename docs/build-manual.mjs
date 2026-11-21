@@ -85,6 +85,7 @@ async function screenshots() {
   await go("#profile"); await shot("profile");
   await go("#future"); await shot("whats-next");
   await go("#guide"); await shot("help");
+  await go("#about"); await shot("about");
   await js(`await logout();await new Promise(r=>setTimeout(r,600));`);
 
   // ---- Junior: Aanya ----
