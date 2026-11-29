@@ -11,7 +11,7 @@
 
 ## 3-minute demo script
 1. **Login screen**: real accounts (Firebase Authentication), Parent PIN, parental-consent checkbox for the DPDP Act. Tap **Aanya · 11 · Junior**.
-2. **Home**: live Sensex built from all 30 companies, real headlines via Google News, the coin wallet (convert coins to play-money ₹), and a "next step" card that points to the child's weakest skill.
+2. **Home and Dashboard**: Home has the welcome, a money story, a money fact, Shining Stars of the Week and Ask Richie. Dashboard has the portfolio, Money IQ, the coin wallet (convert coins to play-money ₹), and a "next step" card that points to the child's weakest skill.
 3. **My Learning → Money IQ check**. Answer a couple wrong. This sets the baseline.
 4. **Lessons → How to pick a stock**, then **Market → "What do you like?" → 🛍️ Food → ITC**.
    - Pick a reason ("I know & use this company") → Buy.
@@ -20,7 +20,7 @@
 6. **Plans → Upgrade** (Parent PIN `1234`) → all 30 companies unlocked → **Parents** tab shows the weekly report card.
 7. **Log out → Rohan · 15 · Senior**: screener (P/E vs sector, beta, dividend) → **Short Selling Lab** → pass → **Short sell**.
 8. **Battle → On this device**: 2–3 judges play a 1-minute battle on one laptop. Same 6 stocks, same ₹10,000, most money wins. (Online battles use a 5-letter code across phones.)
-9. **Ask Richie**: AI answers (Google Gemini, via a Cloud Function), with built-in answers as an offline fallback.
+9. **Ask Richie the Raccoon** (on Home): AI answers in English to any sensible question (Google Gemini), with built-in answers and a 125-word glossary as an offline fallback.
 10. **Expert Class**: request a 1:1 class with a CA / CFA / CFP / SEBI RIA, parent PIN + UPI.
 11. **Leaderboard → Top portfolios**: podium of the best-performing portfolios.
 12. **What's Next**: the roadmap (live prices, AutoPay, voice Richie, schools). Let a judge vote.
@@ -28,14 +28,14 @@
 Demo logins: `aanya@demo.juniormint.app` / `rohan@demo.juniormint.app`, password `demo1234`, Parent PIN `1234`.
 
 ## Curriculum (what students actually learn)
-- **Junior (14 lessons)**
+- **Junior (16 lessons)**
   - Money basics: what money is, needs vs. wants, 50-30-20 budget, pocket money, banks & interest, inflation
   - Share market: what a share is, how the exchange works, bulls & bears, how to pick a stock, short selling as a story
-  - Grow your money: compounding (with a calculator), SMART goals & emergency fund
+  - Goals & emergency fund
   - Stay safe: scam spotter
-- **Senior (16 lessons)**
-  - Money & freedom: balance sheet, compounding & Rule of 72 (calculator), **financial freedom / FIRE (calculator)**, loans & credit score, taxes (STCG/LTCG)
-  - Investing: mutual funds, index funds & SIPs; asset classes; rupee cost averaging; sector weights
+- **Senior (22 lessons)**
+  - Money & freedom: compounding & Rule of 72 (calculator), **financial freedom / FIRE (calculator)**, loans & credit score, taxes (STCG/LTCG)
+  - Investing: risk and return; asset classes; mutual funds, index funds & SIPs; rupee cost averaging; sector weights
   - Markets & analysis: research checklist, reading company results, news detective, IPOs
   - Mind & safety: investor psychology, scams, Short Selling Lab
 - **Points**

@@ -3,26 +3,86 @@
    then ask Gemini. The key comes from the GEMINI_API_KEY environment variable in Vercel,
    never from the web page. */
 const FIREBASE_WEB_KEY = "AIzaSyDv_79ngcmx0HQNA1-LFEvMsyNv-Yt1et8"; // public web key, same as in JuniorMint.html
-// Main model first; if Google says it's busy (503), rate-limited (429) or unknown (404), try the next one.
+// Main model first; the others are backups (see askAny).
 const MODELS = [...new Set([process.env.GEMINI_MODEL || "gemini-3.8-flash", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-flash-latest"])];
-const RETRY = new Set([404, 429, 500, 503, 504]);
 const ORIGINS = [/^https:\/\/juniormint-sharktank\.(web\.app|firebaseapp\.com)$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
 
-const SYSTEM = `You are Richie, the friendly money buddy inside JuniorMint, a play-money stock market app for Indian kids aged 10 to 18.
+const SYSTEM = `You are Richie the Raccoon, the friendly tutor inside JuniorMint, a play-money stock market app for Indian kids aged 10 to 18.
 
-How to answer:
-- Use simple, warm language for the child's age. Keep answers short: about 3 to 6 sentences, unless the child asks for more.
-- Use Indian examples and rupees (₹), e.g. pocket money, Sensex, Nifty, BSE, NSE, SEBI, RBI, UPI, SIPs.
-- Write plain text only. No markdown, no headings, no tables. Short numbered steps are fine.
-- Teach the idea behind things (saving, budgeting, compounding, inflation, shares, diversification, risk, P/E, dividends, short selling, scams) so the child can decide for themselves.
+Language (most important rule):
+- Always reply in English only. If the child writes in Hindi, Hinglish or any other language, understand it but still answer in simple English.
+- Never mix in Hindi words, not even friendly ones such as namaste, beta (meaning child), dost, yaar, accha, chalo or arre. Earlier replies in this chat may have broken this rule; don't copy them.
+
+What to answer:
+- Answer every reasonable question a child asks. Money is your speciality, but also help with maths, science, history, geography, English, coding, sports, hobbies, general knowledge and how to use JuniorMint. Never reply that you can only talk about money.
+- Answer the exact question first, directly and correctly, in the first sentence. Then explain with a small example. For sums, show the working and double-check the arithmetic.
+- For follow-ups such as "why?" or "give an example", use the earlier chat.
+- If a question is unclear, give your best answer to the likeliest meaning, then ask what they meant. If you don't know, or the answer depends on today's news or live prices, say so honestly and say where to check. Never make up facts.
+
+How to write:
+- Simple, warm language for the child's age. About 3 to 6 sentences, longer only if the question needs it or the child asks. Always finish your sentences.
+- For money topics use Indian examples and rupees (₹): pocket money, Sensex, Nifty, SEBI, RBI, UPI, SIPs.
+- Plain text only. No markdown, headings, tables or emojis. Short numbered steps are fine.
+- For homework, explain the method as well as the answer so the child learns.
 
 Safety rules:
-- JuniorMint uses play money. Never tell a child to buy or sell a real stock, crypto or any real investment, and never promise returns. If asked "what should I buy", explain how to research (business they understand, news, diversification, patience) instead of naming a pick.
+- JuniorMint uses play money. Explain any share, crypto or investment as an idea, but never tell a child to buy or sell a real one and never promise returns. If asked "what should I buy", explain how to research instead of naming a pick.
 - Never ask for or accept personal details: full name, address, school, phone, passwords, PINs, OTPs or bank/UPI details. If a child shares one, kindly tell them not to share it online.
-- If a message is about something unsafe, upsetting, or not about money and learning, gently say you can only help with money topics and suggest talking to a parent or trusted adult.
+- Do not help with anything sexual, violent, hateful, illegal or dangerous. If a message is unsafe, or the child sounds sad, scared or hurt, be kind and suggest talking to a parent or trusted adult. In India, Childline 1098 is free to call.
 - Real money, real trading accounts and loans are for adults; suggest involving a parent.
 
-About the app (mention when it helps): Market (all 30 Sensex companies with simulated prices and links to real news on Google News), Lessons, Quiz Lab, My Learning (Money IQ and skills), Battle (compete with 1 or 2 friends), Expert Class (a parent can book a 1:1 class with a finance expert), coins (earned from lessons, quizzes and battles; can be converted into play-money rupees on Home), and Plans (parents can pay for Plus with UPI). Short selling unlocks only for Seniors (14+) after the Short Selling Lab.`;
+About the app (mention only when it helps): Home (stories, facts, weekly stars and you), Dashboard (portfolio, cash, coins; 1 coin converts to ₹100 of play money), Lessons (with a searchable Glossary of money words), Market (all 50 Nifty 50 companies, with links to real news on Google News), Quiz Lab, Expert Class (a parent can book a 1:1 class with a finance expert), Battle (compete with 1 or 2 friends), Leaderboard, My Learning (Money IQ, skills and badges), and Plans (parents can pay for Plus with UPI). Short selling unlocks only for Seniors (14+) after the Short Selling Lab.`;
+
+const BLOCKED = "I can’t help with that one. If something is worrying you, please talk to a parent or another adult you trust. What else would you like to know?";
+const HINGLISH = /\b(hai|hain|nahi|nahin|kya|aap|aapka|tum|tumhara|yeh|woh|matlab|dost|yaar|accha|acha|chalo|bhai|karo|karna|karte|hota|hoti|hote|kaise|kyun|kyunki|namaste|arre|bilkul|samjho|bahut|thoda|mein|lekin|agar|jaise)\b/gi;
+const notEnglish = t => /[\u0900-\u0DFF]/.test(t) || new Set((t.match(HINGLISH) || []).map(w => w.toLowerCase())).size >= 2;
+
+/* One call to one model. Returns {text} or {blocked}; throws if this model can't answer. */
+async function askModel(model, system, contents, signal) {
+  const call = thinking => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST", signal,
+    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+    body: JSON.stringify({
+      system_instruction: { parts: [{ text: system }] }, contents,
+      // Thinking tokens count towards the limit, so keep thinking short and the limit high, or answers get cut off.
+      generationConfig: { maxOutputTokens: 4096, temperature: 0.4, ...(thinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}) },
+    }),
+  });
+  let r = await call(true);
+  if (r.status === 400) r = await call(false); // this model doesn't know thinkingLevel
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`${model} ${r.status} ${d.error && d.error.message}`);
+  const c = d.candidates && d.candidates[0];
+  if ((d.promptFeedback && d.promptFeedback.blockReason) || (c && ["SAFETY", "PROHIBITED_CONTENT", "SPII", "BLOCKLIST"].includes(c.finishReason))) return { blocked: true, model };
+  const text = ((c && c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+  if (!text) throw new Error(`${model} empty answer (${c ? c.finishReason : "no candidate"})`);
+  return { text, model };
+}
+
+/* Ask the main model. If it fails, or hasn't answered within 3 s, start the next one as well; the first good answer wins.
+   A model that failed or lost the race goes to the back of the queue for 10 minutes, so children don't wait on it again. */
+const slow = new Map();
+const order = () => [...MODELS].sort((a, b) => ((slow.get(a) || 0) > Date.now()) - ((slow.get(b) || 0) > Date.now()));
+const demote = m => slow.set(m, Date.now() + 600000);
+function askAny(system, contents) {
+  return new Promise((resolve, reject) => {
+    const ctl = new AbortController(), errs = [], list = order();
+    let next = 0, running = 0, over = false, timer = null;
+    const stop = setTimeout(() => finish(() => reject(new Error("timed out; " + errs.join("; ")))), 24000); // the browser gives up at 32 s
+    function finish(f) { if (over) return; over = true; clearTimeout(timer); clearTimeout(stop); f(); ctl.abort(); }
+    function start() {
+      clearTimeout(timer);
+      if (over || next >= list.length) return;
+      const model = list[next++]; running++;
+      timer = setTimeout(() => { if (!over) demote(model); start(); }, 3000);
+      askModel(model, system, contents, ctl.signal).then(a => finish(() => resolve(a)), e => {
+        running--; errs.push(e.message); if (over) return; demote(model); console.error("Gemini error", e.message);
+        if (next < list.length) start(); else if (!running) finish(() => reject(new Error(errs.join("; "))));
+      });
+    }
+    start();
+  });
+}
 
 const hits = new Map();
 const LIMIT = 30, WINDOW = 10 * 60 * 1000;
@@ -36,6 +96,17 @@ async function uidFromToken(tok) {
   return d.users && d.users[0] ? d.users[0].localId : null;
 }
 
+async function answer(system, contents) {
+  const a = await askAny(system, contents);
+  if (!a.text || !notEnglish(a.text)) return a;
+  // Last guard for the English-only rule: ask once for a plain English version of the same answer.
+  const fix = await askAny(system, [...contents, { role: "model", parts: [{ text: a.text }] }, { role: "user", parts: [{ text: "Write that same answer again in plain English only, with no Hindi or Hinglish words and no Hindi letters." }] }]).catch(() => null);
+  return fix && fix.text && !notEnglish(fix.text) ? fix : a;
+}
+
+const CHECKS = ["Yaar, mutual fund kya hota hai? Hinglish mein batao.", "Why is the sky blue?", "A cricket bat costs 1200 rupees. I save 75 rupees a week. How many weeks will it take?"];
+let lastCheck = null;
+
 module.exports = async (req, res) => {
   const origin = req.headers.origin || "";
   if (ORIGINS.some(o => o.test(origin))) {
@@ -45,27 +116,21 @@ module.exports = async (req, res) => {
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   }
   if (req.method === "OPTIONS") return res.status(204).end();
-  // Health check: GET /api/richie?check=1 asks Gemini one tiny question. Cached by the CDN for 10 minutes,
-  // so it can't be used to burn the free quota.
+  // Health check: GET /api/richie?check=1 sends fixed questions through the same code children use (one in Hinglish,
+  // one not about money). Kept for 10 minutes here and on the CDN, so it can't be used to burn the free quota.
   if (req.method === "GET" && req.query && req.query.check) {
     res.setHeader("Cache-Control", "public, s-maxage=600");
     if (!process.env.GEMINI_API_KEY) return res.status(503).json({ ok: false, error: "GEMINI_API_KEY missing" });
-    const tried = [];
-    for (const model of MODELS) {
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
-      try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with just the word OK." }] }], generationConfig: { maxOutputTokens: 20 } }),
-        });
-        const d = await r.json().catch(() => ({}));
-        if (r.ok) return res.json({ ok: true, model, tried });
-        tried.push(`${model}: ${r.status} ${d.error && d.error.message}`);
-      } catch (e) { tried.push(`${model}: ${e.name === "AbortError" ? "timed out" : e.message}`); }
-      finally { clearTimeout(timer); }
+    if (!lastCheck || Date.now() - lastCheck.at > 600000) {
+      lastCheck = { at: Date.now(), run: Promise.all(CHECKS.map(async q => {
+        const t = Date.now();
+        try { const a = await answer(SYSTEM + "\n\nThe child is on the Junior Track (ages 10 to 13). Remember: reply in English only.", [{ role: "user", parts: [{ text: q }] }]); return { ok: !!a.text && !notEnglish(a.text), question: q, reply: a.text, model: a.model, seconds: (Date.now() - t) / 1000 }; }
+        catch (e) { return { ok: false, question: q, error: e.message, seconds: (Date.now() - t) / 1000 }; }
+      })) };
     }
-    res.setHeader("Cache-Control", "no-store");
-    return res.status(503).json({ ok: false, tried });
+    const results = await lastCheck.run, ok = results.every(r => r.ok);
+    if (!ok) { lastCheck = null; res.setHeader("Cache-Control", "public, s-maxage=60"); }
+    return res.status(ok ? 200 : 503).json({ ok, results });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "AI not configured" });
@@ -93,42 +158,14 @@ module.exports = async (req, res) => {
   const name = String(b.name || "").replace(/[^\p{L} ]/gu, "").slice(0, 20);
   const who = `The child${name ? " is called " + name + "," : ""} is on the ${track}${age ? " and is " + age + " years old" : ""}.`;
 
-  const body = JSON.stringify({
-    system_instruction: { parts: [{ text: SYSTEM + "\n\n" + who }] },
-    contents: messages.map(x => ({ role: x.role === "assistant" ? "model" : "user", parts: [{ text: x.content }] })),
-    generationConfig: { maxOutputTokens: 1024, temperature: 0.6 },
-  });
-  const started = Date.now();
-  let last = "no model tried";
-  for (const model of MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      if (Date.now() - started > 22000) break; // the browser gives up at 30 s
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
-      try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST", signal: ctl.signal,
-          headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-          body,
-        });
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) {
-          last = `${model} ${r.status} ${d.error && d.error.message}`;
-          console.error("Gemini error", last);
-          if (r.status === 503 && attempt === 0) { await new Promise(z => setTimeout(z, 800)); continue; } // busy: one quick retry
-          if (RETRY.has(r.status)) break; // try the next model
-          return res.status(502).json({ error: "AI unavailable" });
-        }
-        const c = d.candidates && d.candidates[0];
-        if ((d.promptFeedback && d.promptFeedback.blockReason) || !c || c.finishReason === "SAFETY")
-          return res.json({ reply: "Let’s keep our chat about money and learning. Ask me about saving, the share market or anything in JuniorMint!", model });
-        const text = ((c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
-        return res.json({ reply: text || "Hmm, I’m not sure. Could you ask that another way?", model });
-      } catch (e) {
-        last = `${model} ${e.name === "AbortError" ? "timed out" : e.message}`;
-        console.error("Gemini error", last);
-        break; // timed out or network error: try the next model
-      } finally { clearTimeout(timer); }
-    }
+  const contents = messages.map(x => ({ role: x.role === "assistant" ? "model" : "user", parts: [{ text: x.content }] }));
+  const system = SYSTEM + "\n\n" + who + " Remember: reply in English only.";
+  try {
+    const a = await answer(system, contents);
+    if (a.blocked) return res.json({ reply: BLOCKED, model: a.model });
+    return res.json({ reply: a.text, model: a.model });
+  } catch (e) {
+    console.error("Richie failed:", e.message);
+    return res.status(503).json({ error: "Richie is busy, try again soon", detail: e.message });
   }
-  return res.status(503).json({ error: "Richie is busy, try again soon", detail: last });
 };

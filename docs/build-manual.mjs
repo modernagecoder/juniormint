@@ -58,14 +58,16 @@ async function screenshots() {
     ["basics","value","div","news","risk","save"].forEach((k,i)=>{for(let j=0;j<4+i;j++)rec(k,j%3!==0)});
     S.days=[0,1,2].map(d=>{const x=new Date();x.setDate(x.getDate()-d);return dkey(x)});
     checkBadges(true);TM="";save();render();`);
-  await go("#dash"); await shot("home");
+  await go("#home"); await shot("home");
+  await go("#dash"); await shot("dashboard");
   await shot("home-coin", ".stack .card");
   await go("#market"); await js(`SEL=ST.findIndex(x=>x.s==="INFY");render();`); await shot("market-senior");
   await go("#hub"); await shot("lessons");
-  await js(`openMod("research");`); await shot("lesson-open");
+  await js(`openMod("jpay");LS.i=1;render();document.querySelector(".words .chip").click();`); await shot("lesson-open");
+  await go("#glossary"); await js(`GQ="card";render();`); await shot("glossary");
   await go("#quiz"); await shot("quiz");
   await js(`qa(QZ[S.track][QSET.ids[0]][2]);`); await shot("quiz-answer");
-  await go("#richie"); await js(`await ask("What is a P/E ratio?");await ask("How do battles work?");`); await shot("richie");
+  await go("#home"); await js(`await ask("What is a P/E ratio?");`); await shot("richie", "#richie");
   await go("#learning"); await shot("learning");
   await go("#board"); await sleep(600); await shot("board-score");
   await js(`LBT="port";render();await new Promise(r=>setTimeout(r,600));`); await shot("board-portfolios");
@@ -92,7 +94,7 @@ async function screenshots() {
   await js(`demo('j');await new Promise(r=>setTimeout(r,1500));`);
   await go("#market"); await js(`FK="food";SEL=ST.findIndex(x=>x.s==="ITC");render();`); await shot("market-junior");
   await go("#hub"); await shot("lessons-junior");
-  await size(390, 844, true); await go("#dash"); await shot("mobile-home");
+  await size(390, 844, true); await go("#home"); await shot("mobile-home");
   await js(`DRAWER=true;render();`); await shot("mobile-menu");
   await size(1280, 800);
 }
