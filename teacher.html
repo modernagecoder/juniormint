@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Teach on JuniorMint</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23067783'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--hue:#067783;--sf:#fff;--sf2:#f1f3fb;--tx:#1d1b4b;--mu:#585a80;--up:#07803f;--ups:#d9f7e4;--rd:#d62c45;--rds:#ffe3e7;--gd:#8f5a00;--gds:#fff0bd;--ac:var(--hue);--acd:color-mix(in srgb,var(--hue) 78%,#000);--acs:color-mix(in srgb,var(--hue) 13%,#fff);--ln:color-mix(in srgb,var(--hue) 20%,#eef1fb);--bg:color-mix(in srgb,var(--hue) 8%,#fff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:600 15.5px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3{margin:0 0 8px;font-family:"Baloo 2",Nunito,sans-serif;line-height:1.2}h1{font-size:1.9rem}h3{font-size:1.12rem}p{margin:0 0 10px}a{color:var(--acd)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}.narrow{max-width:520px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}header b{font:800 1.35rem "Baloo 2",sans-serif;margin-right:auto}
+.card{background:var(--sf);border:2px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:800 .92rem Nunito,sans-serif;padding:10px 16px;cursor:pointer;text-decoration:none}
+.btn.sec{background:var(--acs);color:var(--acd)}.btn.red{background:var(--rd)}.btn:disabled{opacity:.55;cursor:default}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+label{display:block;font-size:.82rem;font-weight:800;margin:12px 0 4px}
+input,select,textarea{width:100%;border:2px solid var(--ln);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;background:var(--sf)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:600;margin-top:12px}.chk input{width:auto;margin-top:5px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.75rem;font-weight:800;background:var(--acs);color:var(--acd)}.pill.g{background:var(--ups);color:var(--up)}.pill.r{background:var(--rds);color:var(--rd)}.pill.y{background:var(--gds);color:var(--gd)}
+.mu{color:var(--mu)}.sm{font-size:.83rem}.err{color:var(--rd);font-size:.85rem;margin-top:10px}.msg{background:var(--gds);border-radius:12px;padding:12px 14px;font-size:.9rem;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.stats .card{margin:0}.stats .n{font:800 2rem "Baloo 2",sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:var(--tx);color:#fff;padding:10px 16px;border-radius:12px;transition:transform .2s;max-width:90vw}#toast.on{transform:translate(-50%,0)}
+.embed header{display:none}
+</style></head><body><div id="app" class="wrap"><p class="mu">Loading…</p></div><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const FIREBASE_CONFIG={apiKey:"AIzaSyDv_79ngcmx0HQNA1-LFEvMsyNv-Yt1et8",authDomain:"juniormint-sharktank.firebaseapp.com",projectId:"juniormint-sharktank",storageBucket:"juniormint-sharktank.firebasestorage.app",messagingSenderId:"199309931455",appId:"1:199309931455:web:f93f11b50559073212670a"};
+const Q=new URLSearchParams(location.search),SAMPLE=Q.get("sample")==="1";
+const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&Q.get("emu")==="1";
+if(EMU)Object.assign(FIREBASE_CONFIG,{projectId:"demo-juniormint",authDomain:"demo-juniormint.firebaseapp.com"});
+/* This page is a tab of the main site (?embed=1) or a sample preview. Opened on its own, it sends you to the tab. */
+const EMBED=Q.get("embed")==="1";
+if(!SAMPLE&&!EMBED)location.replace("JuniorMint.html"+(Q.get("emu")==="1"?"?emu=1":"")+"#teach");
+if(EMBED)document.body.classList.add("embed");
+/* Google refuses to sign in inside another app's built-in browser. */
+const IN_APP=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent);
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',check:'<path d="M20 6 9 17l-5-5"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3000)}
+const day=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+const errText=e=>({"auth/email-already-in-use":"That email already has an account. Log in instead.","auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","auth/user-not-found":"Wrong email or password.","auth/weak-password":"Use at least 8 characters.","auth/popup-closed-by-user":"Google sign-in was closed.","permission-denied":"You are not allowed to do that."}[e&&e.code]||(e&&e.message)||"Something went wrong.");
+
+/* ---------- data: made-up (sample mode) or Firebase ---------- */
+function sampleApi(){let me={name:"Meera Iyer",qualification:"Chartered Accountant",experience:"8 years",topics:["Saving","Budgets","Taxes"],bio:"I teach money habits with pocket-money examples.",status:"approved",taking:true},cb=null,rcb=null;
+const d=n=>{const x=new Date(Date.now()+n*864e5);return x.toISOString().slice(0,10)};
+let reqs=[{id:"s1",uid:"k1",name:"Aanya",age:11,track:"j",topic:"Saving my pocket money",date:d(2),slot:"5:00 pm",note:"How much should I save each week?",status:"Requested"},{id:"s2",uid:"k2",name:"Rohan",age:15,track:"s",topic:"Mutual funds and SIPs",date:d(4),slot:"6:00 pm",note:"What is a SIP?",status:"Accepted",link:"https://meet.example.com/sample"},{id:"s3",uid:"k3",name:"Isha",age:13,track:"j",topic:"Spotting money scams",date:d(-6),slot:"4:00 pm",note:"",status:"Done"}];
+const push=()=>rcb&&rcb(reqs.map(r=>({...r})));
+return{onAuth(f){cb=f;f({uid:"sample",email:"meera@sample.test"})},async signOut(){toast("Sample mode: there is nothing to log out of")},
+async loadMe(){return{teacher:me,priv:{email:"meera@sample.test",phone:"98xxxxxx00",proof:""}}},
+watchRequests(f){rcb=f;push()},async accept(r,link){Object.assign(reqs.find(x=>x.id===r.id),{status:"Accepted",link});push()},
+async setStatus(id,s){reqs.find(x=>x.id===id).status=s;push()},async update(f){Object.assign(me,f)},log(){}}}
+
+function fbApi(){const fa=firebase.initializeApp(FIREBASE_CONFIG),auth=fa.auth(),db=fa.firestore();
+if(EMU){auth.useEmulator("http://127.0.0.1:9099",{disableWarnings:true});db.useEmulator("127.0.0.1",8085)}
+let unReq=null,name="";const uid=()=>auth.currentUser.uid,ref=(c,id)=>db.collection(c).doc(id);
+const log=(type,text)=>{if(!auth.currentUser)return Promise.resolve();return db.collection("events").add({uid:uid(),role:"teacher",name:name.slice(0,60),type,text:String(text||"").slice(0,500),at:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})};
+return{log,
+onAuth(f){auth.onAuthStateChanged(u=>f(u?{uid:u.uid,email:u.email,name:u.displayName||""}:null))},
+async signIn(e,p){await auth.signInWithEmailAndPassword(e,p)},async signUp(e,p){await auth.createUserWithEmailAndPassword(e,p)},
+async google(){if(window.parent!==window&&window.parent.teacherGoogle)return window.parent.teacherGoogle();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+if(location.hostname===APP_HOST)await auth.signInWithRedirect(p);else await auth.signInWithPopup(p)},
+redirectError(){return auth.getRedirectResult().then(()=>null,e=>e)},async reset(e){await auth.sendPasswordResetEmail(e)},
+async signOut(){await log("logout","Logged out");try{sessionStorage.removeItem("jm-t-seen")}catch(e){}if(unReq)unReq();unReq=null;await auth.signOut()},
+async loadMe(){if((await ref("blocked",uid()).get()).exists)return{blocked:true};const t=await ref("teachers",uid()).get();if(!t.exists)return{teacher:null};const p=await ref("teacherPrivate",uid()).get();name=t.data().name;return{teacher:t.data(),priv:p.exists?p.data():{}}},
+async apply(pub,priv,again){name=pub.name;await ref("teacherPrivate",uid()).set(priv,{merge:true});await ref("teachers",uid()).set({...pub,status:"pending",taking:true,createdAt:Date.now()});await log(again?"apply":"signup",(again?"Updated their application":"Applied to teach")+": "+pub.qualification)},
+watchRequests(f,bad){if(unReq)unReq();unReq=db.collection("classRequests").where("teacherUid","==",uid()).onSnapshot(async q=>{const l=q.docs.map(d=>({id:d.id,...d.data()}));await Promise.all(l.filter(r=>r.status==="Accepted").map(async r=>{const k=await ref("classLinks",r.id).get().catch(()=>null);if(k&&k.exists)r.link=k.data().link}));f(l)},bad)},
+async accept(r,link){const b=db.batch();b.set(ref("classLinks",r.id),{uid:r.uid,teacherUid:uid(),link});b.update(ref("classRequests",r.id),{status:"Accepted"});await b.commit()},
+async setStatus(id,s){await ref("classRequests",id).update({status:s})},async update(f){await ref("teachers",uid()).update(f)}}}
+
+/* ---------- state + screens ---------- */
+let AUTHERR="",api=null,USER=null,ME=null,REQS=[],TAB="new",AV="login",VIEW="loading";
+const head=()=>`<header><b>JuniorMint · Teachers</b>${SAMPLE?'<span class="pill y">Sample data</span>':""}<a class="sm" href="JuniorMint.html">Student site</a>${USER&&!SAMPLE?`<button class="btn sec" onclick="api.signOut()">${icon("out")} Log out</button>`:""}</header>`;
+const field=(id,label,val,extra)=>`<label for="${id}">${label}</label><input id="${id}" value="${esc(val||"")}" ${extra||""}>`;
+function render(){let b="";
+if(VIEW==="loading")b=`<p class="mu">Loading…</p>`;
+else if(VIEW==="auth")b=authView();else if(VIEW==="form")b=formView();
+else if(VIEW==="blocked")b=`<div class="card"><h2>${icon("lock")} Your account is paused</h2><p>A JuniorMint admin has paused this account. Write to support@juniormint.app.</p></div>`;
+else if(ME.teacher.status!=="approved")b=waitView();
+else b=dashView();
+app.innerHTML=head()+b}
+function authView(){const up=AV==="signup";return `<div class="narrow" style="margin:0 auto"><h1>Teach kids about money</h1><p class="mu">Apply, get approved by JuniorMint, then take 30-minute 1:1 classes that parents book.</p><div class="card"><div class="tabs"><button class="btn ${up?"sec":""}" onclick="AV='login';render()">Log in</button><button class="btn ${up?"":"sec"}" onclick="AV='signup';render()">New teacher</button></div>
+<button class="btn sec" onclick="run(()=>api.google())">Continue with Google</button>${IN_APP?`<p class="err">You opened this inside another app. Google blocks sign-in here: open the link in Chrome or Safari.</p>`:""}${field("em","Email","",'type="email" autocomplete="email"')}${field("pw","Password","",`type="password" autocomplete="${up?"new-password":"current-password"}"`)}<div class="btns"><button class="btn" onclick="doAuth()">${up?"Create account":"Log in"}</button>${up?"":`<button class="btn sec" onclick="doReset()">Forgot password</button>`}</div><p class="err" id="er" role="alert">${esc(AUTHERR)}</p></div></div>`}
+function formView(){const t=ME.teacher||{},p=ME.priv||{};return `<div class="narrow" style="margin:0 auto"><h1>Your application</h1>${t.status==="rejected"?`<div class="msg">Not approved last time${p.reason?": "+esc(p.reason):""}. You can correct it and send it again.</div>`:""}<div class="card">
+${field("nm","Full name",t.name||USER.name,'maxlength="60"')}${field("ph","Phone number",p.phone,'maxlength="20" inputmode="tel"')}${field("qu","Qualification",t.qualification,'maxlength="80" placeholder="e.g. Chartered Accountant"')}${field("ex","Experience",t.experience,'maxlength="80" placeholder="e.g. 5 years teaching"')}${field("tp","Topics you teach (separate with commas)",[].concat(t.topics||[]).join(", "),'maxlength="200"')}
+<label for="bi">Short bio (parents see this)</label><textarea id="bi" rows="3" maxlength="300">${esc(t.bio||"")}</textarea>${field("pr","Link to proof, such as LinkedIn (only JuniorMint sees it)",p.proof,'maxlength="200" placeholder="https://"')}
+<label class="chk"><input type="checkbox" id="ag"> <span>I am 18 or older, my details are true, and I agree that JuniorMint can see my activity and review my classes with children.</span></label><div class="btns"><button class="btn" onclick="doApply()">Send application</button></div><p class="err" id="er" role="alert"></p></div></div>`}
+function waitView(){const t=ME.teacher,s=t.status;return `<div class="card narrow" style="margin:0 auto"><h2>${s==="pending"?"Application sent":s==="rejected"?"Application not approved":"Account suspended"}</h2><p class="mu">${s==="pending"?"JuniorMint is checking your details. This page shows the answer; come back soon.":s==="rejected"?esc((ME.priv||{}).reason||"You can correct your details and send them again."):"An admin has suspended your teacher account. Write to support@juniormint.app."}</p>${s==="suspended"?"":`<button class="btn ${s==="pending"?"sec":""}" onclick="VIEW='form';render()">${s==="pending"?"Change my details":"Apply again"}</button>`}</div>`}
+const GROUPS={new:["New requests",["Requested"]],up:["Upcoming",["Accepted"]],past:["Past",["Done","Declined","Cancelled"]]};
+const inGroup=k=>REQS.filter(r=>GROUPS[k][1].includes(r.status)).sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+function dashView(){const t=ME.teacher,students=new Set(REQS.filter(r=>r.status==="Accepted"||r.status==="Done").map(r=>r.uid)).size;
+const stat=(n,l)=>`<div class="card"><div class="n">${n}</div><div class="sm mu">${l}</div></div>`;
+let body="";
+if(TAB==="students"){const by={};REQS.filter(r=>r.status==="Accepted"||r.status==="Done").forEach(r=>{(by[r.uid]=by[r.uid]||{...r,topics:[],n:0}).topics.push(r.topic);by[r.uid].n++});body=Object.values(by).map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p class="sm mu" style="margin:0">Age ${esc(s.age||"–")} · ${s.track==="j"?"Junior":"Senior"} · ${s.n} class${s.n===1?"":"es"} · ${esc([...new Set(s.topics)].join(", "))}</p></div>`).join("")||`<div class="card mu">No students yet.</div>`}
+else if(TAB==="profile")body=`<div class="card"><h3>${esc(t.name)}</h3><p class="sm mu">${esc(t.qualification)} · to change your name or qualification, write to support@juniormint.app.</p>${field("ex","Experience",t.experience,'maxlength="80"')}${field("tp","Topics (separate with commas)",[].concat(t.topics||[]).join(", "),'maxlength="200"')}<label for="bi">Short bio</label><textarea id="bi" rows="3" maxlength="300">${esc(t.bio)}</textarea><label class="chk"><input type="checkbox" id="tk" ${t.taking?"checked":""}> <span>I am taking new classes</span></label><div class="btns"><button class="btn" onclick="saveProfile()">Save</button></div></div>`;
+else body=inGroup(TAB).map(card).join("")||`<div class="card mu">Nothing here yet.</div>`;
+const tabs=[["new","New requests"],["up","Upcoming"],["past","Past"],["students","My students"],["profile","My profile"]];
+return `<h1>Hello, ${esc(t.name.split(" ")[0])}</h1>${t.taking?"":`<div class="msg">You are not taking new classes, so parents can’t book you. Change this in My profile.</div>`}<div class="stats">${stat(inGroup("new").length,"New requests")}${stat(inGroup("up").length,"Upcoming classes")}${stat(REQS.filter(r=>r.status==="Done").length,"Classes done")}${stat(students,"Students taught")}</div><div class="tabs">${tabs.map(x=>`<button class="btn ${TAB===x[0]?"":"sec"}" onclick="TAB='${x[0]}';render()">${x[1]}${x[0]==="new"&&inGroup("new").length?" ("+inGroup("new").length+")":""}</button>`).join("")}</div>${body}`}
+function card(r){const id=esc(r.id);return `<div class="card"><div class="row"><div><h3>${esc(r.topic)}</h3><p class="sm" style="margin:0">${icon("user")} ${esc(r.name)} · age ${esc(r.age||"–")} · ${r.track==="j"?"Junior":"Senior"}</p><p class="sm mu" style="margin:0">${day(r.date)} · ${esc(r.slot)}</p></div><span class="pill ${r.status==="Declined"||r.status==="Cancelled"?"r":r.status==="Requested"?"y":"g"}">${esc(r.status)}</span></div>${r.note?`<p class="sm" style="margin-top:8px">“${esc(r.note)}”</p>`:""}
+${r.status==="Requested"?`<label for="ln_${id}">Video link for this class (Google Meet, Zoom or similar)</label><input id="ln_${id}" maxlength="300" placeholder="https://"><div class="btns"><button class="btn" data-act="accept" data-id="${id}">${icon("check")} Accept</button><button class="btn sec" data-act="Declined" data-id="${id}">Decline</button></div>`:""}
+${r.status==="Accepted"?`<div class="btns">${r.link?`<a class="btn" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">${icon("video")} Open video link</a>`:""}<button class="btn sec" data-act="Done" data-id="${id}">Mark as done</button></div>`:""}</div>`}
+
+/* ---------- actions ---------- */
+async function run(fn){const e=$("#er");if(e)e.textContent="";try{await fn()}catch(x){console.warn(x);const y=$("#er");if(y)y.textContent=errText(x);else toast(errText(x))}}
+function doAuth(){const e=$("#em").value.trim().toLowerCase(),p=$("#pw").value;if(!e||!p)return $("#er").textContent="Enter your email and password.";if(AV==="signup"&&p.length<8)return $("#er").textContent="Use at least 8 characters.";run(()=>AV==="signup"?api.signUp(e,p):api.signIn(e,p))}
+function doReset(){const e=$("#em").value.trim();if(!e)return $("#er").textContent="Type your email first.";run(async()=>{await api.reset(e);toast("Reset link sent to "+e)})}
+const topicsOf=v=>v.split(",").map(x=>x.trim()).filter(Boolean).slice(0,8);
+function doApply(){const v=id=>$("#"+id).value.trim(),x=m=>$("#er").textContent=m,pub={name:v("nm"),qualification:v("qu"),experience:v("ex"),topics:topicsOf(v("tp")),bio:v("bi")},priv={email:USER.email,phone:v("ph"),proof:v("pr")};
+if(pub.name.length<3)return x("Enter your full name.");if(priv.phone.replace(/\D/g,"").length<10)return x("Enter a phone number with at least 10 digits.");if(!pub.qualification||!pub.experience||!pub.topics.length||pub.bio.length<20)return x("Fill in qualification, experience, topics and a bio of at least 20 characters.");if(priv.proof&&!/^https:\/\//.test(priv.proof))return x("The proof link must start with https://");if(!$("#ag").checked)return x("Please tick the box.");
+run(async()=>{await api.apply(pub,priv,!!ME.teacher);await load();toast("Application sent")})}
+async function accept(id){const r=REQS.find(z=>z.id===id),link=$("#ln_"+id).value.trim();if(!/^https:\/\/\S+\.\S+/.test(link))return toast("Paste a video link that starts with https://");run(async()=>{await api.accept(r,link);api.log("class","Accepted "+r.name+"’s class: "+r.topic);toast("Accepted. A parent now unlocks the link.")})}
+function decide(id,s){const r=REQS.find(z=>z.id===id);if(s==="Declined"&&!confirm("Decline this request?"))return;run(async()=>{await api.setStatus(id,s);api.log("class",s+": "+r.name+"’s class on "+r.topic)})}
+function saveProfile(){const f={experience:$("#ex").value.trim(),topics:topicsOf($("#tp").value),bio:$("#bi").value.trim(),taking:$("#tk").checked};if(!f.topics.length||f.bio.length<20)return toast("Add at least one topic and a bio of 20 characters.");run(async()=>{await api.update(f);Object.assign(ME.teacher,f);api.log("profile",f.taking?"Updated their profile":"Updated their profile and stopped taking classes");render();toast("Saved")})}
+
+addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;if(b.dataset.act==="accept")accept(b.dataset.id);else decide(b.dataset.id,b.dataset.act)});
+async function load(){ME=await api.loadMe();if(ME.blocked){VIEW="blocked";return render()}
+VIEW=ME.teacher?"home":"form";
+if(ME.teacher&&ME.teacher.status==="approved")api.watchRequests(l=>{REQS=l;const typing=document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName);if(VIEW==="home"&&!typing)render()},e=>toast(errText(e)));
+render()}
+async function onUser(u){USER=u;REQS=[];if(!u){ME=null;VIEW="auth";return render()}
+try{await load();let seen=0;try{seen=sessionStorage.getItem("jm-t-seen");sessionStorage.setItem("jm-t-seen","1")}catch(e){}if(!seen&&ME.teacher)api.log("login","Teacher logged in")}catch(e){console.warn(e);VIEW="auth";render();toast(errText(e))}}
+const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("Could not load "+src));document.head.appendChild(s)});
+(async function boot(){try{if(SAMPLE)api=sampleApi();else{const b="https://www.gstatic.com/firebasejs/10.12.2/";await loadJs(b+"firebase-app-compat.js");await Promise.all([loadJs(b+"firebase-auth-compat.js"),loadJs(b+"firebase-firestore-compat.js")]);api=fbApi();api.redirectError().then(e=>{if(!e)return;console.warn(e);AUTHERR=errText(e);if(VIEW==="auth")render()})}api.onAuth(onUser)}catch(e){console.warn(e);app.innerHTML=head()+`<div class="card">Couldn’t connect. Check your internet and reload.</div>`}})();
+</script></body></html>

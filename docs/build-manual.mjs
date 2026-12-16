@@ -97,6 +97,10 @@ async function screenshots() {
   await size(390, 844, true); await go("#home"); await shot("mobile-home");
   await js(`DRAWER=true;render();`); await shot("mobile-menu");
   await size(1280, 800);
+
+  // ---- Teacher and admin pages, with made-up data ----
+  await load(`http://127.0.0.1:${PORT}/teacher.html?sample=1`); await shot("teacher");
+  await load(`http://127.0.0.1:${PORT}/admin.html?sample=1`); await shot("admin");
 }
 
 async function pdf() {

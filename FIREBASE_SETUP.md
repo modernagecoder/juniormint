@@ -37,9 +37,25 @@ If you open the file straight from Finder (`file://`), Firebase may not load and
 | `users/{uid}` | profile (email, username, hashed Parent PIN) + progress (portfolio, Money IQ, skills, journal, badges) | only that user |
 | `leaderboard/{uid}` | name, score, track | any signed-in user |
 | `usernames/{name}` | keeps usernames unique | any signed-in user |
-| `messages/{id}` | parent/teacher contact form | write-only from the app (read in the console) |
+| `messages/{id}` | parent/teacher contact form | admin |
+| `events/{id}` | activity log (sign-ups, logins, actions, Richie questions) | admin |
+| `teachers/{uid}`, `teacherPrivate/{uid}` | teacher profiles; contact details kept apart | approved profiles: signed-in users; contacts: admin and that teacher |
+| `classRequests`, `classContacts`, `classLinks` | classes, parent email, video link | see `firestore.rules` |
+| `admins/{uid}`, `blocked/{uid}` | who is admin; paused accounts | that user (and admin) |
 
 Passwords are handled by Firebase Authentication. They are never stored in Firestore. "Forgot password" sends a real reset email.
+
+## Admin page and teachers
+
+1. Deploy: `firebase deploy --only firestore,hosting` (rules, indexes and the new pages), then `vercel deploy --prod` for the Vercel copy.
+2. Invited admins log in at https://juniormint-sharktank.firebaseapp.com with Continue with Google and open the Admin tab (other addresses forward there). Their addresses are listed in `invited()` in `firestore.rules`.
+3. To add or remove one, edit that list and deploy the rules. (An `admins/{uid}` document added in the Firebase console also works.)
+4. Teachers tap Teach on JuniorMint on the login screen and apply in the Teacher tab; approve them in the admin page. Expert Class stays empty until one is approved.
+
+On the Vercel address, Google sign-in works only after that domain is added under Authentication → Settings → Authorized domains.
+
+Tests: `cd tests && npm install && npm test` (security rules; needs Java). To try everything locally without touching live data, run
+`firebase emulators:start --project demo-juniormint`, serve this folder, and add `?emu=1` to each page.
 
 ## Demo tip
 The two demo buttons (Aanya / Rohan) create real Firebase accounts the first time you click them (`aanya@demo.juniormint.app`, password `demo1234`, Parent PIN `1234`). Click both once before the presentation so they're ready.

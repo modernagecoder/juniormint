@@ -1,38 +1,173 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each child's profile + progress: only they can read/write it
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    // Admins: the owner-approved Google accounts below, or entries added by hand in the Firebase console.
+    // No web page can add to either. Google sign-in only, so nobody can claim an address with a password account.
+    function invited() { return signedIn()
+      && request.auth.token.get("email_verified", false) == true
+      && request.auth.token.firebase.sign_in_provider == "google.com"
+      && request.auth.token.get("email", "").lower() in [
+        "shilpaprahladka@gmail.com",
+        "simplykhushi@gmail.com",
+        "kejriwalswati2005@gmail.com",
+        "shradhasaraf0201@gmail.com",
+        "nehagoelofficial83@gmail.com"]; }
+    function isAdmin() { return invited() || (signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))); }
+    // Signed in and not paused by the admin. Every student and teacher write needs this.
+    function active() { return signedIn() && !exists(/databases/$(database)/documents/blocked/$(request.auth.uid)); }
+    function teacherDoc(uid) { return get(/databases/$(database)/documents/teachers/$(uid)).data; }
+    function approvedTeacher() { return active() && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)) && teacherDoc(request.auth.uid).status == "approved"; }
+    function classDoc(id) { return get(/databases/$(database)/documents/classRequests/$(id)).data; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    // A teacher profile that cannot crash the pages that list it.
+    function goodTeacher(d) { return d.keys().hasOnly(["name", "qualification", "experience", "topics", "bio", "status", "taking", "createdAt"])
+      && str(d.name, 60) && str(d.qualification, 80) && str(d.experience, 80) && d.topics is list && d.topics.size() <= 8
+      && str(d.bio, 300) && d.taking is bool && d.createdAt is number; }
+    function changes(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    match /admins/{uid} {
+      allow get: if me(uid);
+    }
+    match /blocked/{uid} {
+      allow read: if me(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+    // Activity log: add your own entries only; nobody can edit or remove them from a page.
+    match /events/{id} {
+      allow read: if isAdmin();
+      allow create: if active() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(["uid", "role", "name", "type", "text", "at"])
+        && request.resource.data.at == request.time
+        && request.resource.data.role in ["student", "teacher"]
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.type is string && request.resource.data.type.size() <= 30
+        && request.resource.data.text is string && request.resource.data.text.size() <= 500;
+    }
+
+    // Each child's profile + progress
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if me(uid) || isAdmin();
+      allow create, update: if me(uid) && active();
+      allow delete: if me(uid) && active();
     }
     // Username reservations (keeps usernames unique)
     match /usernames/{name} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow get: if signedIn();
+      allow create: if active() && request.resource.data.uid == request.auth.uid;
+      allow delete: if active() && resource.data.uid == request.auth.uid;
     }
     // Public leaderboard: any signed-in user can read, only owner writes their row
     match /leaderboard/{uid} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow read: if signedIn();
+      allow create, update: if me(uid) && active();
+      allow delete: if me(uid) || isAdmin();
     }
-    // Parent / teacher contact messages: write-only from the app
+    // Contact messages
     match /messages/{id} {
-      allow create: if request.auth != null;
+      allow read: if isAdmin();
+      allow create: if active() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(["uid", "name", "email", "role", "msg", "at"])
+        && str(request.resource.data.name, 40) && str(request.resource.data.email, 80)
+        && str(request.resource.data.role, 20) && str(request.resource.data.msg, 500);
+      allow update: if isAdmin() && changes(["status", "note"]);
     }
-    // 1:1 expert class requests: write-only from the app, tagged with the requester
+
+    // Teachers: approved profiles are visible to signed-in users; contact details are not.
+    match /teachers/{uid} {
+      allow read: if me(uid) || isAdmin() || (signedIn() && resource.data.status == "approved");
+      allow create: if me(uid) && active() && request.resource.data.status == "pending" && goodTeacher(request.resource.data);
+      allow update: if isAdmin()
+        || (me(uid) && active() && !changes([]) && changes(["bio", "topics", "taking", "experience"]) && goodTeacher(request.resource.data))
+        // Until approved, a teacher may still correct their application (and re-send a rejected one).
+        || (me(uid) && active() && resource.data.status in ["pending", "rejected"]
+            && request.resource.data.status == "pending" && goodTeacher(request.resource.data));
+      allow delete: if isAdmin();
+    }
+    match /teacherPrivate/{uid} {
+      allow read: if me(uid) || isAdmin();
+      allow write: if isAdmin();
+      // The teacher writes contact details only while applying, so what the admin checked cannot change later.
+      allow create, update: if me(uid) && active()
+        && (!exists(/databases/$(database)/documents/teachers/$(uid)) || teacherDoc(uid).status in ["pending", "rejected"])
+        && request.resource.data.keys().hasOnly(["email", "phone", "proof", "reason"])
+        && str(request.resource.data.email, 80) && str(request.resource.data.phone, 20) && str(request.resource.data.proof, 200)
+        && request.resource.data.get("reason", "") == (resource == null ? "" : resource.data.get("reason", ""));
+    }
+
+    // 1:1 class requests
     match /classRequests/{id} {
-      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid)
+        || (signedIn() && resource.data.teacherUid == request.auth.uid && approvedTeacher());
+      allow create: if active() && id.matches("[a-z0-9]{2,40}") && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "Requested"
+        && teacherDoc(request.resource.data.teacherUid).status == "approved"
+        && teacherDoc(request.resource.data.teacherUid).taking == true
+        && request.resource.data.keys().hasOnly(["uid", "teacherUid", "teacherName", "topic", "date", "slot", "note", "name", "age", "track", "paid", "free", "status", "at"])
+        && str(request.resource.data.teacherName, 60) && str(request.resource.data.topic, 80) && str(request.resource.data.date, 10)
+        && str(request.resource.data.slot, 20) && str(request.resource.data.note, 300) && str(request.resource.data.name, 40)
+        && str(request.resource.data.track, 1) && (request.resource.data.age == null || request.resource.data.age is number)
+        && request.resource.data.paid is bool && request.resource.data.free is bool && request.resource.data.at is number;
+      allow update: if isAdmin()
+        // the student may only cancel
+        || (active() && resource.data.uid == request.auth.uid && changes(["status"])
+            && resource.data.get("status", "Requested") in ["Requested", "Accepted"] && request.resource.data.status == "Cancelled")
+        // the teacher accepts (with a video link saved in the same write), declines or completes
+        || (approvedTeacher() && resource.data.teacherUid == request.auth.uid && changes(["status"])
+            && ((resource.data.status == "Requested" && request.resource.data.status == "Declined")
+              || (resource.data.status == "Requested" && request.resource.data.status == "Accepted"
+                  && existsAfter(/databases/$(database)/documents/classLinks/$(id)))
+              || (resource.data.status == "Accepted" && request.resource.data.status == "Done")));
     }
+    // Parent's email for a class: admin only
+    match /classContacts/{id} {
+      allow read: if isAdmin();
+      allow create: if active() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(["uid", "parentEmail"]) && str(request.resource.data.parentEmail, 80)
+        && getAfter(/databases/$(database)/documents/classRequests/$(id)).data.uid == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+    // Video link: a child can read it only after a parent unlocked that class.
+    match /classLinks/{id} {
+      allow read: if isAdmin()
+        || (approvedTeacher() && resource.data.teacherUid == request.auth.uid)
+        || (active() && resource.data.uid == request.auth.uid
+            && exists(/databases/$(database)/documents/classUnlocks/$(id))
+            && classDoc(id).status in ["Accepted", "Done"]
+            && teacherDoc(classDoc(id).teacherUid).status == "approved");
+      // Once a parent has unlocked a class, its link can no longer be swapped.
+      allow create, update: if approvedTeacher()
+        && !exists(/databases/$(database)/documents/classUnlocks/$(id))
+        && request.resource.data.keys().hasOnly(["uid", "teacherUid", "link"]) && str(request.resource.data.link, 300)
+        && request.resource.data.teacherUid == request.auth.uid
+        && classDoc(id).teacherUid == request.auth.uid
+        && classDoc(id).status in ["Requested", "Accepted"]
+        && request.resource.data.uid == classDoc(id).uid
+        && request.resource.data.link.matches("https://.+");
+      allow delete: if isAdmin();
+    }
+    match /parentPins/{uid} {
+      allow create: if me(uid) && active() && request.resource.data.check is string && request.resource.data.check.size() == 64;
+      allow delete: if isAdmin();
+    }
+    match /classUnlocks/{id} {
+      allow create: if active() && request.resource.data.uid == request.auth.uid
+        && classDoc(id).uid == request.auth.uid
+        && request.resource.data.check == get(/databases/$(database)/documents/parentPins/$(request.auth.uid)).data.check;
+      allow delete: if isAdmin();
+    }
+
     // Online battles (2-3 players). Anyone signed in can read a battle by its code.
     // Players may only write their own entry; only the host can start it.
     match /battles/{code} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
+      allow read: if signedIn();
+      allow create: if active()
         && request.resource.data.host == request.auth.uid
         && request.resource.data.status == "lobby"
         && request.resource.data.players.keys().hasOnly([request.auth.uid]);
-      allow update: if request.auth != null
+      allow update: if active()
         && request.resource.data.players.size() <= 3
         && request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid])
         && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(["players"])

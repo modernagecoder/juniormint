@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>JuniorMint Admin</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f7;--sf:#fff;--ink:#16302c;--mu:#5d736e;--ln:#e3ecea;--ac:#0f766e;--acd:#0b5a54;--acs:#e4f2ef;--am:#8a5a00;--ams:#fdf1d6;--rd:#b4374b;--rds:#fbeaed;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;line-height:1.25}h2{font-size:1.02rem;font-weight:600}a{color:var(--acd)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ic{width:19px;height:19px;flex:none}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--sf);border-right:1px solid var(--ln);padding:20px 14px;display:flex;flex-direction:column;gap:3px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.08rem;padding:2px 10px 20px}
+.mk{width:30px;height:30px;border-radius:9px;background:var(--ac);display:grid;place-items:center;color:#fff}
+.nav{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;font:500 .95rem Figtree,sans-serif;color:var(--mu);padding:10px;border-radius:10px;cursor:pointer;text-align:left;transition:background .15s,color .15s}
+.nav:hover{background:var(--bg);color:var(--ink)}.nav.on{background:var(--acs);color:var(--acd);font-weight:600}
+.count{margin-left:auto;background:var(--ams);color:var(--am);border-radius:99px;padding:0 8px;font-size:.75rem;font-weight:600;line-height:1.6}
+.who{margin-top:auto;border-top:1px solid var(--ln);padding:14px 10px 0;font-size:.82rem;color:var(--mu);overflow-wrap:anywhere;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+main{padding:28px 32px 70px;max-width:1160px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}.top p{color:var(--mu);margin-top:2px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);margin-bottom:18px;min-width:0;overflow:hidden}
+.card>h2{padding:16px 20px 4px}.pad{padding:16px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--ac);border-radius:10px;background:var(--ac);color:#fff;font:600 .87rem Figtree,sans-serif;padding:7px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--acd);border-color:var(--acd)}.btn.sec{background:var(--sf);color:var(--ink);border-color:var(--ln)}.btn.sec:hover{background:var(--acs);border-color:var(--acs)}
+.btn.red{background:var(--sf);color:var(--rd);border-color:#eec9d0}.btn.red:hover{background:var(--rds)}.btn .ic{width:16px;height:16px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:inherit;color:inherit;background:var(--sf);max-width:100%}input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:3px solid var(--acs)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--ln)}.filters input[type=search]{flex:1;min-width:200px}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.76rem;font-weight:600;background:var(--acs);color:var(--acd);white-space:nowrap}.pill.r{background:var(--rds);color:var(--rd)}.pill.y{background:var(--ams);color:var(--am)}.pill.n{background:var(--bg);color:var(--mu)}
+.mu{color:var(--mu)}.sm{font-size:.84rem}.err{color:var(--rd);margin-top:10px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acs);color:var(--acd);display:grid;place-items:center;font-weight:700;flex:none}.av.t{background:#e8ecfa;color:#3b4aa0}.av.big{width:56px;height:56px;font-size:1.3rem}
+.stats{display:grid;grid-template-columns:repeat(5,1fr)}.stat{border:0;background:none;font:inherit;color:inherit;text-align:left;padding:18px 20px;border-right:1px solid var(--ln);cursor:pointer}.stat:last-child{border:0}.stat:hover{background:var(--bg)}div.stat{cursor:default}div.stat:hover{background:none}
+.stat b{display:block;font-size:1.65rem;font-weight:700;line-height:1.2;letter-spacing:-.02em}.stat span{color:var(--mu);font-size:.84rem}
+.item{display:flex;gap:14px;align-items:center;padding:13px 20px;border-top:1px solid var(--ln)}.card>h2+.item,.card>h2+p+.item{border-top:0}.item .grow{flex:1;min-width:0;overflow-wrap:anywhere}.item time{color:var(--mu);font-size:.8rem;white-space:nowrap}
+.day{padding:10px 20px;background:var(--bg);border-top:1px solid var(--ln);font-weight:600;font-size:.84rem;color:var(--mu)}
+.empty{padding:26px 20px;color:var(--mu);text-align:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-top:1px solid var(--ln);vertical-align:middle;font-size:.9rem;overflow-wrap:break-word}th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px}
+th{color:var(--mu);font-weight:500;font-size:.8rem;white-space:nowrap;border-top:0}tr:first-child+tr td{border-top:1px solid var(--ln)}.scroll table{min-width:640px}.scroll tr:not(:first-child):hover{background:var(--bg)}
+.kv td:first-child{color:var(--mu);width:45%}.kv tr:first-child td{border-top:0}
+.lk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}.lk:hover{color:var(--ac);text-decoration:underline}
+.person{display:flex;align-items:center;gap:11px}
+.sub{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:18px;overflow-x:auto}.sub button{border:0;border-bottom:2px solid transparent;background:none;font:500 .93rem Figtree,sans-serif;color:var(--mu);padding:9px 12px;cursor:pointer;white-space:nowrap}.sub button.on{color:var(--acd);border-color:var(--ac);font-weight:600}
+.back{margin-bottom:14px}
+.msg{padding:18px 20px;border-top:1px solid var(--ln)}.msg:first-child{border:0}.msg blockquote{margin:10px 0 12px;font-size:1rem;overflow-wrap:anywhere}.msg.new{box-shadow:inset 3px 0 0 var(--ac)}
+dialog{border:0;border-radius:18px;padding:24px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 24px 60px rgba(11,60,55,.22)}dialog::backdrop{background:rgba(15,40,37,.35)}dialog h2{font-size:1.15rem;margin-bottom:6px}dialog p{color:var(--mu)}dialog textarea,dialog input{width:100%;margin-top:14px}dialog .btns{justify-content:flex-end;margin-top:20px}
+.center{max-width:440px;margin:8vh auto;padding:0 16px}.center .card{padding:28px}.center .card>h2{padding:0}.center input{width:100%;margin-top:10px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--ln)}}
+@media(max-width:780px){.shell{display:block}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ln);padding:12px}.brand{width:100%;padding:2px 6px 8px}.nav{width:auto;padding:7px 11px}.nav .ic{display:none}.nav .count{margin-left:6px}.who{width:100%;margin-top:8px;flex-direction:row;justify-content:space-between;align-items:center;padding-top:10px}main{padding:20px 14px 60px}.item{flex-wrap:wrap}}
+.embed .shell{display:block}.embed .side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--ln);padding:8px 14px}.embed .side .brand,.embed .side .who{display:none}.embed .nav{width:auto;padding:7px 11px}.embed .nav .count{margin-left:6px}.embed main{padding-top:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app"><p class="empty">Loading…</p></div><dialog id="dlg"></dialog>
+<script>
+const FIREBASE_CONFIG={apiKey:"AIzaSyDv_79ngcmx0HQNA1-LFEvMsyNv-Yt1et8",authDomain:"juniormint-sharktank.firebaseapp.com",projectId:"juniormint-sharktank",storageBucket:"juniormint-sharktank.firebasestorage.app",messagingSenderId:"199309931455",appId:"1:199309931455:web:f93f11b50559073212670a"};
+const Q=new URLSearchParams(location.search),SAMPLE=Q.get("sample")==="1";
+const EMU=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&Q.get("emu")==="1";
+if(EMU)Object.assign(FIREBASE_CONFIG,{projectId:"demo-juniormint",authDomain:"demo-juniormint.firebaseapp.com"});
+/* This page is a tab of the main site (?embed=1) or a sample preview. Opened on its own, it sends you to the tab. */
+const EMBED=Q.get("embed")==="1";
+if(!SAMPLE&&!EMBED)location.replace("JuniorMint.html"+(Q.get("emu")==="1"?"?emu=1":"")+"#admin");
+if(EMBED)document.body.classList.add("embed");
+/* Google refuses to sign in inside another app's built-in browser. */
+const IN_APP=/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent);
+const $=s=>document.querySelector(s),app=$("#app");
+/* Everything on this page was typed by children or applicants: always escape it, and never put it inside inline script. */
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Number.isFinite(Number(n))?Number(n):0;
+const money=n=>"₹"+num(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+const when=t=>t?new Date(num(t)).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"–";
+const arr=x=>Array.isArray(x)?x:[],obj=x=>x&&typeof x==="object"?x:{};
+const safeLink=(u,label)=>/^https:\/\//.test(u||"")?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label||u)}</a>`:esc(u||"–");
+const TYPES={signup:"Sign-up",login:"Login",logout:"Logout",view:"Opened a tab",action:"Activity",richie:"Asked Richie",battle:"Battle",contact:"Contact message",class:"Class",apply:"Teacher application",profile:"Profile",account:"Account"};
+
+/* ---------- data ---------- */
+const D={users:{},board:{},teachers:{},priv:{},classes:[],contacts:{},links:{},messages:[],blocked:{},events:[],today:[],day:[]};
+let AUTHERR="",CHECKFAIL="",api=null,USER=null,VIEW="loading",TAB="overview",DT="about",SEL=null,SELT=null,FT="",FQ="",FD="",SQ="",TIMELINE=[],LESSONS={};
+
+function sampleApi(){const now=Date.now(),m=n=>now-n*6e4,date=n=>new Date(now+n*864e5).toISOString().slice(0,10);
+const kid=(name,username,age,extra)=>({profile:{email:username+"@sample.test",username,createdAt:m(extra.joined)},state:{name,username,age,track:age<=13?"j":"s",cash:extra.cash,coins:extra.coins,cspent:0,plan:extra.plan,h:extra.h,sh:{},done:{jsave:1,trade:1},trades:extra.log.length,log:extra.log,best:{j:7,s:6},days:[1,2,3],ans:{basics:[1,1,0,1],save:[1,1,1]},iq:[{t:m(extra.joined),score:50},{t:m(100),score:75}],badges:{first:1},cls:[],pays:[],bp:2,bw:1},updatedAt:m(extra.seen)});
+Object.assign(D.users,{k1:kid("Aanya","aanya",11,{joined:9000,seen:3,cash:92150,coins:140,plan:"free",h:{ITC:{q:10,c:410}},log:[{t:m(40),a:"BUY",s:"ITC",q:10,p:410,r:"like"}]}),k2:kid("Rohan","rohan",15,{joined:30000,seen:200,cash:74300,coins:310,plan:"plus",h:{INFY:{q:8,c:1520},SBIN:{q:15,c:800}},log:[{t:m(300),a:"BUY",s:"INFY",q:8,p:1520,r:"value"}]}),k3:kid("Isha","isha",13,{joined:200,seen:12,cash:100000,coins:20,plan:"free",h:{},log:[]})});
+Object.assign(D.board,{k1:{pv:100420,gain:420,score:310},k2:{pv:101900,gain:1900,score:520},k3:{pv:100000,gain:0,score:20}});
+const t=(name,qualification,status)=>({name,qualification,experience:"6 years",topics:["Saving","SIPs"],bio:"I explain money with everyday examples.",status,taking:true,createdAt:m(5000)});
+Object.assign(D.teachers,{t1:t("Meera Iyer","Chartered Accountant","approved"),t2:t("Karan Shah","CFA charterholder","pending")});
+Object.assign(D.priv,{t1:{email:"meera@sample.test",phone:"98xxxxxx00",proof:"https://example.com/meera"},t2:{email:"karan@sample.test",phone:"97xxxxxx11",proof:"https://example.com/karan"}});
+D.classes=[{id:"s1",uid:"k1",teacherUid:"t1",teacherName:"Meera Iyer",name:"Aanya",age:11,topic:"Saving my pocket money",date:date(2),slot:"5:00 pm",note:"How much should I save each week?",status:"Requested",at:m(60),free:false,paid:true},{id:"s2",uid:"k2",teacherUid:"t1",teacherName:"Meera Iyer",name:"Rohan",age:15,topic:"Mutual funds and SIPs",date:date(4),slot:"6:00 pm",note:"",status:"Accepted",at:m(900),free:true}];
+D.contacts={s1:{parentEmail:"parent.a@sample.test"},s2:{parentEmail:"parent.r@sample.test"}};D.links={s2:{link:"https://meet.example.com/sample"}};
+D.messages=[{id:"m1",uid:"k2",name:"Rohan’s mum",email:"parent.r@sample.test",role:"Parent",msg:"Can we move the class to Saturday?",at:m(150),status:"new"},{id:"m2",name:"Mr. Das",email:"das@sample.test",role:"Teacher",msg:"Can I use JuniorMint with my Class 7 students?",at:m(1600),status:"done",note:"Sent the manual"}];
+const ev=(min,uid,name,type,text,role)=>({uid,name,type,text,at:m(min),role:role||"student"});
+D.events=[ev(3,"k1","Aanya","view","Market"),ev(5,"k1","Aanya","richie","What is a dividend?"),ev(8,"k1","Aanya","login","Logged in (email)"),ev(12,"k3","Isha","action","What is saving? completed"),ev(40,"k1","Aanya","action","Bought 10 ITC"),ev(60,"k1","Aanya","action","Requested a 1:1 class with Meera Iyer: Saving my pocket money"),ev(150,"k2","Rohan","contact","Sent a message: Can we move the class to Saturday?"),ev(180,"t1","Meera Iyer","class","Accepted Rohan’s class: Mutual funds and SIPs","teacher"),ev(200,"k3","Isha","signup","Created an account with email, age 13"),ev(400,"t2","Karan Shah","signup","Applied to teach: CFA charterholder","teacher")];
+return{onAuth(f){f({uid:"sample",email:"admin@sample.test"})},async isAdmin(){return true},async signOut(){},
+watch(change){D.today=D.events.filter(e=>e.at>=today());this.change=change;change()},async timeline(u){return D.events.filter(e=>e.uid===u)},async day(d){return D.events.filter(e=>new Date(e.at).toLocaleDateString("en-CA")===d)},async resetPin(){},
+async pause(u,on){if(on)D.blocked[u]={at:Date.now()};else delete D.blocked[u]},async teacher(u,f,reason){Object.assign(D.teachers[u],f);if(reason!=null)D.priv[u].reason=reason},
+async cancel(id){D.classes.find(c=>c.id===id).status="Cancelled";delete D.links[id]},async message(id,f){Object.assign(D.messages.find(x=>x.id===id),f)}}}
+
+function fbApi(){const fa=firebase.initializeApp(FIREBASE_CONFIG),auth=fa.auth(),db=fa.firestore();
+if(EMU){auth.useEmulator("http://127.0.0.1:9099",{disableWarnings:true});db.useEmulator("127.0.0.1",8085)}
+let subs=[];const ms=t=>t&&t.toMillis?t.toMillis():num(t),ref=(c,id)=>db.collection(c).doc(id);
+const ev=d=>{const x=d.data({serverTimestamps:"estimate"});return{...x,at:ms(x.at)}};
+return{onAuth(f){auth.onAuthStateChanged(u=>f(u?{uid:u.uid,email:u.email}:null))},
+async google(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+if(location.hostname===ADMIN_HOST)await auth.signInWithRedirect(p);else await auth.signInWithPopup(p)},
+redirectError(){return auth.getRedirectResult().then(()=>null,e=>e)},
+async signOut(){subs.forEach(u=>u());subs=[];await auth.signOut()},
+/* The database decides who is an admin: only an admin can read this list. */
+async isAdmin(){try{await db.collection("blocked").limit(1).get();return true}catch(e){if(e.code==="permission-denied")return false;throw e}},
+watch(change,bad){subs.forEach(u=>u());
+const map=(c,key)=>db.collection(c).onSnapshot(q=>{D[key]=Object.fromEntries(q.docs.map(d=>[d.id,d.data()]));change()},bad);
+const list=(c,key)=>db.collection(c).onSnapshot(q=>{D[key]=q.docs.map(d=>({status:key==="messages"?"new":"Requested",...d.data(),id:d.id})).sort((a,b)=>num(b.at)-num(a.at));change()},bad);
+subs=[map("users","users"),map("leaderboard","board"),map("teachers","teachers"),map("teacherPrivate","priv"),map("classContacts","contacts"),map("classLinks","links"),map("blocked","blocked"),list("classRequests","classes"),list("messages","messages"),
+db.collection("events").orderBy("at","desc").limit(1000).onSnapshot(q=>{D.events=q.docs.map(ev);change()},bad),
+db.collection("events").where("at",">=",new Date(today())).onSnapshot(q=>{D.today=q.docs.map(ev);change()},bad)]},
+async day(d){const a=new Date(d+"T00:00"),b=new Date(+a+864e5);const q=await db.collection("events").where("at",">=",a).where("at","<",b).orderBy("at","desc").get();return q.docs.map(ev)},
+async resetPin(u){await ref("parentPins",u).delete()},
+async timeline(u){const q=await db.collection("events").where("uid","==",u).orderBy("at","desc").limit(500).get();return q.docs.map(ev)},
+async pause(u,on){if(on)await ref("blocked",u).set({at:Date.now()});else await ref("blocked",u).delete()},
+async teacher(u,f,reason){const b=db.batch();b.update(ref("teachers",u),f);if(reason!=null)b.set(ref("teacherPrivate",u),{reason},{merge:true});await b.commit()},
+async cancel(id){const b=db.batch();b.update(ref("classRequests",id),{status:"Cancelled"});b.delete(ref("classLinks",id));await b.commit()},
+async message(id,f){await ref("messages",id).update(f)}}}
+
+/* ---------- helpers over the data ---------- */
+const st=u=>obj(obj(D.users[u]).state),pf=u=>obj(obj(D.users[u]).profile);
+const isDemo=u=>/@demo\.juniormint\.app$/.test(pf(u).email||"");
+const nameOf=(u,fallback)=>D.users[u]?st(u).name||pf(u).username||u:D.teachers[u]?D.teachers[u].name:(fallback?fallback+" (deleted account)":"Deleted account");
+const who=(u,fallback)=>D.users[u]?`<button class="lk" data-act="student" data-id="${esc(u)}">${esc(nameOf(u))}</button>`:D.teachers[u]?`<button class="lk" data-act="teacher" data-id="${esc(u)}">${esc(D.teachers[u].name)}</button> <span class="pill">Teacher</span>`:`<span class="mu">${esc(nameOf(u,fallback))}</span>`;
+const lastEvent=(u,type)=>D.events.find(e=>e.uid===u&&(!type||e.type===type));
+const today=()=>new Date().setHours(0,0,0,0);
+const OPEN=["Requested","Accepted"];
+const table=(head,rows,none)=>rows.length?`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.join("")}</table></div>`:`<p class="empty">${none||"Nothing yet."}</p>`;
+const tr=cells=>`<tr>${cells.map(c=>`<td>${c}</td>`).join("")}</tr>`;
+const pill=s=>`<span class="pill ${["Cancelled","Declined","rejected","suspended"].includes(s)?"r":["Requested","pending","new"].includes(s)?"y":""}">${esc(String(s||"").replace(/^./,c=>c.toUpperCase()))}</span>`;
+
+/* ---------- views ---------- */
+const PATHS={overview:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',activity:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',students:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.500-5.500s6.500 2 6.500 5.500M16 5a3.500 3.500 0 0 1 0 6.500M18 15c2.200.7 3.500 2.400 3.500 5"/>',teachers:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',classes:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',messages:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',logo:'<path d="M4 16l5-5 4 4 7-8"/>',down:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',back:'<path d="m14 6-6 6 6 6"/>'};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[n]}</svg>`;
+const initial=n=>esc((String(n).trim()[0]||"?").toUpperCase());
+const av=(u,fallback,big)=>`<span class="av ${D.teachers[u]&&!D.users[u]?"t":""} ${big?"big":""}" aria-hidden="true">${initial(nameOf(u,fallback))}</span>`;
+const empty=t=>`<p class="empty">${t}</p>`;
+const clock=t=>new Date(num(t)).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+const dayName=t=>{const d=new Date(num(t)).setHours(0,0,0,0),gap=Math.round((today()-d)/864e5);return gap===0?"Today":gap===1?"Yesterday":new Date(d).toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})};
+const ago=t=>{if(!t)return"–";const s=(Date.now()-num(t))/1000;return s<60?"Just now":s<3600?Math.floor(s/60)+" min ago":s<86400?Math.floor(s/3600)+" h ago":Math.floor(s/86400)+" d ago"};
+const WHAT={signup:"signed up",login:"logged in",logout:"logged out",view:"opened",action:"",richie:"asked Richie",battle:"battle",contact:"sent a message",class:"class",apply:"teacher application",profile:"profile",account:"account"};
+/* One readable line per event: "Aanya asked Richie: What is a dividend?" */
+function feed(list,withWho,emptyText){if(!list.length)return empty(emptyText);let last="";
+return list.map(e=>{const d=dayName(e.at),h=d!==last?`<div class="day">${esc(d)}</div>`:"";last=d;
+const detail=e.type==="view"?esc(e.text):e.type==="login"||e.type==="logout"?"":esc(String(e.text||"").replace(/^Sent a message: /,""));
+const what=WHAT[e.type]??esc(e.type);
+return h+`<div class="item">${withWho?av(e.uid,e.name):""}<div class="grow">${withWho?who(e.uid,e.name)+" ":""}<span class="mu">${what}${what&&detail&&e.type!=="view"?":":""}</span> ${detail}</div><time>${esc(clock(e.at))}</time></div>`}).join("")}
+const pageHead=(title,sub,actions)=>`<div class="top"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:""}</div>${actions?`<div class="btns">${actions}</div>`:""}</div>`;
+const exportBtn=()=>`<button class="btn sec" data-act="csv" data-id="${TAB}">${icon("down")} Export CSV</button>`;
+const waiting=()=>({teachers:Object.values(D.teachers).filter(t=>t.status==="pending").length,classes:D.classes.filter(c=>c.status==="Requested").length,messages:D.messages.filter(m=>m.status!=="done").length});
+
+function attention(){const rows=[];
+Object.entries(D.teachers).filter(([,t])=>t.status==="pending").forEach(([u,t])=>rows.push(`<div class="item">${av(u)}<div class="grow">${who(u).replace(' <span class="pill">Teacher</span>',"")} wants to teach<div class="sm mu">${esc(t.qualification)} · ${esc(t.experience)}</div></div><div class="btns"><button class="btn" data-act="approve" data-id="${esc(u)}">Approve</button><button class="btn sec" data-act="teacher" data-id="${esc(u)}">Review</button></div></div>`));
+D.messages.filter(m=>m.status!=="done").slice(0,4).forEach(m=>rows.push(`<div class="item"><span class="av" aria-hidden="true">${initial(m.name)}</span><div class="grow"><b>${esc(m.name)}</b> sent a message<div class="sm mu">“${esc(String(m.msg||"").slice(0,110))}”</div></div><button class="btn sec" data-act="tab" data-id="messages">Open</button></div>`));
+D.classes.filter(c=>c.status==="Requested").slice(0,4).forEach(c=>rows.push(`<div class="item">${av(c.uid,c.name)}<div class="grow">${who(c.uid,c.name)} is waiting for ${esc(c.teacherName||"a teacher")}<div class="sm mu">${esc(c.topic)} · ${esc(c.date)}, ${esc(c.slot)}</div></div><button class="btn sec" data-act="tab" data-id="classes">View</button></div>`));
+return `<section class="card"><h2>Needs your attention</h2>${rows.join("")||empty("Nothing is waiting. You’re all caught up.")}</section>`}
+function overview(){const users=Object.keys(D.users),t0=today(),week=t0-6*864e5,joined=u=>num(pf(u).createdAt);
+const stats=[["students","Students",users.length],["students","New this week",users.filter(u=>joined(u)>=week).length],["activity","Logins today",D.today.filter(e=>e.type==="login").length],["activity","Active in last 15 min",new Set(D.today.filter(e=>e.at>=Date.now()-9e5).map(e=>e.uid)).size],["teachers","Approved teachers",Object.values(D.teachers).filter(t=>t.status==="approved").length]];
+return pageHead("Overview",new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"}))+
+`<section class="card stats">${stats.map(x=>`<button class="stat" data-act="tab" data-id="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></button>`).join("")}</section>${attention()}<section class="card"><h2>Latest activity</h2>${feed(D.events.slice(0,12),true,"No activity recorded yet.")}</section>`}
+function activity(){const q=FQ.toLowerCase();const l=(FD?D.day:D.events).filter(e=>(!FT||e.type===FT)&&(!q||(nameOf(e.uid,e.name)+" "+e.text).toLowerCase().includes(q)));
+return feed(l.slice(0,400),true,"No activity matches. Try a different search or date.")+(l.length>400?empty(`Showing 400 of ${l.length}. Narrow the filters or export the CSV.`):"")}
+function studentList(){const q=SQ.toLowerCase();const ids=Object.keys(D.users).filter(u=>!q||(nameOf(u)+" "+(pf(u).username||"")+" "+(pf(u).email||"")).toLowerCase().includes(q)).sort((a,b)=>num(pf(b).createdAt)-num(pf(a).createdAt));
+return table(["Student","Age","Last seen","Joined","Portfolio","Trades","Status"],ids.map(u=>{const s=st(u),e=lastEvent(u);return tr([`<div class="person">${av(u)}<div>${who(u)}${isDemo(u)?' <span class="pill n">demo</span>':""}<div class="sm mu">${esc(pf(u).email)}</div></div></div>`,esc(s.age),esc(ago(Math.max(num(e&&e.at),num(obj(D.users[u]).updatedAt)))),esc(when(pf(u).createdAt)),D.board[u]?money(D.board[u].pv):"–",num(s.trades),D.blocked[u]?'<span class="pill r">Paused</span>':'<span class="pill">Active</span>'])}),"No students match.")}
+const kv=rows=>`<table class="kv">${rows.map(r=>tr([r[0],r[1]])).join("")}</table>`;
+const card=(title,inner)=>`<section class="card"><h2>${title}</h2>${inner}</section>`;
+const subTabs=list=>`<div class="sub" role="tablist">${list.map(x=>`<button class="${DT===x[0]?"on":""}" data-act="dtab" data-id="${x[0]}">${x[1]}</button>`).join("")}</div>`;
+const backBtn=(tab,label)=>`<button class="btn sec back" data-act="tab" data-id="${tab}">${icon("back")} ${label}</button>`;
+function studentView(u){if(!D.users[u])return backBtn("students","All students")+card("This account no longer exists",feed(TIMELINE,false,"No activity recorded."));
+const s=st(u),p=pf(u),b=obj(D.board[u]),login=TIMELINE.find(e=>e.type==="login"),blocked=!!D.blocked[u];
+const head=backBtn("students","All students")+`<div class="top"><div class="person">${av(u,"",true)}<div><h1>${esc(nameOf(u))}</h1><p>${esc(p.email)} · ${blocked?'<span class="pill r">Paused</span>':'<span class="pill">Active</span>'}${isDemo(u)?' <span class="pill n">demo</span>':""}</p></div></div><div class="btns"><button class="btn sec" data-act="resetpin" data-id="${esc(u)}">Reset parent unlock</button><button class="btn ${blocked?"":"red"}" data-act="pause" data-id="${esc(u)}">${blocked?"Resume account":"Pause account"}</button></div></div>`;
+const figs=`<section class="card stats">${[["Portfolio",b.pv!=null?money(b.pv):"–"],["Gain or loss",b.gain!=null?money(b.gain):"–"],["Cash",money(s.cash)],["Coins earned",num(s.coins)],["Trades",num(s.trades)]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</section>`;
+const tabs=subTabs([["about","About"],["money","Money and trades"],["classes","Classes and messages"],["history","Activity"]]);let body;
+if(DT==="money"){const holdings=Object.entries(obj(s.h)).filter(([,h])=>num(h.q)>0).map(([k,h])=>tr([esc(k),num(h.q),money(h.c),"Owned"])).concat(Object.entries(obj(s.sh)).map(([k,h])=>tr([esc(k),num(h.q),money(h.p),"Short sold"])));
+body=card("Shares held",table(["Company","Shares","Price paid","Type"],holdings,"No shares held."))+card("Trades and reasons",table(["When","Type","Company","Shares","Price","Reason"],arr(s.log).slice(0,60).map(l=>tr([esc(when(l.t)),esc(l.a),esc(l.s),num(l.q),money(l.p),esc(l.r||"–")])),"No trades yet."))+card("Payments (demo)",table(["When","For","With","Amount"],arr(s.pays).map(x=>tr([esc(when(x.t)),esc(x.what),esc(x.via),money(x.amt)])),"No payments yet."))}
+else if(DT==="classes")body=card("Class requests",classTable(D.classes.filter(c=>c.uid===u)))+card("Messages",msgList(D.messages.filter(m=>m.uid===u)));
+else if(DT==="history")body=card("Everything this student did",feed(TIMELINE,false,"No activity recorded."));
+else{const lessons=Object.keys(obj(s.done)).filter(k=>LESSONS[k]).map(k=>LESSONS[k]);
+body=`<div class="cols">${card("Profile",kv([["Age and track",esc(s.age)+" · "+(s.track==="j"?"Junior":"Senior")],["Username","@"+esc(p.username)],["Plan",s.plan==="plus"?"Plus":"Free"],["Joined",esc(when(p.createdAt))],["Sign-in",p.provider==="google"?"Google":"Email"],["Last login",login?esc(when(login.at)):"Not recorded yet"],["Active days",arr(s.days).length]]))}${card("Learning",kv([["Money IQ",arr(s.iq).map(i=>num(i.score)).join(" → ")||"Not taken yet"],["Best quiz score",num(obj(s.best)[s.track])],["Lessons done",lessons.length],["Battles played / won",num(s.bp)+" / "+num(s.bw)],["Badges",esc(Object.keys(obj(s.badges)).join(", ")||"–")],...Object.entries(obj(s.ans)).map(([k,a])=>["Quiz: "+esc(k),arr(a).filter(Boolean).length+" of "+arr(a).length+" right"])])+(lessons.length?`<p class="pad sm mu">${esc(lessons.join(", "))}</p>`:""))}</div>`}
+return head+figs+tabs+body}
+function teacherList(){const ids=Object.keys(D.teachers).sort((a,b)=>(D.teachers[a].status!=="pending")-(D.teachers[b].status!=="pending")||num(D.teachers[b].createdAt)-num(D.teachers[a].createdAt));
+return table(["Teacher","Qualification","Status","Phone","Classes",""],ids.map(u=>{const t=D.teachers[u],p=obj(D.priv[u]);return tr([`<div class="person">${av(u)}<div>${who(u).replace(' <span class="pill">Teacher</span>',"")}<div class="sm mu">${esc(p.email)}</div></div></div>`,esc(t.qualification),pill(t.status),esc(p.phone),D.classes.filter(c=>c.teacherUid===u).length,t.status==="pending"?`<div class="btns"><button class="btn" data-act="approve" data-id="${esc(u)}">Approve</button><button class="btn sec" data-act="reject" data-id="${esc(u)}">Reject</button></div>`:""])}),"No teacher has applied yet.")}
+function teacherView(u){const t=D.teachers[u];if(!t)return backBtn("teachers","All teachers")+card("This teacher no longer exists",empty("Nothing to show."));const p=obj(D.priv[u]);
+const btn=(act,label,cls)=>`<button class="btn ${cls||""}" data-act="${act}" data-id="${esc(u)}">${label}</button>`;
+const head=backBtn("teachers","All teachers")+`<div class="top"><div class="person">${av(u,"",true)}<div><h1>${esc(t.name)}</h1><p>${esc(t.qualification)} · ${pill(t.status)}</p></div></div><div class="btns">${t.status==="pending"?btn("reject","Reject","sec"):""}${t.status!=="approved"?btn("approve",t.status==="suspended"?"Reinstate":"Approve"):btn("suspend","Suspend","red")}</div></div>`;
+const tabs=subTabs([["about","Application"],["classes","Classes"],["history","Activity"]]);let body;
+if(DT==="classes")body=card("Classes",classTable(D.classes.filter(c=>c.teacherUid===u)));
+else if(DT==="history")body=card("Everything this teacher did",feed(TIMELINE,false,"No activity recorded."));
+else body=card("Details",kv([["Email",esc(p.email)],["Phone",esc(p.phone)],["Qualification",esc(t.qualification)],["Experience",esc(t.experience)],["Topics",esc(arr(t.topics).join(", "))],["Bio",esc(t.bio)],["Proof",safeLink(p.proof)],["Taking new classes",t.taking?"Yes":"No"],["Applied",esc(when(t.createdAt))],...(t.status==="rejected"?[["Reason given",esc(p.reason)]]:[])])+`<div class="pad btns">${btn("editname","Edit name","sec")}${btn("editqual","Edit qualification","sec")}</div>`);
+return head+tabs+body}
+function classTable(list){return table(["Student","Teacher","Topic","Class time","Parent","Status",""],list.map(c=>tr([who(c.uid,c.name),c.teacherUid?who(c.teacherUid,c.teacherName).replace(' <span class="pill">Teacher</span>',""):"–",esc(c.topic)+(c.note?`<div class="sm mu">“${esc(c.note)}”</div>`:""),esc(c.date)+`<div class="sm mu">${esc(c.slot)}</div>`,esc(obj(D.contacts[c.id]).parentEmail||c.parentEmail)+`<div class="sm mu">${c.free?"Free class":c.paid?"Paid (demo)":""}</div>`,pill(c.status)+(D.links[c.id]?`<div class="sm">${safeLink(D.links[c.id].link,"Video link")}</div>`:""),OPEN.includes(c.status)?`<button class="btn red" data-act="cancel" data-id="${esc(c.id)}">Cancel</button>`:""])),"No class requests.")}
+function msgList(list){return list.length?list.map(m=>{const open=m.status!=="done";return `<article class="msg ${open?"new":""}"><div class="person"><span class="av" aria-hidden="true">${initial(m.name)}</span><div style="flex:1;min-width:0"><b>${esc(m.name)}</b> <span class="pill n">${esc(m.role)}</span> ${open?'<span class="pill y">New</span>':""}<div class="sm mu">${esc(m.email)} · ${esc(when(m.at))}${m.uid?" · Account: "+who(m.uid):""}</div></div></div><blockquote>${esc(m.msg)}</blockquote>${m.note?`<p class="sm mu" style="margin-bottom:12px">Your note: ${esc(m.note)}</p>`:""}<div class="btns"><a class="btn" href="mailto:${esc(encodeURIComponent(m.email||"").replace(/%40/g,"@"))}?subject=${esc(encodeURIComponent("JuniorMint: your message"))}">Reply by email</a><button class="btn sec" data-act="done" data-id="${esc(m.id)}">${open?"Mark done":"Mark unread"}</button><button class="btn sec" data-act="note" data-id="${esc(m.id)}">${m.note?"Edit note":"Add note"}</button></div></article>`}).join(""):empty("No messages.")}
+
+const TABS=[["overview","Overview"],["activity","Activity"],["students","Students"],["teachers","Teachers"],["classes","Classes"],["messages","Messages"]];
+function body(){if(SEL)return studentView(SEL);if(SELT)return teacherView(SELT);
+if(TAB==="overview")return overview();
+if(TAB==="activity")return pageHead("Activity","Who did what, newest first.",exportBtn())+`<section class="card"><div class="filters"><input type="search" id="fq" placeholder="Search a name or a word" aria-label="Search activity" value="${esc(FQ)}"><select id="ft" aria-label="Type"><option value="">All types</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${FT===k?"selected":""}>${v}</option>`).join("")}</select><input id="fd" type="date" aria-label="Date" value="${esc(FD)}"></div><div id="list">${activity()}</div></section>`;
+if(TAB==="students")return pageHead("Students","Select a name to see everything about that student.",exportBtn())+`<section class="card"><div class="filters"><input type="search" id="sq" placeholder="Search name, username or email" aria-label="Search students" value="${esc(SQ)}"></div><div id="list">${studentList()}</div></section>`;
+if(TAB==="teachers")return pageHead("Teachers","Applications waiting for you are listed first.",exportBtn())+`<section class="card">${teacherList()}</section>`;
+if(TAB==="classes")return pageHead("Classes","Every 1:1 class a parent has asked for.",exportBtn())+`<section class="card">${classTable(D.classes)}</section>`;
+return pageHead("Messages","From parents, teachers and schools.",exportBtn())+`<section class="card">${msgList(D.messages)}</section>`}
+const brand=`<div class="brand"><span class="mk">${icon("logo")}</span>JuniorMint Admin</div>`;
+function render(){let b;
+if(VIEW==="loading")b=empty("Loading…");
+else if(VIEW==="auth")b=`<div class="center">${brand}<div class="card"><h1>Sign in</h1><p class="mu" style="margin:4px 0 18px">Only admin accounts can see JuniorMint’s data.</p><button class="btn" data-act="google" style="width:100%">Continue with Google</button><p class="sm mu" style="margin-top:14px">Google will ask which account to use. Choose the Gmail address you were invited with.</p>${IN_APP?`<p class="err sm">You opened this inside another app. Google blocks sign-in here: open the link in Chrome or Safari.</p>`:""}<p class="err" id="er" role="alert">${esc(AUTHERR)}</p></div></div>`;
+else if(VIEW==="denied")b=`<div class="center">${brand}<div class="card">${CHECKFAIL?`<p class="err" style="margin:0 0 12px">Could not check your access. Check your internet and reload. (code: ${esc(CHECKFAIL)})</p>`:""}<h2>This account is not an admin</h2><p style="margin:8px 0 16px">You are signed in as <b style="overflow-wrap:anywhere">${esc(USER.email)}</b>. Admin access is closed to new people. If you were invited, log out and choose <b>Continue with Google</b> with the address you were invited on.</p><button class="btn sec" data-act="logout">Log out</button></div></div>`;
+else{const w=waiting(),here=SEL?"students":SELT?"teachers":TAB;
+b=`<div class="shell"><nav class="side" aria-label="Admin">${brand}${TABS.map(t=>`<button class="nav ${here===t[0]?"on":""}" data-act="tab" data-id="${t[0]}" ${here===t[0]?'aria-current="page"':""}>${icon(t[0])}${t[1]}${w[t[0]]?`<span class="count">${w[t[0]]}</span>`:""}</button>`).join("")}<div class="who">${SAMPLE?'<span class="pill y">Sample data</span>':`<span>${esc(USER.email)}</span>`}<a href="JuniorMint.html">Student site</a>${SAMPLE?"":`<button class="btn sec" data-act="logout">Log out</button>`}</div></nav><main>${body()}</main></div>`}
+app.innerHTML=b}
+/* Live updates redraw the page, but never while you are typing in a filter. */
+let pending=null;function changed(){clearTimeout(pending);pending=setTimeout(()=>{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)){if($("#list"))$("#list").innerHTML=TAB==="activity"?activity():studentList()}else render()},120)}
+
+/* A small in-page dialog instead of the browser's pop-ups. Resolves to the typed text, true, or null if closed. */
+function ask({title,text,ok="OK",danger,input,value=""}){const d=$("#dlg");
+d.innerHTML=`<form method="dialog"><h2>${esc(title)}</h2>${text?`<p>${esc(text)}</p>`:""}${input?`<textarea id="dv" rows="3" aria-label="${esc(title)}">${esc(value)}</textarea>`:""}<div class="btns">${ok==="OK"&&!input?"":'<button class="btn sec" value="no">Keep as it is</button>'}<button class="btn ${danger?"red":""}" value="yes">${esc(ok)}</button></div></form>`;
+d.returnValue="";d.showModal();return new Promise(res=>d.addEventListener("close",()=>res(d.returnValue==="yes"?(input?$("#dv").value:true):null),{once:true}))}
+
+/* ---------- export ---------- */
+function csvRows(tab){const t=x=>x?new Date(num(x)).toISOString():"";
+if(tab==="activity")return[["time","person","role","type","details"],...(FD?D.day:D.events).map(e=>[t(e.at),nameOf(e.uid,e.name),e.role,e.type,e.text])];
+if(tab==="students")return[["name","username","email","age","joined","portfolio","coins","trades","paused"],...Object.keys(D.users).map(u=>[nameOf(u),pf(u).username,pf(u).email,st(u).age,t(pf(u).createdAt),obj(D.board[u]).pv,st(u).coins,st(u).trades,D.blocked[u]?"yes":"no"])];
+if(tab==="teachers")return[["name","email","phone","qualification","experience","topics","status"],...Object.entries(D.teachers).map(([u,x])=>[x.name,obj(D.priv[u]).email,obj(D.priv[u]).phone,x.qualification,x.experience,arr(x.topics).join("; "),x.status])];
+if(tab==="classes")return[["requested","student","teacher","topic","question","date","time","parent email","status"],...D.classes.map(c=>[t(c.at),nameOf(c.uid,c.name),c.teacherName,c.topic,c.note,c.date,c.slot,obj(D.contacts[c.id]).parentEmail||c.parentEmail,c.status])];
+return[["time","name","role","email","message","note","status"],...D.messages.map(m=>[t(m.at),m.name,m.role,m.email,m.msg,m.note,m.status])]}
+/* A leading =, +, - or @ would run as a formula in a spreadsheet, so those cells get a quote in front. */
+const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+function download(tab){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csvRows(tab).map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv"}));a.download="juniormint-"+tab+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* ---------- actions ---------- */
+async function open(kind,id){SEL=kind==="student"?id:null;SELT=kind==="teacher"?id:null;DT="about";TIMELINE=[];render();scrollTo(0,0);TIMELINE=await api.timeline(id);if(SEL===id||SELT===id)render()}
+async function cancelOpen(match){for(const c of D.classes.filter(c=>match(c)&&OPEN.includes(c.status)))await api.cancel(c.id)}
+const ACT={
+tab(id){TAB=id;SEL=SELT=null;render();scrollTo(0,0)},dtab(id){DT=id;render()},student:id=>open("student",id),teacher:id=>open("teacher",id),csv:download,
+logout:()=>api.signOut(),
+async google(){const y=$("#er");if(y){y.className="mu sm";y.textContent="Opening Google…"}await api.google()},async pause(u){const on=!D.blocked[u];if(on&&!await ask({title:"Pause "+nameOf(u)+"?",text:"They can’t use the account, and their open classes are cancelled.",ok:"Pause account",danger:true}))return;if(on)await cancelOpen(c=>c.uid===u);await api.pause(u,on)},
+async resetpin(u){if(!await ask({title:"Reset the parent unlock?",text:"Use this if a parent’s PIN is refused when unlocking a video link for "+nameOf(u)+".",ok:"Reset unlock"}))return;await api.resetPin(u);await ask({title:"Done",text:"The next unlock with the Parent PIN sets it again."})},
+approve:u=>api.teacher(u,{status:"approved"},""),
+async reject(u){const why=await ask({title:"Reject this application?",text:"Give a reason. The applicant will see it.",input:true,ok:"Reject",danger:true});if(why===null)return;await api.teacher(u,{status:"rejected"},why.slice(0,200))},
+async suspend(u){if(!await ask({title:"Suspend "+nameOf(u)+"?",text:"Their open classes are cancelled.",ok:"Suspend",danger:true}))return;await cancelOpen(c=>c.teacherUid===u);await api.teacher(u,{status:"suspended"})},
+async editname(u){const v=await ask({title:"Teacher’s name",input:true,value:D.teachers[u].name,ok:"Save name"});if(v&&v.trim())await api.teacher(u,{name:v.trim().slice(0,60)})},
+async editqual(u){const v=await ask({title:"Qualification",input:true,value:D.teachers[u].qualification,ok:"Save qualification"});if(v&&v.trim())await api.teacher(u,{qualification:v.trim().slice(0,80)})},
+async cancel(id){if(await ask({title:"Cancel this class?",text:"The student and teacher will see it as cancelled.",ok:"Cancel class",danger:true}))await api.cancel(id)},
+done(id){const m=D.messages.find(x=>x.id===id);return api.message(id,{status:m.status==="done"?"new":"done"})},
+async note(id){const m=D.messages.find(x=>x.id===id),v=await ask({title:"Private note",text:"Only admins see this.",input:true,value:m.note||"",ok:"Save note"});if(v!==null)await api.message(id,{note:v.slice(0,300)})}};
+const errText=e=>({"auth/popup-blocked":"Your browser blocked Google’s window. Allow pop-ups for this site and try again.","auth/popup-closed-by-user":"Google’s window closed before sign-in finished. Try again in Chrome or Safari, not inside WhatsApp.","auth/cancelled-popup-request":"Google’s window was opened twice. Press the button once and wait.","auth/web-storage-unsupported":"This browser blocks the storage sign-in needs. Turn off private browsing, or use Chrome or Safari.","auth/invalid-credential":"Wrong email or password.","auth/wrong-password":"Wrong email or password.","permission-denied":"The database refused that."}[e&&e.code]||(e&&e.message)||"Something went wrong.");
+addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;try{await ACT[b.dataset.act](b.dataset.id);if(SAMPLE)render()}catch(x){console.warn(x);const y=$("#er");if(y){y.className="err";y.textContent=errText(x)+(x&&x.code?" (code: "+x.code+")":"")}else ask({title:"That didn’t work",text:errText(x)})}});
+addEventListener("input",async e=>{const k={fq:v=>FQ=v,ft:v=>FT=v,fd:v=>FD=v,sq:v=>SQ=v}[e.target.id];if(!k)return;k(e.target.value);if(e.target.id==="fd"&&FD){try{D.day=await api.day(FD)}catch(x){console.warn(x);D.day=[]}}$("#list").innerHTML=TAB==="activity"?activity():studentList()});
+
+/* ---------- boot ---------- */
+async function onUser(u){USER=u;SEL=SELT=null;if(!u){VIEW="auth";return render()}
+CHECKFAIL="";try{if(!await api.isAdmin(u.uid)){VIEW="denied";return render()}}catch(e){console.warn(e);CHECKFAIL=e.code||e.message||"unknown";VIEW="denied";return render()}
+VIEW="home";render();api.watch(changed,e=>console.warn(e))}
+const loadJs=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("Could not load "+src));document.head.appendChild(s)});
+/* Lesson names come from the student page, so there is one list to maintain. */
+fetch("JuniorMint.html").then(r=>r.text()).then(h=>{const a=h.indexOf("const MODS=["),b=h.indexOf("\n];",a);for(const m of h.slice(a,b).matchAll(/\["([a-z0-9]+)","([^"]+)"/g))LESSONS[m[1]]=m[2];if(VIEW==="home")changed()}).catch(()=>{});
+(async function boot(){try{if(SAMPLE)api=sampleApi();else{const b="https://www.gstatic.com/firebasejs/10.12.2/";await loadJs(b+"firebase-app-compat.js");await Promise.all([loadJs(b+"firebase-auth-compat.js"),loadJs(b+"firebase-firestore-compat.js")]);api=fbApi();api.redirectError().then(e=>{if(!e)return;console.warn(e);AUTHERR=errText(e)+(e.code?" (code: "+e.code+")":"");if(VIEW==="auth")render()})}api.onAuth(onUser)}catch(e){console.warn(e);app.innerHTML=empty("Couldn’t connect. Check your internet and reload.")}})();
+</script></body></html>
