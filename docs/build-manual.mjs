@@ -71,7 +71,8 @@ async function screenshots() {
   await go("#learning"); await shot("learning");
   await go("#board"); await sleep(600); await shot("board-score");
   await js(`LBT="port";render();await new Promise(r=>setTimeout(r,600));`); await shot("board-portfolios");
-  await go("#expert"); await shot("expert");
+  // The manual never shows the real experts (they change over time): hide "Meet our experts" before the picture.
+  await go("#expert"); await js(`const c=document.querySelector(".xpc");if(c){const g=c.parentElement;if(g.previousElementSibling)g.previousElementSibling.remove();g.remove()}`); await shot("expert");
   await go("#battle"); await shot("battle-setup");
   await js(`BSET.n=3;render();$("#bn1").value="Kabir";$("#bn2").value="Diya";bStartLocal();BT.start=Date.now()-36000;BQ=5;
     bTrade(0,0,1);bTrade(0,1,1);bTrade(0,2,1);bTrade(1,3,1);bTrade(1,3,1);bTrade(2,4,1);BQ=1;render();`); await shot("battle-live");
@@ -98,9 +99,8 @@ async function screenshots() {
   await js(`DRAWER=true;render();`); await shot("mobile-menu");
   await size(1280, 800);
 
-  // ---- Teacher and admin pages, with made-up data ----
+  // ---- Teacher page, with made-up data ----
   await load(`http://127.0.0.1:${PORT}/teacher.html?sample=1`); await shot("teacher");
-  await load(`http://127.0.0.1:${PORT}/admin.html?sample=1`); await shot("admin");
 }
 
 async function pdf() {
